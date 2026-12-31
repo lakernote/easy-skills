@@ -1,6 +1,6 @@
 ---
 name: explain-with-diagrams
-description: Draw diagrams that explain how software works, for someone who has never seen it - system overviews, what is inside a service, request sequences, pipelines, threads and queues, tables with example rows, data lifecycles, states, decisions, deployments, comparisons of two approaches, and before/after changes. Use when asked to draw, visualize, or redraw a system, flow, or mechanism (画架构图, 时序图, 流程图, 线程模型), or when an existing diagram is hard to follow. Also use when someone wants a picture but is not sure which kind: it recommends one and lets them choose. Works on its own; for a whole document or design with diagrams, use system-blueprint if it is installed.
+description: Draw diagrams that explain how software works, for someone who has never seen it - system overviews, what is inside a service, request sequences, pipelines, threads and queues, tables with example rows, data lifecycles, states, decisions, deployments, comparisons of two approaches, and before/after changes. Use when asked to draw, visualize, or redraw a system, flow, or mechanism (画架构图, 时序图, 流程图, 线程模型), or when an existing diagram is hard to follow. Also use when someone wants a picture but is not sure which kind, to recommend one and let them choose. Works on its own; for a whole document or design with diagrams, use system-blueprint if it is installed.
 license: MIT
 ---
 
