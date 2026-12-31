@@ -1,98 +1,80 @@
-# Walking through a flow
+# Explaining a flow
 
-Follow one concrete example, such as order 1042, through all eight questions. If one does not apply, say why in a few words.
+Follow one concrete example, such as order 1042, through the flow. The page answers these questions, most of them in the picture.
 
-## The eight questions
+1. **What starts it?** Who or what, with an example input. How often, or how many at a time?
+2. **What happens, in order?** Which part does each step, and what goes from one to the next?
+3. **What is clever here?** The one mechanism that makes this flow what it is: grouping by key, two stages of search, retry in tiers, a cache in front. Explain it on its own, with its reason.
+4. **What is read and written?** Which tables or messages, with the example row before and after.
+5. **Who does the work, and who waits?** Which threads, how many, side by side or in line. What waits for what, and for how long at most.
+6. **When does it count as done?** When is the caller answered or the message confirmed, and what continues after that?
+7. **What if it does not work the first time?** The retry, fallback, or timeout as built: which cases, how often, how far apart, where it ends up.
+8. **Same thing twice, or in the wrong order?** What keeps the result right.
+9. **Where is it in the code?**
 
-1. **Trigger.** Who or what starts it? What does the input look like, with example values? How often?
-2. **Steps.** Which components does it pass through, over which protocol, carrying what?
-3. **Data.** What does each step read and write? Show the record before and after. Which writes succeed or fail together?
-4. **Waiting.** Who waits for whom, for how long at most, and holding what: a thread, a connection, a lock, a slot? What happens to everyone else meanwhile?
-5. **Success.** At what moment is the caller or sender told it worked? What is already safe by then, and what is still only in memory?
-6. **Failure.** Where does each failure go? How many tries, how far apart, and what happens after the last one? Who finds out?
-7. **Repeats and ordering.** What if the same input arrives twice, out of order, or twice at once? What makes that safe?
-8. **Diagnosis.** Which log line, metric, or record tells you where one instance got stuck?
+## Know the mechanism before you explain it
 
-Questions 5 and 7 are the ones most often skipped, and most lost or duplicated work hides there.
+Read the row when the flow uses it, and find the answers in the code and in the production settings.
 
-## Break it on purpose
-
-List the flow's writes and sends in order. Then ask, for each gap between two of them:
-
-- The process stops here. What exists, what is missing, and does anything finish the job later?
-- The call timed out, but the other side did the work. What does the retry do?
-- Everything pauses for an hour without a restart: the machine sleeps, the network drops, a schedule is late. When it continues, is the missed work picked up, or skipped as too old?
-- The next step is slow for an hour. What fills up first, and who is affected?
-- The old and new versions both run during a release. Can each read what the other wrote?
-
-Report only the cases with a bad ending. Give the exact order of events that leads there.
-
-## Look closer at these mechanisms
-
-Read the row when the flow uses it.
-
-| Mechanism | Check |
+| Mechanism | Find out |
 |---|---|
-| Queue or stream | Is a message confirmed before or after the work? Per message or per batch? Does one slow message hold up others? Where do messages go after the last retry? |
-| Thread or worker pool | How does it grow, how long is its queue, and what happens when both are full? Does a caller waiting on a rejected task ever return? Can tasks wait on others in the same pool? |
-| Async or event loop | What blocks the loop? Are failures of un-awaited work seen by anyone? How many operations can be in flight? |
-| Timeout | Does it cover the whole operation or each step? Do nested timeouts and retries add up to more than the caller waits? Does the work stop, or only the waiting? |
-| Retry | Which errors are retried? Is the operation safe to repeat? Do retries at several layers multiply? |
-| Lock or lease | What if the holder stalls past the expiry and then continues? |
-| Cache or copy | How stale can it be? Who invalidates it? What happens when it is empty and everyone misses at once? |
-| Database transaction | What is outside it, such as a message or an external call? |
-| Schedule | What if a run overlaps the next, is missed, or starts on two instances? |
-| Client state | What does the user see offline, on a double click, or after coming back to an old tab? |
-| Outside input or address | Follow text from the least trusted sender to every place it ends up, stored copies included. Does a part with more rights ever read it as if it were an instruction? Is it checked before use? Can a caller reach another customer's data, or make this system call an internal address? |
-| AI model call | What if the output is malformed, wrong but plausible, or steered by untrusted input? Which actions need approval? What bounds cost and loops? |
+| Queue or stream | How many are taken at once? What is kept in order, and by which key? When is a message confirmed? |
+| Thread or worker pool | How many threads, how long is the line, and what happens when it is full? Who waits for the result? |
+| Async or event loop | What runs side by side, and how much at a time? |
+| Timeout | Does it cover the whole operation or each step? Does the work stop, or only the waiting? |
+| Retry | Which errors? How often, how far apart, with what in between? How does it wait: asleep, or by pausing the source? |
+| Lock or lease | What is locked, for how long, and who takes over? |
+| Cache or copy | Who fills it, how old may it get, what empties it? |
+| Transaction | What is saved together, and what is outside? |
+| Schedule | How often, on which instance, and what does one run handle? |
+| Routing | Which questions are asked, in which order, and where does each answer lead? |
+| AI model call | What goes into the prompt, which tools may it use, what is checked in its answer, who approves? |
 
 ## Layout for one flow
 
-Five parts, in this order. The diagram gives the order, the steps give the data, the first table gives the limits, and the second gives the endings. Say each thing in one of them.
-
-A complete example, with a made-up order system. Match its length and its plainness:
-
 ````markdown
-## Checkout
+# Checkout
 
-The buyer gets an answer once the order is saved and its email is queued. The email itself comes later.
+<One or two sentences: what starts it, what comes out.>
 
-**The card is charged before the order is saved, so a crash in between loses the order**
+**Example:** buyer 7 pays for cart 77, 30.00.
 
-<sequence diagram with numbered messages, or a flowchart when conditions are the hard part>
+![What happens when a buyer presses “Pay”](checkout.svg)
 
-### Following order 1042
+## Step by step
 
-1. The browser sends cart 77 to the Order API.
-2. The API charges 30.00, using the cart number as the key.
-3. The API saves order 1042.
+1. **Check.** The Order API (`CheckoutService`) looks up product 12: 8 left, 30.00.
+2. **Pay.** It charges the card and waits 3 seconds at most.
+3. **Save.** Order 1042 is written.
 
    | | Before | After |
    |---|---|---|
    | `orders` 1042 | no row | `PAID`, 30.00 |
 
-4. The API puts `{orderId: 1042}` on the email queue.
-5. The API answers `201` with the order number.
+4. **Answer.** The buyer sees “thank you”. The receipt goes on the email queue and is sent later.
 
-### Limits and rules
+## Why the cart number is the key
+
+<The mechanism of this flow, in a few sentences, with its own small picture if it needs one.>
+
+## Good to know
 
 | Question | Answer |
 |---|---|
-| Who waits | The buyer, for all five steps. The card call gets 3 s at most. |
-| Safe when | Step 3 commits. The email is not safe until step 4. |
-| Same cart twice | One charge, because the key is the cart number. |
-| Where to look | `orders.status`, then the log line `charge` with the cart number |
+| Who works | One web thread, from start to answer |
+| Who waits | The buyer. The card call gets 3 s at most |
+| Done when | The order is saved |
+| If the card call fails | Tried once more after 1 s with the same key, then the buyer is asked to try later |
+| Same cart twice | One charge: the provider knows the key |
 
-### If it stops or fails
+## Where in the code
 
-| Where | What is left | Who fixes it | Buyer sees |
-|---|---|---|---|
-| **After 2, before 3** | Charged, no order | **Nobody** | An error, and money gone |
-| After 3, before 4 | Order, no email | Nobody | The order page, no email |
-| Card call times out | `PAYMENT_UNKNOWN` | A job, within 5 min | "Still checking" |
-| Paused for an hour, then continues | Emails still queued | The email worker, on its own | The email, an hour late |
-
-Code: `checkout.py:40`, `payments.py:88`
+- The steps: `checkout.py:40`
+- The card call and its limit: `payments.py:88`
 ````
 
-Always fill in the row for the pause, because restarts and pauses often follow different rules: a service may catch up after a restart and still drop what arrived while the machine slept. Put the worst ending first and in bold. A bad ending that depends on a longer chain of events gets a short numbered list below the table. For a new system, replace the code line with the part that owns the flow.
+A flow with several ways through, such as a query that goes to one of three stores, starts with the decision picture and then follows the most common way in detail. The other ways get a paragraph each on what differs.
+
+## Only when the user asks what can go wrong
+
+List the writes and sends in order. For each gap between two of them, ask what is left if the process stops there, what a repeat does if the other side did the work but the answer was lost, and what happens after an hour's pause. Report the cases with a bad ending: the exact order of events, what the user sees, who repairs it. Then draw the failure in red in a picture of its own.

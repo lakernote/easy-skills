@@ -1,102 +1,105 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 690" width="1120" height="690" role="img">
-<title>Both forms are written until every reader has moved</title><desc>How the points system moves from a single total to a history of points, in three stages.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 640" width="1120" height="640" role="img">
+<title>From one total to a history of points</title><desc>Three stages of a change from a balances table to a points history table.</desc>
 <defs>
-<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f2937"/></marker>
-<marker id="arrow-side" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker>
-<g id="i-service"><path d="M3 3h18v8H3zM3 13h18v8H3zM7 7h1M7 17h1M12 7h5M12 17h5"/></g>
-<g id="i-worker"><circle cx="12" cy="12" r="3.5"/><circle cx="12" cy="12" r="7"/><path d="M12 1.5V5M12 19v3.5M1.5 12H5M19 12h3.5M4.6 4.6L7 7M17 17l2.4 2.4M4.6 19.4L7 17M17 7l2.4-2.4"/></g>
+<marker id="to-ink" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f2937"/></marker>
+<marker id="to-blue" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker>
+<marker id="to-green" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker>
+<marker id="to-gray" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker>
 </defs>
 <style>
-text{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;fill:#1f2937}
-.title{font-size:24px;font-weight:700} .head{font-size:15px;font-weight:700} .name{font-size:15px;font-weight:600} .note{font-size:13px;fill:#4b5563}
-.warn{font-size:13px;font-weight:600;fill:#b03a06} .lane{font-size:16px;font-weight:700;fill:#fff} .lane-note{font-size:13px;fill:#fff} .num{font-size:13px;font-weight:700;fill:#fff}
-.line{fill:none;stroke:#1f2937;stroke-width:2;marker-end:url(#arrow)} .side{stroke:#64748b;stroke-width:1.5;marker-end:url(#arrow-side)}
-.icon{fill:#fff;stroke:#1f2937;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+text{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:13px;fill:#1f2937}
+.title{font-size:25px;font-weight:700} .sub{font-size:15px;fill:#4b5563} .head{font-size:17px;font-weight:700} .name{font-size:15px;font-weight:600}
+.item{font-size:13.5px;font-weight:600} .note{fill:#4b5563} .code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;fill:#4b5563} .big{font-size:27px;font-weight:700}
+.white{fill:#fff} .mid{text-anchor:middle} .end{text-anchor:end} .num{font-size:14px;font-weight:700;fill:#fff;text-anchor:middle}
+.card{fill:#fff;stroke-width:1.5} .open{fill:none;stroke-width:2} .wait{fill:#fff;stroke-width:1.5;stroke-dasharray:5 4} .line{fill:none;stroke-width:2.5} .thin{stroke-width:1.6} .later{stroke-dasharray:6 5}
+.icon{fill:#fff;stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round} .badge{stroke:#fff;stroke-width:2} .grid{stroke:#cbd5e1;stroke-width:1.5;fill:none}
+.ink{stroke:#1f2937} .ink-fill{fill:#1f2937} .ink-line{stroke:#1f2937;marker-end:url(#to-ink)}
+.blue{stroke:#2563eb} .blue-soft{fill:#eaf2ff} .blue-mid{fill:#cfe0ff} .blue-fill{fill:#2563eb} .blue-line{stroke:#2563eb;marker-end:url(#to-blue)}
+.green{stroke:#15803d} .green-soft{fill:#e9f8ef} .green-mid{fill:#c6ecd3} .green-fill{fill:#15803d} .green-line{stroke:#15803d;marker-end:url(#to-green)}
+.purple{stroke:#7c3aed} .purple-soft{fill:#f3edff} .purple-mid{fill:#e0d3ff} .purple-fill{fill:#7c3aed} .purple-line{stroke:#7c3aed;marker-end:url(#to-purple)}
+.orange{stroke:#c2410c} .orange-soft{fill:#fff1e8} .orange-mid{fill:#ffd9c2} .orange-fill{fill:#c2410c} .orange-line{stroke:#c2410c;marker-end:url(#to-orange)}
+.amber{stroke:#b7791f} .amber-soft{fill:#fff8e8} .amber-mid{fill:#fde9b8} .amber-fill{fill:#b7791f} .amber-line{stroke:#b7791f;marker-end:url(#to-amber)}
+.gray{stroke:#64748b} .gray-soft{fill:#f1f5f9} .gray-mid{fill:#dbe3ec} .gray-fill{fill:#64748b} .gray-line{stroke:#64748b;marker-end:url(#to-gray)}
+.red{stroke:#dc2626} .red-soft{fill:#fdecec} .red-mid{fill:#f9c8c8} .red-fill{fill:#dc2626} .red-line{stroke:#dc2626;marker-end:url(#to-red)}
 </style>
-<rect width="1120" height="690" fill="#ffffff"/>
-<text x="24" y="40" class="title">Both forms are written until every reader has moved</text>
-<text x="24" y="66" class="note">Example: buyer 7 had 100 points, then order 1042 adds 30. All tables are in one database.</text>
-<!-- One row per stage. Every part keeps its place, so only the differences catch the eye. -->
-<rect x="24" y="116" width="1072" height="150" rx="10" fill="#f3f6fa"/>
-<rect x="24" y="116" width="100" height="150" rx="10" fill="#334155"/>
-<text x="74" y="197" class="lane" text-anchor="middle">Today</text>
-<rect x="24" y="276" width="1072" height="190" rx="10" fill="#f3f6fa"/>
-<rect x="24" y="276" width="100" height="190" rx="10" fill="#334155"/>
-<text x="74" y="368" class="lane" text-anchor="middle">Together</text>
-<text x="74" y="389" class="lane-note" text-anchor="middle">both written</text>
-<rect x="24" y="476" width="1072" height="130" rx="10" fill="#f3f6fa"/>
-<rect x="24" y="476" width="100" height="130" rx="10" fill="#334155"/>
-<text x="74" y="538" class="lane" text-anchor="middle">After</text>
-<text x="74" y="559" class="lane-note" text-anchor="middle">total gone</text>
-<text x="218" y="104" class="head" text-anchor="middle">Writes</text>
-<text x="520" y="104" class="head" text-anchor="middle">Stored</text>
-<text x="812" y="104" class="head" text-anchor="middle">Reads</text>
-<text x="1010" y="104" class="head" text-anchor="middle">If they differ, trust</text>
-<path d="M284 191H424" class="line"/>
-<path d="M746 191H622" class="line"/>
-<path d="M284 322H424" class="line"/>
-<path d="M284 408H424" class="line"/>
-<path d="M746 322H622" class="line"/>
-<path d="M746 408H622" class="line side"/>
-<path d="M284 541H424" class="line"/>
-<path d="M746 541H622" class="line"/>
-<rect x="152" y="136" width="132" height="110" rx="8" fill="#e4dafc" stroke="#1f2937" stroke-width="1.6"/>
-<use href="#i-worker" x="206" y="166.5" class="icon"/>
-<text x="218" y="212" class="name" text-anchor="middle">Worker</text>
-<rect x="430" y="164" width="186" height="54" fill="#fff0b8"/>
-<path d="M430 164v54a93 9 0 0 0 186 0v-54" fill="#fff0b8" stroke="#1f2937" stroke-width="1.6"/>
-<ellipse cx="523" cy="164" rx="93" ry="9" fill="#ffe07a" stroke="#1f2937" stroke-width="1.6"/>
-<text x="523" y="195" class="name" text-anchor="middle">Total</text>
-<text x="523" y="213" class="note" text-anchor="middle">buyer 7: 130</text>
-<rect x="752" y="136" width="120" height="110" rx="8" fill="#d6ecff" stroke="#1f2937" stroke-width="1.6"/>
-<use href="#i-service" x="800" y="166.5" class="icon"/>
-<text x="812" y="212" class="name" text-anchor="middle">Points API</text>
-<rect x="152" y="290" width="132" height="150" rx="8" fill="#e4dafc" stroke="#1f2937" stroke-width="1.6"/>
-<use href="#i-worker" x="206" y="331.5" class="icon"/>
-<text x="218" y="377" class="name" text-anchor="middle">Worker</text>
-<text x="218" y="395" class="note" text-anchor="middle">both or neither</text>
-<rect x="430" y="293" width="186" height="54" fill="#fff0b8"/>
-<path d="M430 293v54a93 9 0 0 0 186 0v-54" fill="#fff0b8" stroke="#1f2937" stroke-width="1.6"/>
-<ellipse cx="523" cy="293" rx="93" ry="9" fill="#ffe07a" stroke="#1f2937" stroke-width="1.6"/>
-<text x="523" y="324" class="name" text-anchor="middle">History</text>
-<text x="523" y="342" class="note" text-anchor="middle">100 + 30</text>
-<rect x="430" y="379" width="186" height="54" fill="#fff0b8"/>
-<path d="M430 379v54a93 9 0 0 0 186 0v-54" fill="#fff0b8" stroke="#1f2937" stroke-width="1.6"/>
-<ellipse cx="523" cy="379" rx="93" ry="9" fill="#ffe07a" stroke="#1f2937" stroke-width="1.6"/>
-<text x="523" y="410" class="name" text-anchor="middle">Total</text>
-<text x="523" y="428" class="note" text-anchor="middle">buyer 7: 130</text>
-<rect x="752" y="290" width="120" height="150" rx="8" fill="#d6ecff" stroke="#1f2937" stroke-width="1.6"/>
-<use href="#i-service" x="800" y="340.5" class="icon"/>
-<text x="812" y="386" class="name" text-anchor="middle">Points API</text>
-<rect x="152" y="486" width="132" height="110" rx="8" fill="#e4dafc" stroke="#1f2937" stroke-width="1.6"/>
-<use href="#i-worker" x="206" y="516.5" class="icon"/>
-<text x="218" y="562" class="name" text-anchor="middle">Worker</text>
-<rect x="430" y="514" width="186" height="54" fill="#fff0b8"/>
-<path d="M430 514v54a93 9 0 0 0 186 0v-54" fill="#fff0b8" stroke="#1f2937" stroke-width="1.6"/>
-<ellipse cx="523" cy="514" rx="93" ry="9" fill="#ffe07a" stroke="#1f2937" stroke-width="1.6"/>
-<text x="523" y="545" class="name" text-anchor="middle">History</text>
-<text x="523" y="563" class="note" text-anchor="middle">100 + 30</text>
-<rect x="752" y="486" width="120" height="110" rx="8" fill="#d6ecff" stroke="#1f2937" stroke-width="1.6"/>
-<use href="#i-service" x="800" y="516.5" class="icon"/>
-<text x="812" y="562" class="name" text-anchor="middle">Points API</text>
-<text x="354" y="175" class="note" text-anchor="middle">add 30</text>
-<text x="684" y="175" class="note" text-anchor="middle">read</text>
-<text x="354" y="310" class="note" text-anchor="middle">add 30</text>
-<text x="354" y="428" class="note" text-anchor="middle">add 30</text>
-<text x="684" y="310" class="note" text-anchor="middle">after the switch</text>
-<text x="684" y="428" class="note" text-anchor="middle">until the switch</text>
-<text x="354" y="525" class="note" text-anchor="middle">add 30</text>
-<text x="684" y="525" class="note" text-anchor="middle">read</text>
-<text x="1010" y="196" class="note" text-anchor="middle">the total,</text>
-<text x="1010" y="214" class="note" text-anchor="middle">the only copy</text>
-<text x="1010" y="362" class="note" text-anchor="middle">the one the</text>
-<text x="1010" y="380" class="note" text-anchor="middle">API reads</text>
-<text x="1010" y="536" class="note" text-anchor="middle">the history,</text>
-<text x="1010" y="554" class="note" text-anchor="middle">the only copy</text>
-<circle cx="354" cy="322" r="11" fill="#b03a06" stroke="#fff" stroke-width="2"/><path d="M350 318l8 8M358 318l-8 8" stroke="#fff" stroke-width="2.2"/>
-<text x="354" y="352" class="warn" text-anchor="middle">an old worker</text>
-<text x="354" y="369" class="warn" text-anchor="middle">skips this</text>
-<text x="24" y="634" class="note">Together, one transaction writes both, so they can only differ through an old worker or a mistake.</text>
-<text x="24" y="658" class="note">The API can go back to the total at any time until the total is dropped. After that, it must first be rebuilt from the history.</text>
-<text x="24" y="682" class="warn">An old worker still running changes the total but not the history. The buyer loses those points when the API switches.</text>
+<rect width="1120" height="640" fill="#fff"/>
+<text x="24" y="44" class="title">From one total to a history of points</text>
+<text x="24" y="72" class="sub">Order 1042 of buyer 7, who had 100 points. The same three parts in each stage; new ones are green.</text>
+<rect x="24" y="92" width="332" height="440" rx="12" class="gray-soft"/>
+<rect x="44" y="108" width="110" height="28" rx="14" class="gray-fill"/>
+<text x="99" y="127" class="name mid white">Today</text>
+<text x="168" y="127" class="note">Only a total</text>
+<rect x="44" y="160" width="292" height="52" rx="8" class="card gray"/>
+<text x="190" y="181.5" class="name mid">Worker</text>
+<text x="190" y="200.5" class="note mid">order 1042 gives 30 points</text>
+<rect x="44" y="456" width="292" height="52" rx="8" class="card gray"/>
+<text x="190" y="477.5" class="name mid">App</text>
+<text x="190" y="496.5" class="note mid">“130 points”</text>
+<rect x="44" y="258" width="132" height="150" rx="8" class="card amber"/>
+<text x="110" y="284" class="name mid">balances</text>
+<text x="110" y="304" class="note mid">one row a buyer</text>
+<path d="M52 316H168" class="grid"/>
+<text x="60" y="342" class="item">7</text>
+<text x="92" y="342" class="item">130</text>
+<path d="M110 212V254" class="line gray-line"/>
+<path d="M110 408V452" class="line gray-line"/>
+<rect x="394" y="92" width="332" height="440" rx="12" class="blue-soft"/>
+<rect x="414" y="108" width="110" height="28" rx="14" class="blue-fill"/>
+<text x="469" y="127" class="name mid white">Together</text>
+<text x="538" y="127" class="note">Both, written in one go</text>
+<rect x="414" y="160" width="292" height="52" rx="8" class="card blue"/>
+<text x="560" y="181.5" class="name mid">Worker</text>
+<text x="560" y="200.5" class="note mid">order 1042 gives 30 points</text>
+<rect x="414" y="456" width="292" height="52" rx="8" class="card blue"/>
+<text x="560" y="477.5" class="name mid">App</text>
+<text x="560" y="496.5" class="note mid">“130 points”</text>
+<rect x="414" y="258" width="132" height="150" rx="8" class="card amber"/>
+<text x="480" y="284" class="name mid">balances</text>
+<text x="480" y="304" class="note mid">one row a buyer</text>
+<path d="M422 316H538" class="grid"/>
+<text x="430" y="342" class="item">7</text>
+<text x="462" y="342" class="item">130</text>
+<path d="M480 212V254" class="line blue-line"/>
+<path d="M480 408V452" class="line blue-line"/>
+<text x="492" y="434" class="note">first</text>
+<rect x="562" y="258" width="144" height="150" rx="8" class="card green"/>
+<text x="634" y="284" class="name mid">points_history</text>
+<text x="634" y="304" class="note mid">one row an order</text>
+<path d="M570 316H698" class="grid"/>
+<text x="574" y="342" class="item">opening:7</text>
+<text x="694" y="342" class="item end">100</text>
+<text x="574" y="370" class="item">order:1042</text>
+<text x="694" y="370" class="item end">30</text>
+<path d="M634.0 212V254" class="line green-line"/>
+<path d="M634.0 408V452" class="line green-line"/>
+<text x="646" y="434" class="note">then</text>
+<rect x="764" y="92" width="332" height="440" rx="12" class="green-soft"/>
+<rect x="784" y="108" width="110" height="28" rx="14" class="green-fill"/>
+<text x="839" y="127" class="name mid white">Afterwards</text>
+<text x="908" y="127" class="note">Only the history</text>
+<rect x="784" y="160" width="292" height="52" rx="8" class="card blue"/>
+<text x="930" y="181.5" class="name mid">Worker</text>
+<text x="930" y="200.5" class="note mid">order 1042 gives 30 points</text>
+<rect x="784" y="456" width="292" height="52" rx="8" class="card blue"/>
+<text x="930" y="477.5" class="name mid">App</text>
+<text x="930" y="496.5" class="note mid">“130 points”</text>
+<rect x="784" y="258" width="292" height="150" rx="8" class="card green"/>
+<text x="930" y="284" class="name mid">points_history</text>
+<text x="930" y="304" class="note mid">one row an order</text>
+<path d="M792 316H1068" class="grid"/>
+<text x="796" y="342" class="item">opening:7</text>
+<text x="1064" y="342" class="item end">100</text>
+<text x="796" y="370" class="item">order:1042</text>
+<text x="1064" y="370" class="item end">30</text>
+<path d="M930.0 212V254" class="line green-line"/>
+<path d="M930.0 408V452" class="line green-line"/>
+<path d="M360 312H390" class="line ink-line"/>
+<path d="M730 312H760" class="line ink-line"/>
+<rect x="24" y="552" width="1072" height="70" rx="10" class="gray-soft"/>
+<text x="44" y="580" class="note">Move on when</text>
+<text x="44" y="602" class="item">the new table exists</text>
+<text x="414" y="580" class="note">Move on when</text>
+<text x="414" y="602" class="item">no difference for two weeks</text>
+<text x="784" y="580" class="note">Way back</text>
+<text x="784" y="602" class="item">rebuild the total from the history</text>
 </svg>

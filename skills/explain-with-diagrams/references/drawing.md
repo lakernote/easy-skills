@@ -20,67 +20,73 @@ These break rendering or change the meaning:
 
 When the layout comes out tangled, first change direction (`LR` or `TD`), then reorder the lines, then split the diagram.
 
-Color flowchart boxes by role, with the same meanings as the SVG table below. Add the classes you use, then assign them, for example `class A,W work`. Give every subgraph the `zone` class, because its default yellow looks like stored data:
+Color flowchart boxes with the same meanings as in the SVG templates. Add the classes you use, then assign them, for example `class A,W blue`. Give every subgraph the `zone` class, because its default yellow looks like stored data:
 
 ```text
-classDef entry fill:#d6ecff,stroke:#1f2937,color:#1f2937
-classDef work fill:#e4dafc,stroke:#1f2937,color:#1f2937
-classDef store fill:#fff0b8,stroke:#1f2937,color:#1f2937
-classDef outside fill:#d5f2df,stroke:#1f2937,color:#1f2937
-classDef failure fill:#ffdcc7,stroke:#1f2937,color:#1f2937
-classDef zone fill:#f6f8fb,stroke:#9aa5b4,color:#1f2937
-classDef waiting fill:#ffffff,stroke:#1f2937,stroke-dasharray:5 4,color:#1f2937
+classDef blue fill:#eaf2ff,stroke:#2563eb,color:#1f2937
+classDef green fill:#e9f8ef,stroke:#15803d,color:#1f2937
+classDef purple fill:#f3edff,stroke:#7c3aed,color:#1f2937
+classDef store fill:#fff8e8,stroke:#b7791f,color:#1f2937
+classDef outside fill:#f1f5f9,stroke:#64748b,color:#1f2937
+classDef middle fill:#ffffff,stroke:#1f2937,stroke-width:2px,color:#1f2937
+classDef zone fill:#ffffff,stroke:#1f2937,color:#1f2937
 ```
 
-To make one line stand out, use `linkStyle 5 stroke:#b03a00,stroke-width:3px`. Lines are numbered from 0 in the order they are written, so check in the rendered image that the right one changed.
+Show the kind by shape as well: `A(["POST /orders"])` for a way in or out, `B["Order service"]` for a service, `C[["Orders to pack<br/>queue"]]` for middleware, `D[("Shop data<br/>SQL")]` for storage, and the class `outside` for what is not ours.
 
-Sequence diagrams have no classes; leave their colors to the viewer, with two exceptions. Group the participants with `box`, as in the skeleton in [diagram-types.md](diagram-types.md#sequence), and shade the messages of a failure so it is found at a glance. Keep the colors see-through, so the text stays readable on light and dark pages:
+To color one line, use `linkStyle 5 stroke:#2563eb,stroke-width:3px`. Lines are numbered from 0 in the order they are written, so check in the rendered image that the right one changed.
 
-```text
-else no answer within 3 s
-    rect rgba(255, 120, 40, 0.3)
-        A->>D: insert order 1042, PAYMENT_UNKNOWN
-    end
-end
-```
+Sequence diagrams have no classes. Group the participants with `box`, as in the skeleton in [diagram-types.md](diagram-types.md#sequence), with see-through colors, so the text stays readable on light and dark pages. To set off a phase, wrap it in `rect rgba(37, 99, 235, 0.08)` … `end` and start it with a `Note over`.
 
 ## SVG
 
-Copy the template for the type from `assets/` and change it. The sizes below are what makes them readable. An icon a template lacks can be copied from `overview.svg`, which has them all.
+Copy the template for the type from `assets/`, and parts it lacks from `assets/parts.svg`. An icon is a `<g id="i-…">` in `<defs>` and a `<use>` where it appears; copy both.
 
-Plan on a grid before writing coordinates: write down the x of every column and the y of every row, then place boxes in cells. [diagram-types.md](diagram-types.md) says what the rows and columns are for each type. Line up the boxes of a column, and make a box tall when several rows pass through it. Then nearly every line is straight.
+**Plan before writing coordinates.** Write down the groups and their x, y, width, and height. Give each group the width its content needs. Then place the parts inside, and only then the lines. Lay out so that most lines are straight and short.
 
-- 1120 wide, height as needed, white background so it also works on dark pages.
-- Titles 22 to 24 px, names 15 px, notes 13 px. Nothing smaller.
-- A box needs about 9 px of width per Latin character of its 15 px name and 16 px per Chinese, Japanese, or Korean character, plus 24 px of padding.
-- Leave at least 24 px between boxes, and 80 to 120 px where a labelled line runs between two columns. Five columns fit like this, with the row names in x 24 to 104:
+**Draw in this order**, because later shapes cover earlier ones: zones and frames, panels, cards, tables and icons, lines, numbers, and labels that sit on lines. A line written before the panel it enters loses its arrowhead under it.
 
-  | Column | 1 | 2 | 3 | 4 | 5 |
-  |---|---|---|---|---|---|
-  | x | 116 | 294 | 498 | 742 | 976 |
-  | Width | 90 | 110 | 150 | 134 | 108 |
+**Sizes**
 
-- The frame around what is ours runs in the gap, about 16 px outside the boxes. The words of a line that crosses it go on the wider side.
-- For a request and its reply between the same two boxes, draw two lines at least 60 px apart, with the words above the upper one and below the lower one.
-- Route lines with horizontal and vertical segments through the gaps. End each one 6 px before the box edge so the arrowhead shows.
-- Keep the template's arrow markers, line classes, and numbered circles. The checker reads the arrows from the markers.
-- Draw rows and zones first, then lines, then boxes, then labels.
-- Numbers sit on their line, near its middle and at least 20 px from the arrowhead. For a step inside a box, or a moment in time, put the number on the edge of the box or at the top of the line that marks the moment. Words go above or below the line, two to four of them, and do not touch the frame of a zone.
-- Give each box the template icon for what it is, above its name: person, chat, phone, web page, service, worker, queue, clock, card, external. Draw stored data as a cylinder. If none fits, leave the icon out. Do not copy product logos.
-- Main path lines are 2 px and dark `#1f2937`, other paths 1.5 px and gray `#64748b`, failure lines and marks orange `#b03a06`.
-- Escape `&`, `<`, and `>` in text. Include a `<title>` and a `<desc>` for screen readers.
-- Use only inline shapes and system fonts. Keep out scripts, external images, and web fonts, because many viewers block them.
+- 1120 to 1240 wide, 24 px margin, height as needed, white background so it also works on dark pages.
+- Text by class: `title` 25, `head` 17, `name` 15, `item` 13.5, `note` 13, `code` 12. Nothing smaller.
+- A Latin character of a 15 px name is about 8 px wide, of a 13 px note 7 px. A Chinese, Japanese, or Korean one is as wide as the text size. Add 24 px of padding.
+- A card with a name, a code name, and a note is 80 to 100 px high. Lines of text are 19 px apart.
+- 16 px between cards that belong together, 24 to 32 px between groups, at least 40 px where a line with a number runs.
+- Lines end 4 px before the box they point at. A line that leaves through a way-out label is two paths: one without an arrowhead up to the label, one with it from there. Bend them at right angles, in the gaps.
+- A number is a circle of 13 px radius on its line, at least 24 px before the arrowhead. In a tight place, put it on the corner of the card.
 
-Colors in the templates:
+**Classes in every template**
+
+| Use | Classes |
+|---|---|
+| Soft background of a group | `blue-soft` |
+| Panel with a border | `blue-soft blue` |
+| White card | `card blue` |
+| Filled cell, bar, or table head | `blue-mid blue`; the one that is lit: `blue-fill blue` |
+| Waiting | `wait blue` |
+| The border of the system | `open ink`, with a pill `ink-fill` for its name |
+| Way in, on the border | `blue-fill`, `rx="5"`, text `code mid white` |
+| Way out, on the border | `card blue`, `rx="5"`, text `code mid blue-fill` |
+| Middleware | `card ink` |
+| Arrow | `line blue-line`; an answer: `line thin later blue-line`; happens later: `line later blue-line` |
+| Line without arrow, such as a lifeline | `grid` |
+| Number | circle `badge blue-fill`, text `num` |
 
 | Color | Meaning |
 |---|---|
-| Blue | Where work enters |
-| Purple | Where work is done |
-| Yellow | Where data or messages are kept |
-| Green | Outside the system |
-| Orange | Failure |
-| White, dashed border | Waiting |
+| `blue`, `green`, `purple`, `orange` | The first, second, third, and fourth flow. Within one flow: groups that belong together |
+| `amber` | Keeps data |
+| `gray` | Outside, or less important |
+| `red` | A failure, only when the picture is about it |
+
+Each arrow color needs its `<marker>` in `<defs>`. When you change a flow's color, copy the marker line and change its id and fill. The checker reads the arrows from these markers.
+
+**Also**
+
+- Escape `&`, `<`, and `>` in text. Include a `<title>` and a `<desc>` for screen readers.
+- Use only inline shapes and system fonts. Scripts, external images, and web fonts are blocked by many viewers.
+- Draw simple icons for what a thing is. Do not copy product logos.
 
 ## Rendering to an image
 
@@ -102,4 +108,4 @@ If something is missing, ask before installing it on the user's machine. Do not 
 - Mermaid: `mmdc -i diagram.mmd -o diagram.png -w 1100`.
 - If the browser crashes at once in a sandbox, use a `chrome-headless-shell` from the Puppeteer or Playwright cache with `--single-process --no-zygote --no-sandbox --disable-gpu`. For `mmdc`, put the same `args` in a file passed with `-p`, together with `"executablePath"` and `"pipe": true`; without `pipe` it hangs.
 
-If two attempts fail, stop and say the diagram was not visually checked. An unseen diagram has to be simpler: at most eight boxes, one line between any two, and labels of a few words.
+If two attempts fail, stop and say the diagram was not visually checked. An unseen diagram has to stay closer to its template.

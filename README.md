@@ -6,12 +6,12 @@ Agent skills for understanding, designing, and explaining software systems. They
 
 | Skill | Use it to |
 |---|---|
-| [system-blueprint](skills/system-blueprint/SKILL.md) | Take over an existing system, design a new one, or plan a change. Goes from the whole picture down to each flow: data, who waits for whom, and where failures go. |
-| [explain-with-diagrams](skills/explain-with-diagrams/SKILL.md) | Draw a diagram that answers one question, then render it and check it. Covers overviews, sequences, data lifecycles, state machines, swimlanes, and more. |
+| [system-blueprint](skills/system-blueprint/SKILL.md) | Explain an existing system, design a new one, or plan a change. Goes from the whole picture down to each flow, with its data, threads, and settings. Pictures lead, text follows. |
+| [explain-with-diagrams](skills/explain-with-diagrams/SKILL.md) | Draw a diagram that explains how something works to someone who has never seen it, then render it and look at it. Thirteen types, each with a template. |
 
 `system-blueprint` uses `explain-with-diagrams` when both are installed. Each also works alone.
 
-![Example overview: the buyer gets an answer before the email is sent](skills/explain-with-diagrams/assets/overview.svg)
+![Example overview: how an online shop sells a lamp](skills/explain-with-diagrams/assets/overview.svg)
 
 ## Install
 
@@ -37,10 +37,10 @@ Or copy the folders inside `skills/` yourself:
 Ask in your own words:
 
 - "I'm taking over this repository. Explain the system to me."
-- "Trace what happens to an order from checkout to delivery, including failures."
+- "Trace what happens to an order from checkout to delivery."
 - "Design a webhook delivery service for 2,000 events per second."
-- "We want to split this table. What breaks, and in what order do we release it?"
-- "Draw who is waiting for whom when the queue is full."
+- "We want to split this table. How do we get there step by step?"
+- "Draw which threads exist and who waits for whom."
 
 The agent normally picks the right skill by itself. If it does not, name it, for example `$system-blueprint explain this repository` in Codex.
 
@@ -48,63 +48,69 @@ Documents go in your project's `docs/` folder, by default `docs/blueprint/`. Say
 
 ## What system-blueprint writes
 
-| File | What it is for | When |
+By default in `docs/blueprint/`. A small system gets one file with everything; a larger one is split like this:
+
+| File | What it is for | Pictures in it |
 |---|---|---|
-| `docs/blueprint/README.md` | The document to read first. A small system fits in this one file | By default |
-| `docs/blueprint/overview.svg` | The whole system in one picture, shown in the README | By default, unless you ask for a single file |
-| `docs/blueprint/<flow>.md` | One flow from start to end, such as `checkout.md` | When more than two flows are explained, or the README gets too long |
-| Other `.svg` files beside them | A data lifecycle, a swimlane, and so on | When the overview and sequences leave a question open |
-| `docs/<topic>/README.md` | One flow on its own, or a plan for one change | When that is all you asked for |
+| `README.md` | Start here: the system in one minute, a list of every flow, and the words you need | Overview |
+| `architecture.md` | Who is before and after it, what is inside, which code does what | Inside, deployment |
+| `flow-<name>.md` | One main flow from start to end, following one example | Sequence, decision, or pipeline |
+| `data.md` | Tables with example rows, what one action writes, how long it is kept | Tables, data lifecycle |
+| `threads.md` | Threads and pools, how work is shared out, who waits | Thread map, swimlane |
+| `interfaces.md` | Real names of all ways in, dependencies, and ways out, and the settings production uses | — |
 
-The document has the same sections for an old system and a new one. A section that does not apply is left out.
+An old system and a new one get the same files; a new one also gets `decisions.md`. A plan for a change is a single document with three stages: today, together, afterwards. Files that would be too short are merged.
 
-| Section | What it tells you |
-|---|---|
-| In one minute | What the system does, how it works, and the worst thing that can go wrong |
-| Purpose | Who it is for, what it leaves out, and the few terms you need |
-| Overview | Every way in, every dependency and what happens when it is down, and every output |
-| Flows | A list of all flows, and which ones are explained here |
-| Each important flow | One real example step by step: what is saved, who waits, what a repeat does, what is left after a crash |
-| Data | Where each kind of data is kept, which copy is right, and what removes it |
-| Running it | Settings and their values, limits, what to watch, how to release and roll back |
-| Decisions and risks | Why it was built this way, what was given up, and known risks, worst first. For a change, also how to go back |
+The documents explain how things work. They look for risks only when you ask.
 
 A finished example, for a 40-line queue worker: [its blueprint](skills/system-blueprint/examples/points-worker/docs/blueprint/README.md) and [a plan for changing it](skills/system-blueprint/examples/points-worker/docs/points-history/README.md).
 
 ## Which diagram for which question
 
-| Diagram | Use it to find out | How to read it |
+| Diagram | The question it answers | How to read it |
 |---|---|---|
-| Overview | What is in the system, and what is around it? | Each row is a way in, each column a place. Follow the numbers |
-| Sequence | Who sends what to whom, in what order? | Top to bottom. Colored areas separate people, our own parts, and outside systems |
-| Data lifecycle | How long does each copy live, and what removes it? | Each row is a place that keeps the data. The bar ends when the copy is removed |
-| Swimlane | Who is stuck behind whom? | Each row is a worker or a queue. Solid is working, dashed is waiting |
-| Flowchart | Which condition leads where? | Checks run down the left, endings are on the right, and the last column says who finds out |
-| State machine | Which states can it be in, and where can it get stuck? | Rows are on track, in doubt, and ended. A double edge means final |
-| Deployment | What stops when this stops? | Columns are what fails together, rows are layers. The last column has the answer |
-| Before/after | What gets better, and what does it cost? | The same columns twice. Only what changes has color |
-| Table relationships | How do the records belong together? | Real rows. The same key has the same color |
+| Overview | What is this system, and who uses it for what? | Top to bottom: who uses it, the ways in on the border, services, middleware and storage inside, the ways out, and what is outside. One color for each flow |
+| Inside | Which part of the code does what? | Three layers: way in, work, way out. The small names are the ones in the code |
+| Sequence | Who does what, in which order, and who waits? | Top to bottom, in named phases. Solid is working, dashed is waiting |
+| Pipeline | How does a lot become a little? | Left to right. The height is how much is left, the bar below is the time |
+| Thread map | Which threads exist, and does the one who asked wait? | One box for each way of sharing out work, then a table of all pools |
+| Swimlane | What do several workers do at the same time? | One lane for each worker, left to right. Same color belongs together |
+| Tables | Which rows does one action write, and how are they found again? | Real rows. The same value has the same color everywhere |
+| Data lifecycle | Where does this record live, from start to end? | The line on top is its life, the bars below are where it is kept |
+| State machine | Which states can it be in? | The normal life runs along the top, side ways go down |
+| Decision | Which way does it go, and when? | Questions run down the middle. Each answer leads to a place |
+| Deployment | Where does it run, and how many copies? | Frames are places. Follow the numbers for one request |
+| Comparison | How do two approaches differ? | The same task done both ways, then the same questions asked of both |
+| Before/after | What does this change alter? | Gray is before. Only new parts have a new color |
 
-In all of them, orange marks the problem to watch.
+The overview is at the top of this page. Click any of the others to see it in full. All icons and parts are in [one file to copy from](skills/explain-with-diagrams/assets/parts.svg).
 
-The overview is at the top of this page. Sequences are drawn in Mermaid; [here is one](skills/system-blueprint/examples/points-worker/docs/blueprint/README.md#4-add-points). Click any of the others to see it in full.
+Color says which flow. Shape says what kind of thing it is: a filled label on the border is a way in, a white one a way out, a dark box is middleware, amber is storage, and gray is outside.
 
 <table>
 <tr>
-<td width="50%"><b>Data lifecycle</b><br><a href="skills/explain-with-diagrams/assets/lifecycle.svg"><img src="skills/explain-with-diagrams/assets/lifecycle.svg" alt="Data lifecycle"></a></td>
-<td width="50%"><b>Swimlane</b><br><a href="skills/explain-with-diagrams/assets/swimlane.svg"><img src="skills/explain-with-diagrams/assets/swimlane.svg" alt="Swimlane"></a></td>
+<td width="50%"><b>Inside</b><br><a href="skills/explain-with-diagrams/assets/inside.svg"><img src="skills/explain-with-diagrams/assets/inside.svg" alt="Inside"></a></td>
+<td width="50%"><b>Sequence</b><br><a href="skills/explain-with-diagrams/assets/sequence.svg"><img src="skills/explain-with-diagrams/assets/sequence.svg" alt="Sequence"></a></td>
 </tr>
 <tr>
-<td width="50%"><b>Flowchart</b><br><a href="skills/explain-with-diagrams/assets/decision.svg"><img src="skills/explain-with-diagrams/assets/decision.svg" alt="Flowchart"></a></td>
+<td width="50%"><b>Pipeline</b><br><a href="skills/explain-with-diagrams/assets/pipeline.svg"><img src="skills/explain-with-diagrams/assets/pipeline.svg" alt="Pipeline"></a></td>
+<td width="50%"><b>Thread map</b><br><a href="skills/explain-with-diagrams/assets/thread-map.svg"><img src="skills/explain-with-diagrams/assets/thread-map.svg" alt="Thread map"></a></td>
+</tr>
+<tr>
+<td width="50%"><b>Swimlane</b><br><a href="skills/explain-with-diagrams/assets/swimlane.svg"><img src="skills/explain-with-diagrams/assets/swimlane.svg" alt="Swimlane"></a></td>
+<td width="50%"><b>Tables</b><br><a href="skills/explain-with-diagrams/assets/tables.svg"><img src="skills/explain-with-diagrams/assets/tables.svg" alt="Tables"></a></td>
+</tr>
+<tr>
+<td width="50%"><b>Data lifecycle</b><br><a href="skills/explain-with-diagrams/assets/lifecycle.svg"><img src="skills/explain-with-diagrams/assets/lifecycle.svg" alt="Data lifecycle"></a></td>
 <td width="50%"><b>State machine</b><br><a href="skills/explain-with-diagrams/assets/state.svg"><img src="skills/explain-with-diagrams/assets/state.svg" alt="State machine"></a></td>
 </tr>
 <tr>
+<td width="50%"><b>Decision</b><br><a href="skills/explain-with-diagrams/assets/decision.svg"><img src="skills/explain-with-diagrams/assets/decision.svg" alt="Decision"></a></td>
 <td width="50%"><b>Deployment</b><br><a href="skills/explain-with-diagrams/assets/deployment.svg"><img src="skills/explain-with-diagrams/assets/deployment.svg" alt="Deployment"></a></td>
-<td width="50%"><b>Before/after</b><br><a href="skills/explain-with-diagrams/assets/before-after.svg"><img src="skills/explain-with-diagrams/assets/before-after.svg" alt="Before/after"></a></td>
 </tr>
 <tr>
-<td width="50%"><b>Table relationships</b><br><a href="skills/explain-with-diagrams/assets/tables.svg"><img src="skills/explain-with-diagrams/assets/tables.svg" alt="Table relationships"></a></td>
-<td></td>
+<td width="50%"><b>Comparison</b><br><a href="skills/explain-with-diagrams/assets/compare.svg"><img src="skills/explain-with-diagrams/assets/compare.svg" alt="Comparison"></a></td>
+<td width="50%"><b>Before/after</b><br><a href="skills/explain-with-diagrams/assets/before-after.svg"><img src="skills/explain-with-diagrams/assets/before-after.svg" alt="Before/after"></a></td>
 </tr>
 </table>
 

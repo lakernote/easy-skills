@@ -6,11 +6,9 @@
 
 Support must be able to tell a buyer which order gave which points. Today only a total exists. We add a table with one row per order, let the worker fill it, move the app over to it, and then drop the old total. Because each order can be in the new table only once, this also ends the doubled points.
 
-**Watch out:** an old worker changes the total without writing history. If one is still running after the opening rows are created, buyers lose its points when the app switches. The [hourly comparison](#what-changes-in-the-data) shows this, so the switch waits for it.
-
 ## The three stages
 
-![Both forms are written in one transaction until every reader has moved](stages.svg)
+![From one total to a history of points](stages.svg)
 
 | | Today | Together | Afterwards |
 |---|---|---|---|
@@ -43,7 +41,7 @@ The worker inserts the history row first. Only if that row is new does it add to
 
 Opening rows are added once no old worker is running, one buyer per transaction: lock their total, then add up their history in a second query, then insert the difference. Adding up before locking could miss an order that arrives in between.
 
-From then on this comparison runs every hour, and must find nobody:
+From then on this comparison runs every hour. It finds buyers whose order was handled by a forgotten old worker, which writes only the total. The app switches over only when it finds nobody:
 
 ```sql
 SELECT b.buyer_id FROM balances b
@@ -52,7 +50,7 @@ GROUP BY b.buyer_id, b.points
 HAVING b.points <> COALESCE(SUM(h.points), 0);
 ```
 
-## Decisions and risks
+## Decisions
 
 | Decision | Chosen, and why | Given up | What would change it |
 |---|---|---|---|
@@ -61,7 +59,9 @@ HAVING b.points <> COALESCE(SUM(h.points), 0);
 | Points already doubled (*undecided*) | Leave them in the opening row. There is no record to correct them from | Buyers keep points they did not earn | Someone can list the affected orders |
 | Smaller fix for doubling only | Not chosen: a table of counted orders would be enough for that | It is a day's work with no move at all | Support no longer needs the history |
 
-| Risk | What the user sees | What to do |
+## Check before each step
+
+| Case | What the user would see | What to do |
 |---|---|---|
 | An old worker is still running when opening rows are added | Points missing after the switch | Check the deployment tool first, and switch only after a clean comparison |
 | Something else reads `balances`, such as a report (*unknown*) | It breaks when the total is dropped | Search other repositories and the database's access log before dropping it |

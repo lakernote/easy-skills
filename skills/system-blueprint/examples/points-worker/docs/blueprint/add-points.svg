@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 640" width="1120" height="640" role="img">
+<title>How order 1042 becomes 30 points</title><desc>Sequence of adding points: the shop queues the order, the worker saves points, then confirms the message.</desc>
+<defs>
+<marker id="to-blue" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker>
+<g id="i-cart"><path d="M1 3h4l3 12h11l3-9H6"/><circle cx="9" cy="20" r="1.8"/><circle cx="18" cy="20" r="1.8"/></g>
+<g id="i-queue"><path d="M1 6h22v12H1zM8.3 6v12M15.7 6v12"/></g>
+<g id="i-worker"><circle cx="12" cy="12" r="3.5"/><circle cx="12" cy="12" r="7"/><path d="M12 1.5V5M12 19v3.5M1.5 12H5M19 12h3.5M4.6 4.6L7 7M17 17l2.4 2.4M4.6 19.4L7 17M17 7l2.4-2.4"/></g>
+<g id="i-database"><path d="M3 5v14c0 4 18 4 18 0V5"/><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 12c0 4 18 4 18 0"/></g>
+</defs>
+<style>
+text{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:13px;fill:#1f2937}
+.title{font-size:25px;font-weight:700} .sub{font-size:15px;fill:#4b5563} .head{font-size:17px;font-weight:700} .name{font-size:15px;font-weight:600}
+.item{font-size:13.5px;font-weight:600} .note{fill:#4b5563} .code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;fill:#4b5563} .big{font-size:27px;font-weight:700}
+.white{fill:#fff} .mid{text-anchor:middle} .end{text-anchor:end} .num{font-size:14px;font-weight:700;fill:#fff;text-anchor:middle}
+.card{fill:#fff;stroke-width:1.5} .open{fill:none;stroke-width:2} .wait{fill:#fff;stroke-width:1.5;stroke-dasharray:5 4} .line{fill:none;stroke-width:2.5} .thin{stroke-width:1.6} .later{stroke-dasharray:6 5}
+.icon{fill:#fff;stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round} .badge{stroke:#fff;stroke-width:2} .grid{stroke:#cbd5e1;stroke-width:1.5;fill:none}
+.ink{stroke:#1f2937} .ink-fill{fill:#1f2937} .ink-line{stroke:#1f2937;marker-end:url(#to-ink)}
+.blue{stroke:#2563eb} .blue-soft{fill:#eaf2ff} .blue-mid{fill:#cfe0ff} .blue-fill{fill:#2563eb} .blue-line{stroke:#2563eb;marker-end:url(#to-blue)}
+.green{stroke:#15803d} .green-soft{fill:#e9f8ef} .green-mid{fill:#c6ecd3} .green-fill{fill:#15803d} .green-line{stroke:#15803d;marker-end:url(#to-green)}
+.purple{stroke:#7c3aed} .purple-soft{fill:#f3edff} .purple-mid{fill:#e0d3ff} .purple-fill{fill:#7c3aed} .purple-line{stroke:#7c3aed;marker-end:url(#to-purple)}
+.orange{stroke:#c2410c} .orange-soft{fill:#fff1e8} .orange-mid{fill:#ffd9c2} .orange-fill{fill:#c2410c} .orange-line{stroke:#c2410c;marker-end:url(#to-orange)}
+.amber{stroke:#b7791f} .amber-soft{fill:#fff8e8} .amber-mid{fill:#fde9b8} .amber-fill{fill:#b7791f} .amber-line{stroke:#b7791f;marker-end:url(#to-amber)}
+.gray{stroke:#64748b} .gray-soft{fill:#f1f5f9} .gray-mid{fill:#dbe3ec} .gray-fill{fill:#64748b} .gray-line{stroke:#64748b;marker-end:url(#to-gray)}
+.red{stroke:#dc2626} .red-soft{fill:#fdecec} .red-mid{fill:#f9c8c8} .red-fill{fill:#dc2626} .red-line{stroke:#dc2626;marker-end:url(#to-red)}
+</style>
+<rect width="1120" height="640" fill="#fff"/>
+<text x="24" y="44" class="title">How order 1042 becomes 30 points</text>
+<text x="24" y="72" class="sub">Buyer 7 has 100 points and pays 30.00.</text>
+<rect x="760" y="56" width="22" height="16" rx="4" class="blue-fill"/>
+<text x="790" y="69" class="item">working</text>
+<rect x="870" y="56" width="22" height="16" rx="4" class="wait blue"/>
+<text x="900" y="69" class="item">waiting for someone else</text>
+<rect x="24" y="186" width="1072" height="96" rx="10" class="blue-soft"/>
+<text x="40" y="214" class="head blue-fill">1. Hand over</text>
+<text x="40" y="236" class="note">The shop is done.</text>
+<rect x="24" y="292" width="1072" height="196" rx="10" class="blue-soft"/>
+<text x="40" y="320" class="head blue-fill">2. Add</text>
+<text x="40" y="342" class="note">Points first,</text>
+<text x="40" y="361" class="note">then “finished”.</text>
+<rect x="24" y="498" width="1072" height="122" rx="10" class="blue-soft"/>
+<text x="40" y="526" class="head blue-fill">3. Look</text>
+<text x="40" y="548" class="note">Any time later.</text>
+<path d="M240 172V620" class="grid"/>
+<rect x="150" y="96" width="180" height="76" rx="10" class="gray-soft gray"/>
+<use href="#i-cart" class="icon gray" transform="translate(165.4 121) scale(1.05)"/>
+<text x="258" y="130" class="name mid">Shop</text>
+<text x="258" y="151" class="note mid">outside</text>
+<path d="M480 172V620" class="grid"/>
+<rect x="390" y="96" width="180" height="76" rx="10" class="amber-soft amber"/>
+<use href="#i-queue" class="icon amber" transform="translate(405.4 121) scale(1.05)"/>
+<text x="498" y="130" class="name mid">Paid orders</text>
+<text x="498" y="151" class="note mid">queue</text>
+<path d="M740 172V620" class="grid"/>
+<rect x="650" y="96" width="180" height="76" rx="10" class="blue-soft blue"/>
+<use href="#i-worker" class="icon blue" transform="translate(665.4 121) scale(1.05)"/>
+<text x="758" y="130" class="name mid">Worker</text>
+<text x="758" y="151" class="code mid">worker.py</text>
+<path d="M980 172V620" class="grid"/>
+<rect x="890" y="96" width="180" height="76" rx="10" class="amber-soft amber"/>
+<use href="#i-database" class="icon amber" transform="translate(905.4 121) scale(1.05)"/>
+<text x="998" y="130" class="name mid">Balances</text>
+<text x="998" y="151" class="code mid">balances</text>
+<rect x="232" y="214" width="16" height="48" rx="4" class="blue-fill"/>
+<rect x="732" y="316" width="16" height="56" rx="4" class="blue-fill"/>
+<rect x="732" y="376" width="16" height="34" rx="4" class="wait blue"/>
+<rect x="732" y="414" width="16" height="50" rx="4" class="blue-fill"/>
+<path d="M250 240H476" class="line blue-line"/>
+<text x="366" y="231" class="item mid">1042, buyer 7, 30.00</text>
+<circle cx="258" cy="240" r="13" class="badge blue-fill"/>
+<text x="258" y="245" class="num">1</text>
+<path d="M481 330H728" class="line blue-line"/>
+<text x="616" y="321" class="item mid">order 1042</text>
+<circle cx="489" cy="330" r="13" class="badge blue-fill"/>
+<text x="489" y="335" class="num">2</text>
+<path d="M750 374H976" class="line blue-line"/>
+<text x="866" y="365" class="item mid">buyer 7: add 30</text>
+<circle cx="758" cy="374" r="13" class="badge blue-fill"/>
+<text x="758" y="379" class="num">3</text>
+<path d="M979 412H752" class="line thin later blue-line"/>
+<text x="854" y="403" class="note mid">saved: 130</text>
+<path d="M730 452H484" class="line blue-line"/>
+<text x="604" y="443" class="item mid">finished, forget it</text>
+<circle cx="722" cy="452" r="13" class="badge blue-fill"/>
+<text x="722" y="457" class="num">4</text>
+<text x="228" y="350" class="note"></text>
+<rect x="250" y="384" width="212" height="62" rx="8" class="card amber"/>
+<text x="356" y="410" class="item mid">hidden for 30 s</text>
+<text x="356" y="430" class="note mid">then tried again, if not finished</text>
+<rect x="770" y="528" width="190" height="64" rx="8" class="card green"/>
+<text x="865" y="555.5" class="name mid">130 points</text>
+<text x="865" y="574.5" class="note mid">the app reads the row</text>
+<path d="M960 560H980" class="grid"/>
+</svg>

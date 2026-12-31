@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 640" width="1120" height="640" role="img">
+<title>Three ways the shop shares out work</title><desc>Thread model overview with three patterns: do it yourself, split it and wait, hand it over and go on.</desc>
+<defs>
+<marker id="to-blue" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker>
+<marker id="to-green" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker>
+<marker id="to-purple" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7c3aed"/></marker>
+</defs>
+<style>
+text{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:13px;fill:#1f2937}
+.title{font-size:25px;font-weight:700} .sub{font-size:15px;fill:#4b5563} .head{font-size:17px;font-weight:700} .name{font-size:15px;font-weight:600}
+.item{font-size:13.5px;font-weight:600} .note{fill:#4b5563} .code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;fill:#4b5563} .big{font-size:27px;font-weight:700}
+.white{fill:#fff} .mid{text-anchor:middle} .end{text-anchor:end} .num{font-size:14px;font-weight:700;fill:#fff;text-anchor:middle}
+.card{fill:#fff;stroke-width:1.5} .open{fill:none;stroke-width:2} .wait{fill:#fff;stroke-width:1.5;stroke-dasharray:5 4} .line{fill:none;stroke-width:2.5} .thin{stroke-width:1.6} .later{stroke-dasharray:6 5}
+.icon{fill:#fff;stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round} .badge{stroke:#fff;stroke-width:2} .grid{stroke:#cbd5e1;stroke-width:1.5;fill:none}
+.ink{stroke:#1f2937} .ink-fill{fill:#1f2937} .ink-line{stroke:#1f2937;marker-end:url(#to-ink)}
+.blue{stroke:#2563eb} .blue-soft{fill:#eaf2ff} .blue-mid{fill:#cfe0ff} .blue-fill{fill:#2563eb} .blue-line{stroke:#2563eb;marker-end:url(#to-blue)}
+.green{stroke:#15803d} .green-soft{fill:#e9f8ef} .green-mid{fill:#c6ecd3} .green-fill{fill:#15803d} .green-line{stroke:#15803d;marker-end:url(#to-green)}
+.purple{stroke:#7c3aed} .purple-soft{fill:#f3edff} .purple-mid{fill:#e0d3ff} .purple-fill{fill:#7c3aed} .purple-line{stroke:#7c3aed;marker-end:url(#to-purple)}
+.orange{stroke:#c2410c} .orange-soft{fill:#fff1e8} .orange-mid{fill:#ffd9c2} .orange-fill{fill:#c2410c} .orange-line{stroke:#c2410c;marker-end:url(#to-orange)}
+.amber{stroke:#b7791f} .amber-soft{fill:#fff8e8} .amber-mid{fill:#fde9b8} .amber-fill{fill:#b7791f} .amber-line{stroke:#b7791f;marker-end:url(#to-amber)}
+.gray{stroke:#64748b} .gray-soft{fill:#f1f5f9} .gray-mid{fill:#dbe3ec} .gray-fill{fill:#64748b} .gray-line{stroke:#64748b;marker-end:url(#to-gray)}
+.red{stroke:#dc2626} .red-soft{fill:#fdecec} .red-mid{fill:#f9c8c8} .red-fill{fill:#dc2626} .red-line{stroke:#dc2626;marker-end:url(#to-red)}
+</style>
+<rect width="1120" height="640" fill="#fff"/>
+<text x="24" y="44" class="title">Three ways the shop shares out work</text>
+<text x="24" y="72" class="sub">Who does the work, and does the one who asked wait for it?</text>
+<rect x="24" y="96" width="344" height="326" rx="12" class="blue-soft"/>
+<text x="44" y="126" class="head blue-fill">Do it yourself</text>
+<text x="44" y="150" class="note">The thread that got the request</text>
+<text x="44" y="169" class="note">does everything.</text>
+<rect x="388" y="96" width="344" height="326" rx="12" class="green-soft"/>
+<text x="408" y="126" class="head green-fill">Split it and wait</text>
+<text x="408" y="150" class="note">One thread hands out parts,</text>
+<text x="408" y="169" class="note">then puts the results together.</text>
+<rect x="752" y="96" width="344" height="326" rx="12" class="purple-soft"/>
+<text x="772" y="126" class="head purple-fill">Hand it over and go on</text>
+<text x="772" y="150" class="note">One thread leaves a note.</text>
+<text x="772" y="169" class="note">Another one does it later.</text>
+<rect x="44" y="234" width="120" height="56" rx="8" class="card blue"/>
+<text x="104" y="257.5" class="name mid">Web thread</text>
+<text x="104" y="276.5" class="note mid">1 of 200</text>
+<rect x="248" y="190" width="100" height="40" rx="8" class="card blue"/>
+<text x="298" y="215" class="name mid">check</text>
+<rect x="248" y="242" width="100" height="40" rx="8" class="card blue"/>
+<text x="298" y="267" class="name mid">save</text>
+<rect x="248" y="294" width="100" height="40" rx="8" class="card blue"/>
+<text x="298" y="319" class="name mid">answer</text>
+<path d="M164 250H200V210H244" class="line blue-line"/>
+<path d="M298 230V242M298 282V294" class="blue"/>
+<text x="44" y="316" class="note">busy all the time</text>
+<text x="44" y="335" class="note">until the answer</text>
+<rect x="408" y="234" width="112" height="56" rx="8" class="card green"/>
+<text x="464" y="257.5" class="name mid">Timer</text>
+<text x="464" y="276.5" class="note mid">1 thread</text>
+<rect x="576" y="192" width="136" height="40" rx="8" class="card green"/>
+<text x="644" y="217" class="name mid">north</text>
+<path d="M520 262H548V212H572" class="line green-line"/>
+<rect x="576" y="242" width="136" height="40" rx="8" class="card green"/>
+<text x="644" y="267" class="name mid">south</text>
+<path d="M520 262H548V262H572" class="line green-line"/>
+<rect x="576" y="292" width="136" height="40" rx="8" class="card green"/>
+<text x="644" y="317" class="name mid">west</text>
+<path d="M520 262H548V312H572" class="line green-line"/>
+<text x="408" y="316" class="note">waits for all three,</text>
+<text x="408" y="335" class="note">60 s at most</text>
+<text x="644" y="358" class="note mid">pool of 8 threads</text>
+<rect x="772" y="234" width="112" height="56" rx="8" class="card purple"/>
+<text x="828" y="257.5" class="name mid">Web thread</text>
+<text x="828" y="276.5" class="note mid">1 of 200</text>
+<rect x="912" y="240" width="66" height="44" rx="7" class="card purple"/>
+<rect x="920" y="254" width="14" height="16" rx="2.5" class="purple purple-mid"/>
+<rect x="938" y="254" width="14" height="16" rx="2.5" class="purple purple-mid"/>
+<rect x="956" y="254" width="14" height="16" rx="2.5" class="purple purple-mid"/>
+<rect x="1004" y="234" width="74" height="56" rx="8" class="card purple"/>
+<text x="1041" y="257.5" class="name mid">Mailer</text>
+<text x="1041" y="276.5" class="note mid">2</text>
+<path d="M884 262H908" class="line purple-line"/>
+<path d="M978 262H1000" class="line purple-line"/>
+<text x="772" y="316" class="note">free again at once</text>
+<text x="945" y="316" class="note mid">the queue</text>
+<text x="1041" y="316" class="note mid">when it can</text>
+<text x="44" y="404" class="note">Used by</text>
+<text x="108" y="404" class="item">Checkout, order page</text>
+<text x="408" y="404" class="note">Used by</text>
+<text x="472" y="404" class="item">Nightly report, bulk import</text>
+<text x="772" y="404" class="note">Used by</text>
+<text x="836" y="404" class="item">Receipts, search updates</text>
+<!-- The same facts as a table: names as in the code, sizes as they are in production. -->
+<rect x="24" y="442" width="1072" height="172" rx="10" class="gray-soft"/>
+<text x="44" y="470" class="note">Pool</text>
+<text x="388" y="470" class="note">Threads</text>
+<text x="560" y="470" class="note">Can wait in line</text>
+<text x="790" y="470" class="note">When the line is full</text>
+<path d="M40 482H1080" class="grid"/>
+<text x="44" y="509" class="code">web-request</text>
+<text x="388" y="509" class="item">200</text>
+<text x="560" y="509" class="">100 requests</text>
+<text x="790" y="509" class="">answers 503, try again later</text>
+<path d="M40 524H1080" class="grid"/>
+<text x="44" y="551" class="code">report-pool</text>
+<text x="388" y="551" class="item">8</text>
+<text x="560" y="551" class="">no limit</text>
+<text x="790" y="551" class="">never full</text>
+<path d="M40 566H1080" class="grid"/>
+<text x="44" y="593" class="code">mail-pool</text>
+<text x="388" y="593" class="item">2</text>
+<text x="560" y="593" class="">10,000 emails</text>
+<text x="790" y="593" class="">the web thread sends it itself</text>
+</svg>

@@ -1,120 +1,276 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 700" width="1120" height="700" role="img">
-<title>The buyer gets an answer before the email is sent</title><desc>Overview of an example order system. Order 1042 is charged, saved, and answered. The email is sent later from a queue.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 1076" width="1240" height="1076" role="img">
+<title>How an online shop sells a lamp</title><desc>Overview of an example shop. A visitor looks for a lamp, a buyer pays for it, the warehouse sends it. Shows users, ways in, services, a queue, storage, ways out, and outside systems.</desc>
 <defs>
-<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f2937"/></marker>
-<marker id="arrow-side" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker>
-<g id="i-person"><circle cx="12" cy="7" r="4.5"/><path d="M3 22c0-6 4-8.5 9-8.5s9 2.5 9 8.5z"/></g>
-<g id="i-chat"><path d="M2 4h20v13H11l-5 5v-5H2z"/><path d="M7 9h10M7 13h6"/></g>
-<g id="i-phone"><path d="M6 2l4 5-2 3c1 3 3 5 6 6l3-2 5 4c-1 3-3 4-5 4C9 21 3 14 2 7c0-2 1-4 4-5z"/></g>
-<g id="i-web"><path d="M2 4h20v16H2zM2 9h20M5 6.5h1M8 6.5h1"/></g>
+<marker id="to-blue" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker>
+<marker id="to-green" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker>
+<marker id="to-purple" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7c3aed"/></marker>
+<g id="i-search"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></g>
+<g id="i-cart"><path d="M1 3h4l3 12h11l3-9H6"/><circle cx="9" cy="20" r="1.8"/><circle cx="18" cy="20" r="1.8"/></g>
+<g id="i-parcel"><path d="M2 7l10-5 10 5v10l-10 5-10-5zM2 7l10 5 10-5M12 12v10M7 4.5l10 5"/></g>
 <g id="i-service"><path d="M3 3h18v8H3zM3 13h18v8H3zM7 7h1M7 17h1M12 7h5M12 17h5"/></g>
 <g id="i-worker"><circle cx="12" cy="12" r="3.5"/><circle cx="12" cy="12" r="7"/><path d="M12 1.5V5M12 19v3.5M1.5 12H5M19 12h3.5M4.6 4.6L7 7M17 17l2.4 2.4M4.6 19.4L7 17M17 7l2.4-2.4"/></g>
-<g id="i-queue"><path d="M1 6h22v12H1zM8.3 6v12M15.7 6v12"/></g>
-<g id="i-clock"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 3"/></g>
-<g id="i-external"><path d="M7 19a5 5 0 0 1-.5-10A6.5 6.5 0 0 1 19 10.5 4.3 4.3 0 0 1 18.5 19z"/></g>
+<g id="i-database"><path d="M3 5v14c0 4 18 4 18 0V5"/><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 12c0 4 18 4 18 0"/></g>
+<g id="i-folder"><path d="M2 5h7l2 3h11v12H2z"/></g>
+<g id="i-file"><path d="M4 2h11l5 5v15H4zM15 2v5h5M8 12h8M8 16h8"/></g>
 <g id="i-card"><path d="M2 5h20v14H2zM2 10h20M6 15h5"/></g>
+<g id="i-cloud"><path d="M7 19a5 5 0 0 1-.5-10A6.5 6.5 0 0 1 19 10.5 4.3 4.3 0 0 1 18.5 19z"/></g>
 </defs>
 <style>
-text{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;fill:#1f2937}
-.title{font-size:24px;font-weight:700} .head{font-size:15px;font-weight:700} .name{font-size:15px;font-weight:600} .note{font-size:13px;fill:#4b5563}
-.warn{font-size:13px;font-weight:600;fill:#b03a06} .lane{font-size:16px;font-weight:700;fill:#fff} .lane-note{font-size:13px;fill:#fff} .num{font-size:13px;font-weight:700;fill:#fff}
-.line{fill:none;stroke:#1f2937;stroke-width:2;marker-end:url(#arrow)} .side{stroke:#64748b;stroke-width:1.5;marker-end:url(#arrow-side)}
-.icon{fill:#fff;stroke:#1f2937;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+text{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:13px;fill:#1f2937}
+.title{font-size:25px;font-weight:700} .sub{font-size:15px;fill:#4b5563} .head{font-size:17px;font-weight:700} .name{font-size:15px;font-weight:600}
+.item{font-size:13.5px;font-weight:600} .note{fill:#4b5563} .code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;fill:#4b5563} .big{font-size:27px;font-weight:700}
+.white{fill:#fff} .mid{text-anchor:middle} .end{text-anchor:end} .num{font-size:14px;font-weight:700;fill:#fff;text-anchor:middle}
+.card{fill:#fff;stroke-width:1.5} .open{fill:none;stroke-width:2} .wait{fill:#fff;stroke-width:1.5;stroke-dasharray:5 4} .line{fill:none;stroke-width:2.5} .thin{stroke-width:1.6} .later{stroke-dasharray:6 5}
+.icon{fill:#fff;stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round} .badge{stroke:#fff;stroke-width:2} .grid{stroke:#cbd5e1;stroke-width:1.5;fill:none}
+.ink{stroke:#1f2937} .ink-fill{fill:#1f2937} .ink-line{stroke:#1f2937;marker-end:url(#to-ink)}
+.blue{stroke:#2563eb} .blue-soft{fill:#eaf2ff} .blue-mid{fill:#cfe0ff} .blue-fill{fill:#2563eb} .blue-line{stroke:#2563eb;marker-end:url(#to-blue)}
+.green{stroke:#15803d} .green-soft{fill:#e9f8ef} .green-mid{fill:#c6ecd3} .green-fill{fill:#15803d} .green-line{stroke:#15803d;marker-end:url(#to-green)}
+.purple{stroke:#7c3aed} .purple-soft{fill:#f3edff} .purple-mid{fill:#e0d3ff} .purple-fill{fill:#7c3aed} .purple-line{stroke:#7c3aed;marker-end:url(#to-purple)}
+.orange{stroke:#c2410c} .orange-soft{fill:#fff1e8} .orange-mid{fill:#ffd9c2} .orange-fill{fill:#c2410c} .orange-line{stroke:#c2410c;marker-end:url(#to-orange)}
+.amber{stroke:#b7791f} .amber-soft{fill:#fff8e8} .amber-mid{fill:#fde9b8} .amber-fill{fill:#b7791f} .amber-line{stroke:#b7791f;marker-end:url(#to-amber)}
+.gray{stroke:#64748b} .gray-soft{fill:#f1f5f9} .gray-mid{fill:#dbe3ec} .gray-fill{fill:#64748b} .gray-line{stroke:#64748b;marker-end:url(#to-gray)}
+.red{stroke:#dc2626} .red-soft{fill:#fdecec} .red-mid{fill:#f9c8c8} .red-fill{fill:#dc2626} .red-line{stroke:#dc2626;marker-end:url(#to-red)}
 </style>
-<rect width="1120" height="700" fill="#ffffff"/>
-<text x="24" y="40" class="title">The buyer gets an answer before the email is sent</text>
-<text x="24" y="66" class="note">Example: order 1042. Follow the numbers 1 to 7. Thin gray lines are other uses.</text>
-<!-- Rows: one per channel, named by who starts it and what is special about it. -->
-<rect x="24" y="116" width="1072" height="180" rx="10" fill="#f3f6fa"/>
-<rect x="24" y="116" width="88" height="180" rx="10" fill="#334155"/>
-<text x="68" y="203" class="lane" text-anchor="middle">Checkout</text>
-<text x="68" y="224" class="lane-note" text-anchor="middle">buyer waits</text>
-<rect x="24" y="306" width="1072" height="150" rx="10" fill="#f3f6fa"/>
-<rect x="24" y="306" width="88" height="150" rx="10" fill="#334155"/>
-<text x="68" y="378" class="lane" text-anchor="middle">Email</text>
-<text x="68" y="399" class="lane-note" text-anchor="middle">later</text>
-<rect x="24" y="466" width="1072" height="110" rx="10" fill="#f3f6fa"/>
-<rect x="24" y="466" width="88" height="110" rx="10" fill="#334155"/>
-<text x="68" y="518" class="lane" text-anchor="middle">Support</text>
-<text x="68" y="539" class="lane-note" text-anchor="middle">read only</text>
-<!-- Columns: where things run. The dashed frame is what we own. -->
-<rect x="288" y="84" width="592" height="504" rx="10" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 4"/>
-<text x="174" y="104" class="head" text-anchor="middle">People</text>
-<text x="584" y="104" class="head" text-anchor="middle">Order system (ours)</text>
-<text x="1018" y="104" class="head" text-anchor="middle">External</text>
-<!-- Lines: straight wherever possible. -->
-<path d="M224 160H298" class="line"/>
-<path d="M424 160H946" class="line"/>
-<path d="M424 238H542" class="line"/>
-<path d="M304 238H230" class="line"/>
-<path d="M424 384H542" class="line"/>
-<path d="M676 384H738" class="line"/>
-<path d="M864 384H946" class="line"/>
-<path d="M224 521H298" class="line side"/>
-<path d="M804 434V480" class="line side"/>
-<!-- Boxes. Order API is tall because all three rows go through it. -->
-<rect x="124" y="144" width="100" height="110" rx="8" fill="#d6ecff" stroke="#1f2937" stroke-width="1.6"/>
-<use href="#i-person" x="162" y="167.5" class="icon"/>
-<text x="174" y="209.5" class="name" text-anchor="middle">Buyer</text>
-<text x="174" y="227.5" class="note" text-anchor="middle">browser</text>
-<rect x="124" y="478" width="100" height="86" rx="8" fill="#d6ecff" stroke="#1f2937" stroke-width="1.6"/>
-<use href="#i-person" x="162" y="489.5" class="icon"/>
-<text x="174" y="531.5" class="name" text-anchor="middle">Staff</text>
-<text x="174" y="549.5" class="note" text-anchor="middle">help desk</text>
-<rect x="304" y="134" width="120" height="430" rx="8" fill="#e4dafc" stroke="#1f2937" stroke-width="1.6"/>
-<use href="#i-service" x="352" y="317.5" class="icon"/>
-<text x="364" y="359.5" class="name" text-anchor="middle">Order API</text>
-<text x="364" y="377.5" class="note" text-anchor="middle">3 instances</text>
-<rect x="548" y="207" width="128" height="66" fill="#fff0b8"/>
-<path d="M548 207v66a64 9 0 0 0 128 0v-66" fill="#fff0b8" stroke="#1f2937" stroke-width="1.6"/>
-<ellipse cx="612" cy="207" rx="64" ry="9" fill="#ffe07a" stroke="#1f2937" stroke-width="1.6"/>
-<text x="612" y="249" class="name" text-anchor="middle">Orders</text>
-<text x="612" y="267" class="note" text-anchor="middle">1042 = PAID</text>
-<rect x="548" y="334" width="128" height="100" rx="8" fill="#fff0b8" stroke="#1f2937" stroke-width="1.6"/>
-<use href="#i-queue" x="600" y="352.5" class="icon"/>
-<text x="612" y="394.5" class="name" text-anchor="middle">Email queue</text>
-<text x="612" y="412.5" class="note" text-anchor="middle">order 1042</text>
-<rect x="744" y="334" width="120" height="100" rx="8" fill="#e4dafc" stroke="#1f2937" stroke-width="1.6"/>
-<use href="#i-worker" x="792" y="352.5" class="icon"/>
-<text x="804" y="394.5" class="name" text-anchor="middle">Email worker</text>
-<text x="804" y="412.5" class="note" text-anchor="middle">2 instances</text>
-<rect x="744" y="486" width="120" height="70" rx="8" fill="#ffdcc7" stroke="#1f2937" stroke-width="1.6"/>
-<text x="804" y="517.5" class="name" text-anchor="middle">Failed emails</text>
-<text x="804" y="535.5" class="note" text-anchor="middle">after 5 tries</text>
-<rect x="952" y="130" width="132" height="100" rx="8" fill="#d5f2df" stroke="#1f2937" stroke-width="1.6"/>
-<use href="#i-external" x="1006" y="148.5" class="icon"/>
-<text x="1018" y="190.5" class="name" text-anchor="middle">Card provider</text>
-<text x="1018" y="208.5" class="note" text-anchor="middle">3 s limit</text>
-<rect x="952" y="334" width="132" height="100" rx="8" fill="#d5f2df" stroke="#1f2937" stroke-width="1.6"/>
-<use href="#i-external" x="1006" y="361" class="icon"/>
-<text x="1018" y="403" class="name" text-anchor="middle">Email provider</text>
-<!-- Numbers sit on their line, words above or below it. -->
-<circle cx="256" cy="160" r="12" fill="#1f2937" stroke="#fff" stroke-width="2"/>
-<text x="256" y="165" class="num" text-anchor="middle">1</text>
-<text x="256" y="142" class="note" text-anchor="middle">pay</text>
-<circle cx="486.0" cy="160" r="12" fill="#1f2937" stroke="#fff" stroke-width="2"/>
-<text x="486" y="165" class="num" text-anchor="middle">2</text>
-<text x="506" y="148" class="note">charge the card</text>
-<circle cx="464.0" cy="238" r="12" fill="#1f2937" stroke="#fff" stroke-width="2"/>
-<text x="464" y="243" class="num" text-anchor="middle">3</text>
-<circle cx="500.0" cy="238" r="11" fill="#b03a06" stroke="#fff" stroke-width="2"/><path d="M496.0 234l8 8M504.0 234l-8 8" stroke="#fff" stroke-width="2.2"/>
-<text x="486" y="220" class="note" text-anchor="middle">save order</text>
-<text x="486" y="264" class="warn" text-anchor="middle">crash: charged,</text>
-<text x="486" y="281" class="warn" text-anchor="middle">no order</text>
-<circle cx="486.0" cy="384" r="12" fill="#1f2937" stroke="#fff" stroke-width="2"/>
-<text x="486" y="389" class="num" text-anchor="middle">4</text>
-<text x="486" y="366" class="note" text-anchor="middle">add email</text>
-<circle cx="256" cy="238" r="12" fill="#1f2937" stroke="#fff" stroke-width="2"/>
-<text x="256" y="243" class="num" text-anchor="middle">5</text>
-<text x="256" y="220" class="note" text-anchor="middle">“paid”</text>
-<circle cx="710.0" cy="384" r="12" fill="#1f2937" stroke="#fff" stroke-width="2"/>
-<text x="710" y="389" class="num" text-anchor="middle">6</text>
-<text x="710" y="366" class="note" text-anchor="middle">take it</text>
-<circle cx="908" cy="384" r="12" fill="#1f2937" stroke="#fff" stroke-width="2"/>
-<text x="908" y="389" class="num" text-anchor="middle">7</text>
-<text x="916" y="366" class="note" text-anchor="middle">send</text>
-<text x="256" y="509" class="note" text-anchor="middle">look up</text>
-<text x="24" y="626" class="note">1 to 5 happen while the buyer waits, so a slow card provider slows checkout.</text>
-<text x="24" y="650" class="note">6 and 7 happen after the buyer has an answer, so a slow email provider does not.</text>
-<text x="24" y="674" class="warn">Watch 3: if the API dies after 2 and before 3, the card is charged and no order exists. Nothing repairs it.</text>
+<rect width="1240" height="1076" fill="#fff"/>
+<text x="24" y="44" class="title">How an online shop sells a lamp</text>
+<rect x="24" y="62" width="26" height="8" rx="4" class="green-fill"/>
+<text x="58" y="72" class="name green-fill">Look: find a product</text>
+<rect x="250" y="62" width="26" height="8" rx="4" class="blue-fill"/>
+<text x="284" y="72" class="name blue-fill">Buy: pay and save the order</text>
+<rect x="531.3" y="62" width="26" height="8" rx="4" class="purple-fill"/>
+<text x="565.3" y="72" class="name purple-fill">Send: pack it and hand it over</text>
+<!-- Who starts each flow. One color for each flow, from here to the bottom. -->
+<rect x="40" y="96" width="298" height="124" rx="12" class="green-soft"/>
+<text x="189" y="120" class="name mid green-fill">Who looks</text>
+<use href="#i-search" class="icon green" transform="translate(169.8 126) scale(1.6)"/>
+<text x="189" y="184" class="name mid">Visitor</text>
+<text x="189" y="204" class="note mid">types “blue lamp”</text>
+<rect x="362" y="96" width="382" height="124" rx="12" class="blue-soft"/>
+<text x="553" y="120" class="name mid blue-fill">Who buys</text>
+<use href="#i-cart" class="icon blue" transform="translate(533.8 126) scale(1.6)"/>
+<text x="553" y="184" class="name mid">Buyer</text>
+<text x="553" y="204" class="note mid">pays for cart 77</text>
+<rect x="916" y="96" width="284" height="124" rx="12" class="purple-soft"/>
+<text x="1058" y="120" class="name mid purple-fill">Who sends</text>
+<use href="#i-parcel" class="icon purple" transform="translate(1038.8 126) scale(1.6)"/>
+<text x="1058" y="184" class="name mid">Warehouse</text>
+<text x="1058" y="204" class="note mid">asks for the next order to pack</text>
+<!-- The border of our system. Everything inside is ours, everything outside is not. -->
+<rect x="24" y="284" width="1192" height="628" rx="14" class="open ink"/>
+<rect x="774" y="269" width="110" height="30" rx="15" class="ink-fill"/>
+<text x="829" y="289.5" class="name mid white">The shop</text>
+<!-- Services: one for each flow, with its steps inside. -->
+<rect x="40" y="312" width="298" height="286" rx="10" class="green-soft green"/>
+<use href="#i-service" class="icon green" transform="translate(57.2 323) scale(0.9)"/>
+<text x="86" y="340" class="head green-fill">Look</text>
+<text x="324" y="339" class="code end">search-service</text>
+<rect x="56" y="356" width="266" height="98" rx="8" class="card green"/>
+<text x="189" y="381" class="name mid">Find</text>
+<text x="78" y="412" class="item">blue lamp</text>
+<path d="M148 407H186" class="line thin green-line"/>
+<rect x="196" y="398" width="30" height="20" rx="2.5" class="green green-mid"/>
+<rect x="232" y="398" width="30" height="20" rx="2.5" class="green green-mid"/>
+<rect x="268" y="398" width="30" height="20" rx="2.5" class="green green-mid"/>
+<text x="211" y="413" class="mid">12</text>
+<text x="247" y="413" class="mid">40</text>
+<text x="283" y="413" class="mid">55</text>
+<text x="189" y="440" class="note mid">words become product numbers</text>
+<rect x="56" y="488" width="266" height="94" rx="8" class="card green"/>
+<text x="189" y="521" class="name mid">Fill in</text>
+<text x="189" y="540" class="note mid">name, price, and stock</text>
+<text x="189" y="559" class="note mid">for the 20 best ones</text>
+<path d="M189 454V484" class="line green-line"/>
+<rect x="362" y="312" width="382" height="286" rx="10" class="blue-soft blue"/>
+<use href="#i-service" class="icon blue" transform="translate(379.2 323) scale(0.9)"/>
+<text x="408" y="340" class="head blue-fill">Buy</text>
+<text x="730" y="339" class="code end">order-service</text>
+<rect x="378" y="356" width="106" height="98" rx="8" class="card blue"/>
+<text x="431" y="381" class="name mid">Check</text>
+<text x="431" y="407" class="item mid blue-fill">In stock?</text>
+<text x="431" y="429" class="item mid blue-fill">Price right?</text>
+<rect x="508" y="356" width="98" height="98" rx="8" class="card blue"/>
+<text x="557" y="400.5" class="name mid">Charge</text>
+<text x="557" y="419.5" class="note mid">30.00</text>
+<rect x="630" y="356" width="98" height="98" rx="8" class="card blue"/>
+<text x="679" y="400.5" class="name mid">Save</text>
+<text x="679" y="419.5" class="note mid">order 1042</text>
+<path d="M484 405H504" class="line blue-line"/>
+<path d="M606 405H626" class="line blue-line"/>
+<rect x="378" y="488" width="350" height="94" rx="8" class="card blue"/>
+<text x="553" y="521" class="name mid">Answer</text>
+<text x="553" y="540" class="note mid">“Thank you, your order is 1042.”</text>
+<text x="553" y="559" class="note mid">The buyer does not wait for the packing.</text>
+<path d="M679 454V484" class="line blue-line"/>
+<!-- Middleware: dark border, drawn in its own shape. It stands between the services it connects. -->
+<rect x="774" y="356" width="110" height="98" rx="8" class="card ink"/>
+<text x="829" y="381" class="item mid">Orders to pack</text>
+<rect x="784" y="394" width="14" height="20" rx="2.5" class="blue blue-mid"/>
+<rect x="802.5" y="394" width="14" height="20" rx="2.5" class="blue blue-mid"/>
+<rect x="821" y="394" width="14" height="20" rx="2.5" class="blue blue-mid"/>
+<rect x="839.5" y="394" width="14" height="20" rx="2.5" class="blue blue-mid"/>
+<rect x="858" y="394" width="14" height="20" rx="2.5" class="blue blue-fill"/>
+<text x="829" y="440" class="note mid">queue</text>
+<path d="M728 405H770" class="line blue-line"/>
+<rect x="916" y="312" width="284" height="286" rx="10" class="purple-soft purple"/>
+<use href="#i-service" class="icon purple" transform="translate(933.2 323) scale(0.9)"/>
+<text x="962" y="340" class="head purple-fill">Send</text>
+<text x="1186" y="339" class="code end">packing-service</text>
+<rect x="932" y="356" width="252" height="98" rx="8" class="card purple"/>
+<text x="1058" y="381" class="name mid">Pack</text>
+<use href="#i-worker" class="icon purple" transform="translate(960.8 390) scale(1.1)"/>
+<text x="974" y="438" class="note mid">1042</text>
+<use href="#i-worker" class="icon purple" transform="translate(1044.8 390) scale(1.1)"/>
+<text x="1058" y="438" class="note mid">free</text>
+<use href="#i-worker" class="icon purple" transform="translate(1128.8 390) scale(1.1)"/>
+<text x="1142" y="438" class="note mid">free</text>
+<rect x="932" y="488" width="252" height="94" rx="8" class="card purple"/>
+<text x="1058" y="530.5" class="name mid">Print the label</text>
+<text x="1058" y="549.5" class="note mid">and book the courier</text>
+<path d="M1058 454V484" class="line purple-line"/>
+<path d="M884 405H928" class="line purple-line"/>
+<!-- Storage: amber, drawn the way it is stored, each with its kind. -->
+<rect x="40" y="654" width="184" height="234" rx="12" class="amber-soft amber"/>
+<use href="#i-database" class="icon amber" transform="translate(56.4 668) scale(1.3)"/>
+<text x="98" y="682" class="head">Words</text>
+<text x="98" y="701" class="note">search index</text>
+<rect x="54" y="722" width="156" height="42" rx="8" class="card amber"/>
+<text x="66" y="748" class="item">blue</text>
+<text x="198" y="748" class="note end">12 40 55</text>
+<rect x="54" y="774" width="156" height="42" rx="8" class="card amber"/>
+<text x="66" y="800" class="item">lamp</text>
+<text x="198" y="800" class="note end">12 40</text>
+<rect x="54" y="826" width="156" height="42" rx="8" class="card amber"/>
+<text x="66" y="852" class="item">desk</text>
+<text x="198" y="852" class="note end">12 71 90</text>
+<rect x="244" y="654" width="556" height="234" rx="12" class="amber-soft amber"/>
+<use href="#i-database" class="icon amber" transform="translate(260.4 668) scale(1.3)"/>
+<text x="302" y="682" class="head">Shop data</text>
+<text x="302" y="701" class="note">SQL database</text>
+<rect x="260" y="722" width="240" height="150" rx="7" class="card amber"/>
+<rect x="260" y="722" width="240" height="32" rx="7" class="amber-mid amber"/>
+<text x="272" y="743" class="item">products</text>
+<text x="274" y="772" class="note">id</text>
+<text x="326" y="772" class="note">name</text>
+<text x="436" y="772" class="note">stock</text>
+<path d="M268 780H492" class="grid"/>
+<text x="274" y="799" class="item">12</text>
+<text x="326" y="799" class="item">Blue lamp</text>
+<text x="436" y="799" class="item">8</text>
+<path d="M268 808H492" class="grid"/>
+<text x="274" y="827" class="item">40</text>
+<text x="326" y="827" class="item">Bulb</text>
+<text x="436" y="827" class="item">310</text>
+<path d="M268 836H492" class="grid"/>
+<text x="274" y="855" class="item">55</text>
+<text x="326" y="855" class="item">Shade</text>
+<text x="436" y="855" class="item">0</text>
+<rect x="520" y="722" width="264" height="150" rx="7" class="card amber"/>
+<rect x="520" y="722" width="264" height="32" rx="7" class="amber-mid amber"/>
+<text x="532" y="743" class="item">orders</text>
+<text x="534" y="772" class="note">id</text>
+<text x="604" y="772" class="note">total</text>
+<text x="684" y="772" class="note">state</text>
+<path d="M528 780H776" class="grid"/>
+<text x="534" y="799" class="item">1041</text>
+<text x="604" y="799" class="item">12.50</text>
+<text x="684" y="799" class="item">PAID</text>
+<path d="M528 808H776" class="grid"/>
+<rect x="528" y="812" width="50" height="21" rx="5" class="blue-mid"/>
+<text x="534" y="827" class="item">1042</text>
+<text x="604" y="827" class="item">30.00</text>
+<rect x="678" y="812" width="50" height="21" rx="5" class="blue-mid"/>
+<text x="684" y="827" class="item">PAID</text>
+<path d="M528 836H776" class="grid"/>
+<text x="534" y="855" class="item">1043</text>
+<text x="604" y="855" class="item">99.00</text>
+<text x="684" y="855" class="item">NEW</text>
+<rect x="858" y="654" width="246" height="234" rx="12" class="amber-soft amber"/>
+<use href="#i-folder" class="icon amber" transform="translate(874.4 668) scale(1.3)"/>
+<text x="916" y="682" class="head">Labels</text>
+<text x="916" y="701" class="note">file storage</text>
+<rect x="874" y="722" width="214" height="42" rx="8" class="card amber"/>
+<use href="#i-file" class="icon amber" transform="translate(884 731) scale(1)"/>
+<text x="918" y="748" class="item">1040.pdf</text>
+<text x="1074" y="748" class="note end">Lyon</text>
+<rect x="874" y="774" width="214" height="42" rx="8" class="card amber"/>
+<use href="#i-file" class="icon amber" transform="translate(884 783) scale(1)"/>
+<text x="918" y="800" class="item">1041.pdf</text>
+<text x="1074" y="800" class="note end">Oslo</text>
+<rect x="874" y="826" width="214" height="42" rx="8" class="card amber"/>
+<use href="#i-file" class="icon amber" transform="translate(884 835) scale(1)"/>
+<text x="918" y="852" class="item">1042.pdf</text>
+<text x="1074" y="852" class="note end">Rome</text>
+<!-- Outside systems: gray. One we wait for, one we only tell. -->
+<rect x="694" y="960" width="270" height="92" rx="12" class="gray-soft gray"/>
+<use href="#i-card" class="icon gray" transform="translate(708.4 984) scale(1.8)"/>
+<text x="764" y="990" class="name">Card provider</text>
+<text x="764" y="1011" class="note">We ask and wait: yes or no</text>
+<text x="764" y="1030" class="note">3 seconds at most</text>
+<rect x="988" y="960" width="228" height="92" rx="12" class="gray-soft gray"/>
+<use href="#i-parcel" class="icon gray" transform="translate(1002.4 984) scale(1.8)"/>
+<text x="1058" y="990" class="name">Courier</text>
+<text x="1058" y="1011" class="note">We only tell it</text>
+<text x="1058" y="1030" class="note">where to pick up</text>
+<!-- Lines come after the boxes, so that nothing covers them. Then the ways in and out, on the border. -->
+<path d="M189 220V266" class="line green-line"/>
+<circle cx="189" cy="242" r="13" class="badge green-fill"/>
+<text x="189" y="247" class="num">1</text>
+<path d="M553 220V266" class="line blue-line"/>
+<circle cx="553" cy="242" r="13" class="badge blue-fill"/>
+<text x="553" y="247" class="num">1</text>
+<path d="M1058 220V266" class="line purple-line"/>
+<circle cx="1058" cy="242" r="13" class="badge purple-fill"/>
+<text x="1058" y="247" class="num">1</text>
+<rect x="84.5" y="270" width="209" height="28" rx="5" class="green-fill"/>
+<text x="189" y="288.5" class="code mid white">GET /products?q=blue lamp</text>
+<rect x="496.5" y="270" width="113" height="28" rx="5" class="blue-fill"/>
+<text x="553" y="288.5" class="code mid white">POST /orders</text>
+<rect x="990.5" y="270" width="135" height="28" rx="5" class="purple-fill"/>
+<text x="1058" y="288.5" class="code mid white">GET /next-order</text>
+<path d="M120 598V650" class="line green-line"/>
+<circle cx="120" cy="624" r="13" class="badge green-fill"/>
+<text x="120" y="629" class="num">2</text>
+<path d="M292 598V650" class="line green-line"/>
+<circle cx="292" cy="624" r="13" class="badge green-fill"/>
+<text x="292" y="629" class="num">3</text>
+<path d="M620 598V650" class="line blue-line"/>
+<circle cx="620" cy="624" r="13" class="badge blue-fill"/>
+<text x="620" y="629" class="num">3</text>
+<path d="M744 535H829V898" class="line blue"/>
+<path d="M829 926V956" class="line blue-line"/>
+<circle cx="829" cy="624" r="13" class="badge blue-fill"/>
+<text x="829" y="629" class="num">2</text>
+<path d="M980 598V650" class="line purple-line"/>
+<circle cx="980" cy="624" r="13" class="badge purple-fill"/>
+<text x="980" y="629" class="num">2</text>
+<path d="M1140 598V898" class="line purple"/>
+<path d="M1140 926V956" class="line purple-line"/>
+<circle cx="1140" cy="624" r="13" class="badge purple-fill"/>
+<text x="1140" y="629" class="num">3</text>
+<rect x="769" y="898" width="120" height="28" rx="5" class="card blue"/>
+<text x="829" y="916.5" class="code mid blue-fill">POST /charges</text>
+<rect x="1084" y="898" width="112" height="28" rx="5" class="card purple"/>
+<text x="1140" y="916.5" class="code mid purple-fill">POST /pickups</text>
+<!-- The key: what kind of thing each shape is. -->
+<text x="24" y="964" class="name">What the shapes mean</text>
+<rect x="32" y="980" width="84" height="28" rx="5" class="gray-fill"/>
+<text x="74" y="998.5" class="code mid white">GET /…</text>
+<text x="126" y="999" class="note">way in</text>
+<rect x="32" y="1020" width="84" height="28" rx="5" class="card gray"/>
+<text x="74" y="1038.5" class="code mid gray-fill">POST /…</text>
+<text x="126" y="1039" class="note">way out</text>
+<rect x="236" y="980" width="44" height="28" rx="6" class="gray-soft ink"/>
+<use href="#i-service" class="icon ink" transform="translate(249 985) scale(0.75)"/>
+<text x="290" y="999" class="note">service</text>
+<rect x="236" y="1020" width="44" height="28" rx="6" class="card ink"/>
+<rect x="243" y="1028" width="8" height="12" rx="2.5" class="gray gray-mid"/>
+<rect x="254" y="1028" width="8" height="12" rx="2.5" class="gray gray-mid"/>
+<rect x="265" y="1028" width="8" height="12" rx="2.5" class="gray gray-mid"/>
+<text x="290" y="1039" class="note">middleware</text>
+<rect x="410" y="980" width="44" height="28" rx="6" class="amber-soft amber"/>
+<use href="#i-database" class="icon amber" transform="translate(423 985) scale(0.75)"/>
+<text x="464" y="999" class="note">storage</text>
+<rect x="410" y="1020" width="44" height="28" rx="6" class="gray-soft gray"/>
+<use href="#i-cloud" class="icon gray" transform="translate(422.4 1024) scale(0.8)"/>
+<text x="464" y="1039" class="note">outside</text>
 </svg>

@@ -1,67 +1,68 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" width="1120" height="560" role="img">
-<title>An unknown payment can stay unknown for ever</title><desc>States of an order. PAYMENT_UNKNOWN leaves only when the card provider answers.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 460" width="1120" height="460" role="img">
+<title>The states of an order</title><desc>State diagram of an order with the normal path in blue and side paths in gray.</desc>
 <defs>
-<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f2937"/></marker>
-<marker id="arrow-side" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker>
+<marker id="to-blue" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker>
+<marker id="to-gray" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker>
 </defs>
 <style>
-text{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;fill:#1f2937}
-.title{font-size:24px;font-weight:700} .head{font-size:15px;font-weight:700} .name{font-size:15px;font-weight:600} .note{font-size:13px;fill:#4b5563}
-.warn{font-size:13px;font-weight:600;fill:#b03a06} .lane{font-size:16px;font-weight:700;fill:#fff} .lane-note{font-size:13px;fill:#fff} .num{font-size:13px;font-weight:700;fill:#fff}
-.line{fill:none;stroke:#1f2937;stroke-width:2;marker-end:url(#arrow)} .side{stroke:#64748b;stroke-width:1.5;marker-end:url(#arrow-side)}
+text{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:13px;fill:#1f2937}
+.title{font-size:25px;font-weight:700} .sub{font-size:15px;fill:#4b5563} .head{font-size:17px;font-weight:700} .name{font-size:15px;font-weight:600}
+.item{font-size:13.5px;font-weight:600} .note{fill:#4b5563} .code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;fill:#4b5563} .big{font-size:27px;font-weight:700}
+.white{fill:#fff} .mid{text-anchor:middle} .end{text-anchor:end} .num{font-size:14px;font-weight:700;fill:#fff;text-anchor:middle}
+.card{fill:#fff;stroke-width:1.5} .open{fill:none;stroke-width:2} .wait{fill:#fff;stroke-width:1.5;stroke-dasharray:5 4} .line{fill:none;stroke-width:2.5} .thin{stroke-width:1.6} .later{stroke-dasharray:6 5}
+.icon{fill:#fff;stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round} .badge{stroke:#fff;stroke-width:2} .grid{stroke:#cbd5e1;stroke-width:1.5;fill:none}
+.ink{stroke:#1f2937} .ink-fill{fill:#1f2937} .ink-line{stroke:#1f2937;marker-end:url(#to-ink)}
+.blue{stroke:#2563eb} .blue-soft{fill:#eaf2ff} .blue-mid{fill:#cfe0ff} .blue-fill{fill:#2563eb} .blue-line{stroke:#2563eb;marker-end:url(#to-blue)}
+.green{stroke:#15803d} .green-soft{fill:#e9f8ef} .green-mid{fill:#c6ecd3} .green-fill{fill:#15803d} .green-line{stroke:#15803d;marker-end:url(#to-green)}
+.purple{stroke:#7c3aed} .purple-soft{fill:#f3edff} .purple-mid{fill:#e0d3ff} .purple-fill{fill:#7c3aed} .purple-line{stroke:#7c3aed;marker-end:url(#to-purple)}
+.orange{stroke:#c2410c} .orange-soft{fill:#fff1e8} .orange-mid{fill:#ffd9c2} .orange-fill{fill:#c2410c} .orange-line{stroke:#c2410c;marker-end:url(#to-orange)}
+.amber{stroke:#b7791f} .amber-soft{fill:#fff8e8} .amber-mid{fill:#fde9b8} .amber-fill{fill:#b7791f} .amber-line{stroke:#b7791f;marker-end:url(#to-amber)}
+.gray{stroke:#64748b} .gray-soft{fill:#f1f5f9} .gray-mid{fill:#dbe3ec} .gray-fill{fill:#64748b} .gray-line{stroke:#64748b;marker-end:url(#to-gray)}
+.red{stroke:#dc2626} .red-soft{fill:#fdecec} .red-mid{fill:#f9c8c8} .red-fill{fill:#dc2626} .red-line{stroke:#dc2626;marker-end:url(#to-red)}
 </style>
-<rect width="1120" height="560" fill="#ffffff"/>
-<text x="24" y="40" class="title">An unknown payment can stay unknown for ever</text>
-<text x="24" y="66" class="note">Example: order 1042 gets no answer from the card provider, then turns out to be paid. Follow 1 to 3. A double edge means final.</text>
-<!-- Rows: on track, in doubt, and over. Time runs from left to right. The rounded box is the start, not a state. -->
-<rect x="24" y="90" width="1072" height="120" rx="10" fill="#f3f6fa"/>
-<rect x="24" y="90" width="88" height="120" rx="10" fill="#334155"/>
-<text x="68" y="156" class="lane" text-anchor="middle">On track</text>
-<rect x="24" y="220" width="1072" height="120" rx="10" fill="#f3f6fa"/>
-<rect x="24" y="220" width="88" height="120" rx="10" fill="#334155"/>
-<text x="68" y="286" class="lane" text-anchor="middle">In doubt</text>
-<rect x="24" y="350" width="1072" height="120" rx="10" fill="#f3f6fa"/>
-<rect x="24" y="350" width="88" height="120" rx="10" fill="#334155"/>
-<text x="68" y="407" class="lane" text-anchor="middle">Ended</text>
-<text x="68" y="428" class="lane-note" text-anchor="middle">no parcel</text>
-<path d="M294 134H484" class="line side"/>
-<path d="M200 178V280H484" class="line"/>
-<path d="M600 244V184" class="line"/>
-<path d="M710 150H894" class="line"/>
-<path d="M600 316V368" class="line side"/>
-<rect x="130" y="122" width="164" height="56" rx="28" fill="#d6ecff" stroke="#1f2937" stroke-width="1.6"/>
-<text x="212" y="146" class="name" text-anchor="middle">Checkout</text>
-<text x="212" y="164" class="note" text-anchor="middle">nothing saved yet</text>
-<rect x="490" y="122" width="220" height="56" rx="8" fill="#e4dafc" stroke="#1f2937" stroke-width="1.6"/>
-<text x="600" y="146" class="name" text-anchor="middle">PAID</text>
-<text x="600" y="164" class="note" text-anchor="middle">buyer sees: thank you</text>
-<rect x="900" y="122" width="170" height="56" rx="8" fill="#d5f2df" stroke="#1f2937" stroke-width="1.6"/>
-<text x="985" y="146" class="name" text-anchor="middle">SHIPPED</text>
-<text x="985" y="164" class="note" text-anchor="middle">buyer sees: on its way</text>
-<rect x="904" y="126" width="162" height="48" rx="5" fill="none" stroke="#1f2937"/>
-<rect x="490" y="250" width="220" height="60" rx="8" fill="#ffdcc7" stroke="#b03a06" stroke-width="2"/>
-<text x="600" y="276" class="name" text-anchor="middle">PAYMENT_UNKNOWN</text>
-<text x="600" y="294" class="note" text-anchor="middle">buyer sees: still checking</text>
-<rect x="490" y="374" width="220" height="60" rx="8" fill="#d5f2df" stroke="#1f2937" stroke-width="1.6"/>
-<text x="600" y="400" class="name" text-anchor="middle">CANCELLED</text>
-<text x="600" y="418" class="note" text-anchor="middle">buyer sees: not paid</text>
-<rect x="494" y="378" width="212" height="52" rx="5" fill="none" stroke="#1f2937"/>
-<!-- Every line names the event. Words sit beside the line, numbers on it. -->
-<text x="390" y="126" class="note" text-anchor="middle">charged</text>
-<circle cx="300" cy="280" r="12" fill="#1f2937" stroke="#fff" stroke-width="2"/>
-<text x="300" y="285" class="num" text-anchor="middle">1</text>
-<text x="340" y="262" class="note" text-anchor="middle">no answer in 3 s</text>
-<circle cx="600" cy="216" r="12" fill="#1f2937" stroke="#fff" stroke-width="2"/>
-<text x="600" y="221" class="num" text-anchor="middle">2</text>
-<text x="620" y="202" class="note">provider says: charged</text>
-<circle cx="800" cy="150" r="12" fill="#1f2937" stroke="#fff" stroke-width="2"/>
-<text x="800" y="155" class="num" text-anchor="middle">3</text>
-<text x="800" y="130" class="note" text-anchor="middle">parcel handed over</text>
-<text x="614" y="332" class="note">provider says: not charged</text>
-<circle cx="724" cy="280" r="11" fill="#b03a06" stroke="#fff" stroke-width="2"/><path d="M720 276l8 8M728 276l-8 8" stroke="#fff" stroke-width="2.2"/>
-<text x="746" y="276" class="warn">provider never answers:</text>
-<text x="746" y="294" class="warn">no time limit, stays here</text>
-<text x="24" y="502" class="note">Asking the provider again is safe: it knows the order by its key and never charges twice.</text>
-<text x="24" y="526" class="note">SHIPPED and CANCELLED never change again.</text>
-<text x="24" y="550" class="warn">Watch PAYMENT_UNKNOWN: it needs a limit, such as a person deciding after 24 hours.</text>
+<rect width="1120" height="460" fill="#fff"/>
+<text x="24" y="44" class="title">The states of an order</text>
+<text x="24" y="72" class="sub">Follow the thick line for a normal order. The words on the lines say what makes it move.</text>
+<circle cx="40" cy="176" r="9" class="ink-fill"/>
+<rect x="110" y="140" width="160" height="72" rx="36" class="card blue"/>
+<text x="190" y="173" class="name mid">NEW</text>
+<text x="190" y="193" class="note mid">cart is saved</text>
+<rect x="380" y="140" width="160" height="72" rx="36" class="card blue"/>
+<text x="460" y="173" class="name mid">PAID</text>
+<text x="460" y="193" class="note mid">money is here</text>
+<rect x="650" y="140" width="160" height="72" rx="36" class="card blue"/>
+<text x="730" y="173" class="name mid">SENT</text>
+<text x="730" y="193" class="note mid">courier has it</text>
+<rect x="916" y="140" width="160" height="72" rx="36" class="green-mid green"/>
+<text x="996" y="173" class="name mid">DONE</text>
+<text x="996" y="193" class="note mid">the end</text>
+<path d="M52 176H106" class="line blue-line"/>
+<path d="M270 176H376" class="line blue-line"/>
+<path d="M540 176H646" class="line blue-line"/>
+<path d="M810 176H912" class="line blue-line"/>
+<text x="323" y="162" class="item mid">paid</text>
+<text x="593" y="162" class="item mid">packed</text>
+<text x="861" y="162" class="item mid">arrived</text>
+<rect x="110" y="316" width="160" height="72" rx="36" class="gray-mid gray"/>
+<text x="190" y="349" class="name mid">EXPIRED</text>
+<text x="190" y="369" class="note mid">the end</text>
+<rect x="380" y="316" width="160" height="72" rx="36" class="card gray"/>
+<text x="460" y="349" class="name mid">CANCELED</text>
+<text x="460" y="369" class="note mid">money goes back</text>
+<rect x="650" y="316" width="160" height="72" rx="36" class="card gray"/>
+<text x="730" y="349" class="name mid">RETURNED</text>
+<text x="730" y="369" class="note mid">lamp comes back</text>
+<rect x="916" y="316" width="160" height="72" rx="36" class="gray-mid gray"/>
+<text x="996" y="349" class="name mid">REFUNDED</text>
+<text x="996" y="369" class="note mid">the end</text>
+<path d="M190 212V312" class="line gray-line"/>
+<path d="M460 212V312" class="line gray-line"/>
+<path d="M730 212V312" class="line gray-line"/>
+<text x="202" y="268" class="note">30 minutes, no payment</text>
+<text x="472" y="268" class="note">buyer cancels</text>
+<text x="742" y="268" class="note">sent back in 30 days</text>
+<path d="M810 352H912" class="line gray-line"/>
+<text x="861" y="340" class="note mid">checked</text>
+<path d="M460 388V424H996V392" class="line gray-line"/>
+<text x="728" y="416" class="note mid">paid back</text>
 </svg>

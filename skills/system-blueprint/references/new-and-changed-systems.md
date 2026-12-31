@@ -20,7 +20,7 @@ Every design and every change plan, however short, contains this table, because 
 
 **Try out what you doubt.** Run a query plan, a library behavior, or a capacity estimate locally with made-up data. Report what was measured and how it differs from the real thing.
 
-**Walk every important flow before anyone builds it.** Use the same eight questions as for an existing system. Every "we will handle that later" becomes a risk, with what would make it urgent.
+**Walk every main flow before anyone builds it.** Use the same questions as for an existing system, in [flow-questions.md](flow-questions.md). In a design, decide what happens when each dependency is slow or down, and write it down as part of the mechanism. Mark every "we will handle that later" as *undecided*.
 
 Include the flows that designs tend to forget: setting up and removing a customer, replaying or correcting data, an operator stepping in, the first release with no data, and shutting down.
 
@@ -50,7 +50,7 @@ Include the flows that designs tend to forget: setting up and removing a custome
    | Write both in one transaction | Both forms are in one database | Old versions still running write only the old form |
    | Write both, in two stores | None of the above fits | One write can fail alone, so it needs a repair job and a comparison |
 
-4. **Find who is affected.** Search for every reader and writer of the changed interface, message, table, setting, or file, including other repositories, reports, and scheduled jobs. What you could not search is a risk.
-5. **Check the middle state.** New code meets old data, old code meets new data, and work is in progress when the change lands. What goes wrong there belongs with the risks.
+4. **Find who is affected.** Search for every reader and writer of the changed interface, message, table, setting, or file, including other repositories, reports, and scheduled jobs. List what you could not search as *unknown*.
+5. **Check the middle state.** New code meets old data, old code meets new data, and work is in progress when the change lands. Say how each case is handled.
 
 [A worked change](../examples/points-worker/docs/points-history/README.md) shows all five on a small system.

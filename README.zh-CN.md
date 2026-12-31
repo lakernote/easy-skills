@@ -6,12 +6,12 @@
 
 | Skill | 用来做什么 |
 |---|---|
-| [system-blueprint](skills/system-blueprint/SKILL.md) | 接手老系统、设计新系统、规划改动。先看全景，再逐个讲清流程：数据怎么变、谁在等谁、失败去哪。 |
-| [explain-with-diagrams](skills/explain-with-diagrams/SKILL.md) | 一张图回答一个问题，画完渲染出来检查。支持全景图、时序图、数据生命周期、流程图、状态图、泳道图、表关系图、部署图和改造前后对比。 |
+| [system-blueprint](skills/system-blueprint/SKILL.md) | 讲清老系统、设计新系统、规划改动。先看全景，再逐个讲流程、数据、线程和配置，以图为主，文字为辅。 |
+| [explain-with-diagrams](skills/explain-with-diagrams/SKILL.md) | 画图给没见过这个系统的人讲明白它怎么工作，画完渲染出来检查。共 13 种图，每种都有模板。 |
 
 两个都装时，`system-blueprint` 会用 `explain-with-diagrams` 画图；只装一个也能用。
 
-![示例全景图：邮件还没发，买家已经收到结果](skills/explain-with-diagrams/assets/overview.svg)
+![示例全景图：网店怎么卖出一盏灯](skills/explain-with-diagrams/assets/overview.svg)
 
 ## 安装
 
@@ -37,10 +37,10 @@ npx skills add lakernote/easy-skills
 直接用自己的话说：
 
 - “我要接手这个仓库，帮我讲清楚整个系统。”
-- “讲清楚一个订单从下单到发货的全过程，包括失败怎么办。”
+- “讲清楚一个订单从下单到发货的全过程。”
 - “设计一个 webhook 投递服务，峰值每秒 2000 个事件。”
-- “我们想拆这张表，会影响谁，按什么顺序上线？”
-- “队列满的时候，谁在等谁？画出来。”
+- “我们想拆这张表，怎么一步步改过去？”
+- “有哪些线程，谁在等谁？画出来。”
 
 一般会自动选用。没选上时直接点名，例如在 Codex 里写 `$system-blueprint 帮我接手这个仓库`。
 
@@ -48,63 +48,69 @@ npx skills add lakernote/easy-skills
 
 ## system-blueprint 会写出哪些文档
 
-| 文件 | 干什么用 | 什么时候有 |
+默认放在 `docs/blueprint/`。小系统只有一篇，全在里面；大一点的系统拆成这几篇：
+
+| 文件 | 干什么用 | 里面的图 |
 |---|---|---|
-| `docs/blueprint/README.md` | 最先看的主文档。系统小的话，只有这一篇 | 默认就有 |
-| `docs/blueprint/overview.svg` | 一张图看全系统，嵌在主文档里 | 默认就有，除非你只要一个文件 |
-| `docs/blueprint/<流程>.md` | 把一个流程从头讲到尾，例如 `checkout.md` | 细讲的流程超过两个，或主文档太长时 |
-| 旁边的其他 `.svg` | 数据生命周期、泳道图等 | 全景图和时序图还讲不清某个问题时 |
-| `docs/<主题>/README.md` | 只讲一个流程，或一份改造方案 | 你只要这部分时 |
+| `README.md` | 从这里开始看：一分钟讲明白系统、全部流程清单、要先懂的词 | 全景图 |
+| `architecture.md` | 上下游是谁，内部分几块，哪块代码管什么 | 内部结构图、部署图 |
+| `flow-<流程>.md` | 一个主要流程从头讲到尾，跟着一个例子走 | 时序图、分支图或流水线图 |
+| `data.md` | 每张表长什么样，做一件事写哪几行，数据留多久 | 数据表图、数据生命周期 |
+| `threads.md` | 有哪些线程和线程池，怎么分工，谁在等 | 线程全景图、泳道图 |
+| `interfaces.md` | 入口、依赖、出口的真实名字，和生产上实际用的配置值 | — |
 
-老系统和新系统用同一套章节，用不上的会省略。
+老系统和新系统用同一套文件，新系统多一篇 `decisions.md`。改造方案单独一篇，分三段：现在、新旧并存、改完以后。太短的会合并。
 
-| 章节 | 看完能知道什么 |
-|---|---|
-| 一分钟速览 | 系统做什么、怎么运转、最坏会出什么事 |
-| 用途 | 给谁用、不管什么、要先懂的几个词 |
-| 全景 | 所有入口、依赖（以及它挂了会怎样）和出口 |
-| 流程清单 | 一共有哪些流程，这里细讲哪几个 |
-| 每个重要流程 | 跟着一个真实例子走：存了什么、谁在等、重复了会怎样、中途崩溃留下什么 |
-| 数据 | 每种数据存在哪、以哪份为准、什么时候删 |
-| 运行 | 配置和实际取值、容量上限、该盯什么、怎么发布和回滚 |
-| 决策与风险 | 为什么这样做、放弃了什么、已知风险（最严重的在前）。改造方案还会写怎么退回 |
+文档只讲系统怎么工作，你问到风险时才会去分析。
 
 完整成品可以看这个 40 行的队列消费者：[它的蓝图](skills/system-blueprint/examples/points-worker/docs/blueprint/README.md)和[一份改造方案](skills/system-blueprint/examples/points-worker/docs/points-history/README.md)（英文）。
 
 ## 什么问题用哪张图
 
-| 图 | 用来弄清什么 | 怎么看 |
+| 图 | 回答什么问题 | 怎么看 |
 |---|---|---|
-| 全景图 | 系统里有什么，周围连着什么？ | 一行一个入口，一列一个位置，跟着编号走 |
-| 时序图 | 谁先谁后，给谁发了什么？ | 从上往下看，色块区分人、自己的程序和外部系统 |
-| 数据生命周期 | 每份数据活多久，什么时候删？ | 一行一个存放处，横条到头，就是这份数据被删的时候 |
-| 泳道图 | 谁堵住了谁？ | 一行一个 worker 或队列，实线在做，虚线在等 |
-| 流程图 | 什么条件走到哪？ | 左边从上往下逐个检查，右边是结局，最后一列写谁会知道 |
-| 状态图 | 有哪些状态，哪里会卡住？ | 分正常、存疑、结束三行，双边框是终态 |
-| 部署图 | 它停了，什么会跟着停？ | 一列是会一起坏的一组，一行是一层，最后一列写停了会怎样 |
-| 改造前后 | 好在哪，代价是什么？ | 上下两行用同一套列，只有变化的部分有颜色 |
-| 表关系图 | 这些数据怎么连起来？ | 放的是真实数据行，同一个键用同一个颜色 |
+| 全景图 | 这个系统是干什么的，谁拿它做什么？ | 从上往下：谁在用、边框上的入口、里面的服务、中间件和存储、出口、外部系统。一种颜色一条流程 |
+| 内部结构图 | 代码里哪一块负责什么？ | 分三层：入口、业务、出口。小字是代码里的真名 |
+| 时序图 | 谁先谁后，谁在等谁？ | 从上往下，按阶段分块。实心在干活，虚线在等 |
+| 流水线图 | 很多数据怎么一步步变少？ | 从左往右，越矮剩得越少，下面的横条是耗时 |
+| 线程全景图 | 有哪些线程，交代完活的人要不要等？ | 一格一种分工方式，下面是所有线程池的表 |
+| 泳道图 | 几个线程同时在干什么？ | 一行一个线程，从左往右。同色的要排队 |
+| 数据表图 | 做一件事会写哪几行，又怎么查回来？ | 放真实数据行，同一个值到处同一种颜色 |
+| 数据生命周期 | 这条数据从生到删都在哪？ | 上面是它的一生，下面横条是这段时间存在哪 |
+| 状态图 | 它会有哪些状态？ | 上面一排是正常路径，往下是岔路 |
+| 分支图 | 什么情况走哪条路？ | 中间从上往下逐个问，答案指向去处 |
+| 部署图 | 跑在哪，有几份？ | 大框是机房，跟着编号看一个请求 |
+| 对比图 | 两种做法差在哪？ | 同一件事各做一遍，再用同样的问题比 |
+| 改造前后 | 这次改了什么？ | 灰色是以前，新加的才有新颜色 |
 
-所有图里，橙色都是要当心的地方。
+全景图见本页开头，其余的点开看大图。所有图标和零件都在[这一个文件](skills/explain-with-diagrams/assets/parts.svg)里，可以直接复制。
 
-全景图见本页开头。时序图用 Mermaid 画，[这里有一张](skills/system-blueprint/examples/points-worker/docs/blueprint/README.md#4-add-points)。其余的点开看大图。
+颜色表示哪条流程，形状表示是什么东西：边框上实心的标签是入口，白色的是出口，深色边框是中间件，琥珀色是存储，灰色是外部系统。
 
 <table>
 <tr>
-<td width="50%"><b>数据生命周期</b><br><a href="skills/explain-with-diagrams/assets/lifecycle.svg"><img src="skills/explain-with-diagrams/assets/lifecycle.svg" alt="数据生命周期"></a></td>
-<td width="50%"><b>泳道图</b><br><a href="skills/explain-with-diagrams/assets/swimlane.svg"><img src="skills/explain-with-diagrams/assets/swimlane.svg" alt="泳道图"></a></td>
+<td width="50%"><b>内部结构图</b><br><a href="skills/explain-with-diagrams/assets/inside.svg"><img src="skills/explain-with-diagrams/assets/inside.svg" alt="内部结构图"></a></td>
+<td width="50%"><b>时序图</b><br><a href="skills/explain-with-diagrams/assets/sequence.svg"><img src="skills/explain-with-diagrams/assets/sequence.svg" alt="时序图"></a></td>
 </tr>
 <tr>
-<td width="50%"><b>流程图</b><br><a href="skills/explain-with-diagrams/assets/decision.svg"><img src="skills/explain-with-diagrams/assets/decision.svg" alt="流程图"></a></td>
+<td width="50%"><b>流水线图</b><br><a href="skills/explain-with-diagrams/assets/pipeline.svg"><img src="skills/explain-with-diagrams/assets/pipeline.svg" alt="流水线图"></a></td>
+<td width="50%"><b>线程全景图</b><br><a href="skills/explain-with-diagrams/assets/thread-map.svg"><img src="skills/explain-with-diagrams/assets/thread-map.svg" alt="线程全景图"></a></td>
+</tr>
+<tr>
+<td width="50%"><b>泳道图</b><br><a href="skills/explain-with-diagrams/assets/swimlane.svg"><img src="skills/explain-with-diagrams/assets/swimlane.svg" alt="泳道图"></a></td>
+<td width="50%"><b>数据表图</b><br><a href="skills/explain-with-diagrams/assets/tables.svg"><img src="skills/explain-with-diagrams/assets/tables.svg" alt="数据表图"></a></td>
+</tr>
+<tr>
+<td width="50%"><b>数据生命周期</b><br><a href="skills/explain-with-diagrams/assets/lifecycle.svg"><img src="skills/explain-with-diagrams/assets/lifecycle.svg" alt="数据生命周期"></a></td>
 <td width="50%"><b>状态图</b><br><a href="skills/explain-with-diagrams/assets/state.svg"><img src="skills/explain-with-diagrams/assets/state.svg" alt="状态图"></a></td>
 </tr>
 <tr>
+<td width="50%"><b>分支图</b><br><a href="skills/explain-with-diagrams/assets/decision.svg"><img src="skills/explain-with-diagrams/assets/decision.svg" alt="分支图"></a></td>
 <td width="50%"><b>部署图</b><br><a href="skills/explain-with-diagrams/assets/deployment.svg"><img src="skills/explain-with-diagrams/assets/deployment.svg" alt="部署图"></a></td>
-<td width="50%"><b>改造前后</b><br><a href="skills/explain-with-diagrams/assets/before-after.svg"><img src="skills/explain-with-diagrams/assets/before-after.svg" alt="改造前后"></a></td>
 </tr>
 <tr>
-<td width="50%"><b>表关系图</b><br><a href="skills/explain-with-diagrams/assets/tables.svg"><img src="skills/explain-with-diagrams/assets/tables.svg" alt="表关系图"></a></td>
-<td></td>
+<td width="50%"><b>对比图</b><br><a href="skills/explain-with-diagrams/assets/compare.svg"><img src="skills/explain-with-diagrams/assets/compare.svg" alt="对比图"></a></td>
+<td width="50%"><b>改造前后</b><br><a href="skills/explain-with-diagrams/assets/before-after.svg"><img src="skills/explain-with-diagrams/assets/before-after.svg" alt="改造前后"></a></td>
 </tr>
 </table>
 

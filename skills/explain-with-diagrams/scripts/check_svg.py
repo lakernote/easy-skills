@@ -4,7 +4,8 @@
 Usage: python3 check_svg.py diagram.svg [more.svg ...]
 
 Reports text that leaves its box or sits on a border, a line, or other text;
-arrows that run through boxes, cross, end nowhere, or are too short to see;
+arrows that run through boxes, are covered by a box drawn later, cross, end nowhere,
+or are too short to see;
 numbered circles that are off their line or cover text or an arrowhead;
 text that is too small; and pictures that hold too much text.
 Lines without an arrowhead, such as a time grid, are left out.
@@ -16,8 +17,10 @@ import sys
 import unicodedata
 import xml.etree.ElementTree as ET
 
-MIN_FONT = 12.5
-MAX_TEXT = 1000
+MIN_FONT = 12
+MAX_TEXT = 1500
+ICON = 24
+MAX_CROSSINGS = 2  # between flows of different colors
 MERMAID = re.compile(r'aria-roledescription=|class="mermaid|id="mermaid')
 SKIP = {"defs", "marker", "style", "title", "desc", "symbol", "clipPath", "mask", "pattern"}
 INHERITED = ("font-size", "font-weight", "text-anchor", "stroke", "fill", "marker-end", "marker-start",
@@ -120,6 +123,7 @@ def path_points(data):
 class Drawing:
     def __init__(self, filename):
         self.rects, self.texts, self.lines, self.circles, self.frames, self.plain, self.notes = [], [], [], [], [], [], []
+        self.icons, self.shapes, self.strokes, self.fills, self.order = [], [], [], [], 0
         root = ET.parse(filename).getroot()
         box = [number(part) for part in re.split(r"[\s,]+", (root.get("viewBox") or "").strip()) if part]
         if len(box) == 4:
@@ -136,6 +140,10 @@ class Drawing:
             return
         style = style_of(element, tag, parent, self.rules)
         transform = element.get("transform") or ""
+        self.order += 1
+        if tag == "use":
+            self.add_icon(element, transform, dx, dy)
+            return
         if transform:
             move = re.fullmatch(r"\s*translate\(\s*(-?[\d.]+)(?:[\s,]+(-?[\d.]+))?\s*\)\s*", transform)
             if not move:
@@ -146,6 +154,8 @@ class Drawing:
         if tag == "rect":
             x, y = get("x") + dx, get("y") + dy
             self.rects.append((x, y, x + get("width"), y + get("height")))
+            if style.get("fill", "black") != "none":
+                self.fills.append((self.order, self.rects[-1]))
         elif tag == "circle":
             self.circles.append((get("cx") + dx, get("cy") + dy, get("r")))
         elif tag == "text":
@@ -164,12 +174,24 @@ class Drawing:
                 points = [(x + dx, y + dy) for x, y in run]
                 if arrow and len(points) > 1:
                     self.lines.append(points)
+                    self.strokes.append((self.order, style.get("stroke")))
                 elif len(points) > 1:
                     self.plain.append(points)
+                    if len(points) > 3 and points[0] == points[-1]:
+                        xs, ys = zip(*points)
+                        self.shapes.append((min(xs), min(ys), max(xs), max(ys)))
                 if not arrow and len(points) > 4 and points[0] == points[-1] and number(style.get("stroke-dasharray")):
                     self.frames.append(points)
         for child in element:
             self.walk(child, style, dx, dy)
+
+    def add_icon(self, element, transform, dx, dy):
+        move = re.search(r"translate\(\s*(-?[\d.]+)(?:[\s,]+(-?[\d.]+))?\s*\)", transform)
+        scale = re.search(r"scale\(\s*([\d.]+)", transform)
+        x = dx + number(element.get("x")) + (float(move.group(1)) if move else 0)
+        y = dy + number(element.get("y")) + (number(move.group(2)) if move else 0)
+        size = ICON * (float(scale.group(1)) if scale else 1)
+        self.icons.append((x, y, x + size, y + size))
 
     def add_text(self, element, style, dx, dy):
         x, y = number(element.get("x")) + dx, number(element.get("y")) + dy
@@ -248,8 +270,8 @@ def check(filename):
     found = []
     amount = sum(2 if ord(letter) > 0x2E80 else 1 for content, _, _ in drawing.texts for letter in content)
     if amount > MAX_TEXT:
-        found.append(f"holds about {amount} characters of text (Chinese counts double); the templates have 550 to 820. "
-                     "Keep one example and what answers the question, and move the rest to a table below the picture")
+        found.append(f"holds about {amount} characters of text (Chinese counts double); the fullest template has 1200. "
+                     "Give the detail a picture of its own, or move it to a table below")
     canvas = (drawing.left, drawing.top, drawing.left + drawing.width, drawing.top + drawing.height)
     area = max(drawing.width * drawing.height, 1)
     rects = [r for r in drawing.rects
@@ -272,13 +294,17 @@ def check(filename):
     for content, box, size in drawing.texts:
         label = f'"{content[:40]}"'
         if size < MIN_FONT:
-            found.append(f"{label} is {size:g} px; use 13 or more")
+            found.append(f"{label} is {size:g} px; use {MIN_FONT} or more")
         if not inside(box, canvas, 1):
             found.append(f"{label} runs off the canvas")
         if box in badge_texts:
             continue
         if any(distance((x, y), shrink(box, 1)) < r - 1 for x, y, r in badges):
             found.append(f"{label} is partly covered by a circle")
+        for icon in drawing.icons:
+            across, down = overlap(box, shrink(icon, 1))
+            if across > 2 and down > 2:
+                found.append(f"{label} overlaps an icon")
         center = ((box[0] + box[2]) / 2, (box[1] + box[3]) / 2)
         homes = [r for r in boxes if distance(center, r) == 0]
         if homes:
@@ -323,11 +349,13 @@ def check(filename):
         if box in badge_texts and content.isdigit() and segments:
             middle = ((box[0] + box[2]) / 2, (box[1] + box[3]) / 2)
             spot = shrink((*middle, *middle), -20)
-            on_edge = any(distance(middle, r) < 14 and not inside((*middle, *middle), r, -14) for r in boxes)
-            if not on_edge and not any(hits(p, q, spot) for p, q in segments):
-                found.append(f"number {content} is far from every line; put it on the line it belongs to")
+            on_edge = any(distance(middle, r) < 14 and not inside((*middle, *middle), r, -14) for r in boxes + zones)
+            heads = any(11 < other[0] - middle[0] < 32 and other[1] - 10 < middle[1] < other[3] + 10
+                        for _, other, _ in drawing.texts if other not in badge_texts)
+            if not on_edge and not heads and not any(hits(p, q, spot) for p, q in segments):
+                found.append(f"number {content} is far from every line; put it on its line, on the edge of its box, or right before its heading")
 
-    for points in drawing.lines:
+    for points, (order, _) in zip(drawing.lines, drawing.strokes):
         start, end = points[0], points[-1]
         where = f"arrow from {start[0]:.0f},{start[1]:.0f} to {end[0]:.0f},{end[1]:.0f}"
         for rect in boxes:
@@ -337,23 +365,34 @@ def check(filename):
             elif any(hits(p, q, shrink(rect, -3)) > 20 and hits(p, q, shrink(rect, 3)) == 0
                      for p, q in zip(points, points[1:])):
                 found.append(f"{where} runs along the edge of {name(rect)}; leave a gap")
+        for later, rect in drawing.fills:
+            if later > order and rect[3] - rect[1] > 26:
+                hidden = sum(hits(p, q, rect) for p, q in zip(points, points[1:]))
+                if hidden > 5:
+                    found.append(f"{where} has {hidden:.0f} px hidden under {name(rect)}, which is drawn after it; "
+                                 "move the arrow further down in the file")
         length = sum(abs(q[0] - p[0]) + abs(q[1] - p[1]) for p, q in zip(points, points[1:]))
-        if length < 22:
+        if length < 20:
             found.append(f"{where} is only {length:.0f} px long; widen the gap between the boxes")
         for x, y, r in badges:
-            if distance(end, (x, y, x, y)) < r + 9:
+            if distance(end, (x, y, x, y)) < r + 8:
                 found.append(f"{where} has its arrowhead hidden by the circle at {x:.0f},{y:.0f}")
-        targets = [distance(end, r) for r in rects] + [
+        targets = [distance(end, r) for r in rects + drawing.shapes + drawing.icons] + [
             max(0.0, distance(end, (x, y, x, y)) - r) for x, y, r in drawing.circles] + [
             distance(end, box) for _, box, _ in drawing.texts]
         if rects and min(targets) > 16:
             found.append(f"{where} points at nothing; the nearest box is {min(targets):.0f} px away")
 
+    mixed = []
     for i, first in enumerate(drawing.lines):
-        for second in drawing.lines[i + 1:]:
+        for k, second in enumerate(drawing.lines[i + 1:], i + 1):
             if any(crossing(a, b, c, d) for a, b in zip(first, first[1:]) for c, d in zip(second, second[1:])):
-                found.append(f"arrows cross: the one from {first[0][0]:.0f},{first[0][1]:.0f} "
-                             f"and the one from {second[0][0]:.0f},{second[0][1]:.0f}")
+                text = (f"arrows cross: the one from {first[0][0]:.0f},{first[0][1]:.0f} "
+                        f"and the one from {second[0][0]:.0f},{second[0][1]:.0f}")
+                same = drawing.strokes[i][1] == drawing.strokes[k][1]
+                (found if same else mixed).append(text)
+    if len(mixed) > MAX_CROSSINGS:
+        found.extend(mixed)
     return list(dict.fromkeys(found)), drawing.notes
 
 

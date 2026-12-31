@@ -1,69 +1,77 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" width="1120" height="560" role="img">
-<title>A failed email is sent again only when waiting can help</title><desc>Checks made in order after an email could not be sent, with the outcome of each.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 600" width="1120" height="600" role="img">
+<title>Where the shop looks for an order</title><desc>Decision diagram for a read that tries memory, the orders table, and the archive.</desc>
 <defs>
-<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f2937"/></marker>
-<marker id="arrow-side" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker>
+<marker id="to-blue" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker>
+<marker id="to-green" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker>
+<marker id="to-amber" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b7791f"/></marker>
+<g id="i-cache"><path d="M13 1L4 14h7l-1 9 10-13h-7z"/></g>
+<g id="i-database"><path d="M3 5v14c0 4 18 4 18 0V5"/><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 12c0 4 18 4 18 0"/></g>
+<g id="i-folder"><path d="M2 5h7l2 3h11v12H2z"/></g>
 </defs>
 <style>
-text{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;fill:#1f2937}
-.title{font-size:24px;font-weight:700} .head{font-size:15px;font-weight:700} .name{font-size:15px;font-weight:600} .note{font-size:13px;fill:#4b5563}
-.warn{font-size:13px;font-weight:600;fill:#b03a06} .lane{font-size:16px;font-weight:700;fill:#fff}  .num{font-size:13px;font-weight:700;fill:#fff}
-.line{fill:none;stroke:#1f2937;stroke-width:2;marker-end:url(#arrow)} .side{stroke:#64748b;stroke-width:1.5;marker-end:url(#arrow-side)}
+text{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:13px;fill:#1f2937}
+.title{font-size:25px;font-weight:700} .sub{font-size:15px;fill:#4b5563} .head{font-size:17px;font-weight:700} .name{font-size:15px;font-weight:600}
+.item{font-size:13.5px;font-weight:600} .note{fill:#4b5563} .code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;fill:#4b5563} .big{font-size:27px;font-weight:700}
+.white{fill:#fff} .mid{text-anchor:middle} .end{text-anchor:end} .num{font-size:14px;font-weight:700;fill:#fff;text-anchor:middle}
+.card{fill:#fff;stroke-width:1.5} .open{fill:none;stroke-width:2} .wait{fill:#fff;stroke-width:1.5;stroke-dasharray:5 4} .line{fill:none;stroke-width:2.5} .thin{stroke-width:1.6} .later{stroke-dasharray:6 5}
+.icon{fill:#fff;stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round} .badge{stroke:#fff;stroke-width:2} .grid{stroke:#cbd5e1;stroke-width:1.5;fill:none}
+.ink{stroke:#1f2937} .ink-fill{fill:#1f2937} .ink-line{stroke:#1f2937;marker-end:url(#to-ink)}
+.blue{stroke:#2563eb} .blue-soft{fill:#eaf2ff} .blue-mid{fill:#cfe0ff} .blue-fill{fill:#2563eb} .blue-line{stroke:#2563eb;marker-end:url(#to-blue)}
+.green{stroke:#15803d} .green-soft{fill:#e9f8ef} .green-mid{fill:#c6ecd3} .green-fill{fill:#15803d} .green-line{stroke:#15803d;marker-end:url(#to-green)}
+.purple{stroke:#7c3aed} .purple-soft{fill:#f3edff} .purple-mid{fill:#e0d3ff} .purple-fill{fill:#7c3aed} .purple-line{stroke:#7c3aed;marker-end:url(#to-purple)}
+.orange{stroke:#c2410c} .orange-soft{fill:#fff1e8} .orange-mid{fill:#ffd9c2} .orange-fill{fill:#c2410c} .orange-line{stroke:#c2410c;marker-end:url(#to-orange)}
+.amber{stroke:#b7791f} .amber-soft{fill:#fff8e8} .amber-mid{fill:#fde9b8} .amber-fill{fill:#b7791f} .amber-line{stroke:#b7791f;marker-end:url(#to-amber)}
+.gray{stroke:#64748b} .gray-soft{fill:#f1f5f9} .gray-mid{fill:#dbe3ec} .gray-fill{fill:#64748b} .gray-line{stroke:#64748b;marker-end:url(#to-gray)}
+.red{stroke:#dc2626} .red-soft{fill:#fdecec} .red-mid{fill:#f9c8c8} .red-fill{fill:#dc2626} .red-line{stroke:#dc2626;marker-end:url(#to-red)}
 </style>
-<rect width="1120" height="560" fill="#ffffff"/>
-<text x="24" y="40" class="title">A failed email is sent again only when waiting can help</text>
-<text x="24" y="66" class="note">Example: the email for order 1042, refused for the second time with “server busy”. Its path is dark.</text>
-<!-- Left: the checks, in the order they run. Right: where each one ends if the answer is no. -->
-<rect x="24" y="84" width="1072" height="384" rx="10" fill="#f3f6fa"/>
-<text x="224" y="112" class="head" text-anchor="middle">Check, in this order</text>
-<text x="630" y="112" class="head" text-anchor="middle">If not, it ends here</text>
-<text x="950" y="112" class="head" text-anchor="middle">Who finds out</text>
-<path d="M354 157H504" class="line side"/>
-<path d="M224 186V208" class="line"/>
-<rect x="94" y="128" width="260" height="58" rx="29" fill="#d6ecff" stroke="#1f2937" stroke-width="1.6"/>
-<text x="224" y="153" class="name" text-anchor="middle">Was it a temporary error?</text>
-<text x="224" y="171" class="note" text-anchor="middle">timeout or “try later”</text>
-<rect x="510" y="128" width="240" height="58" rx="8" fill="#ffdcc7" stroke="#1f2937" stroke-width="1.6"/>
-<text x="630" y="153" class="name" text-anchor="middle">Mark address as bad</text>
-<text x="630" y="171" class="note" text-anchor="middle">never sent again</text>
-<text x="430" y="150" class="note" text-anchor="middle">no</text>
-<text x="950" y="162" class="note" text-anchor="middle">Support, on the order page</text>
-<path d="M354 241H504" class="line side"/>
-<path d="M224 270V292" class="line"/>
-<rect x="94" y="212" width="260" height="58" rx="29" fill="#d6ecff" stroke="#1f2937" stroke-width="1.6"/>
-<text x="224" y="237" class="name" text-anchor="middle">Fewer than 5 tries so far?</text>
-<text x="224" y="255" class="note" text-anchor="middle">this was try 2</text>
-<rect x="510" y="212" width="240" height="58" rx="8" fill="#ffdcc7" stroke="#1f2937" stroke-width="1.6"/>
-<text x="630" y="237" class="name" text-anchor="middle">Move to failed emails</text>
-<text x="630" y="255" class="note" text-anchor="middle">kept 14 days</text>
-<text x="430" y="234" class="note" text-anchor="middle">no</text>
-<text x="950" y="246" class="warn" text-anchor="middle">Nobody: there is no alert</text>
-<path d="M354 325H504" class="line side"/>
-<path d="M224 354V376" class="line"/>
-<rect x="94" y="296" width="260" height="58" rx="29" fill="#d6ecff" stroke="#1f2937" stroke-width="1.6"/>
-<text x="224" y="321" class="name" text-anchor="middle">Buyer still wants emails?</text>
-<text x="224" y="339" class="note" text-anchor="middle">account not deleted</text>
-<rect x="510" y="296" width="240" height="58" rx="8" fill="#e4dafc" stroke="#1f2937" stroke-width="1.6"/>
-<text x="630" y="321" class="name" text-anchor="middle">Drop the email</text>
-<text x="630" y="339" class="note" text-anchor="middle">nothing to tell the buyer</text>
-<text x="430" y="318" class="note" text-anchor="middle">no</text>
-<text x="950" y="330" class="note" text-anchor="middle">Nobody needs to</text>
-<rect x="94" y="384" width="260" height="64" rx="8" fill="#e4dafc" stroke="#1f2937" stroke-width="2.4"/>
-<text x="224" y="412" class="name" text-anchor="middle">Send again</text>
-<text x="224" y="430" class="note" text-anchor="middle">after 2 min; then 4, then 8</text>
-<text x="950" y="420" class="note" text-anchor="middle">The buyer, when it arrives</text>
-<text x="238" y="203" class="note">yes</text>
-<text x="238" y="287" class="note">yes</text>
-<text x="238" y="371" class="note">yes</text>
-<circle cx="94" cy="157" r="12" fill="#1f2937" stroke="#fff" stroke-width="2"/>
-<text x="94" y="162" class="num" text-anchor="middle">1</text>
-<circle cx="94" cy="241" r="12" fill="#1f2937" stroke="#fff" stroke-width="2"/>
-<text x="94" y="246" class="num" text-anchor="middle">2</text>
-<circle cx="94" cy="325" r="12" fill="#1f2937" stroke="#fff" stroke-width="2"/>
-<text x="94" y="330" class="num" text-anchor="middle">3</text>
-<circle cx="94" cy="416" r="12" fill="#1f2937" stroke="#fff" stroke-width="2"/>
-<text x="94" y="421" class="num" text-anchor="middle">4</text>
-<text x="24" y="500" class="note">The order matters: the first check stops a wrong address from being tried five times.</text>
-<text x="24" y="524" class="note">Every email ends in exactly one of the four outcomes.</text>
-<text x="24" y="548" class="warn">Watch check 2: after the fifth try the email waits in a list that nobody is told about.</text>
+<rect width="1120" height="600" fill="#fff"/>
+<text x="24" y="44" class="title">Where the shop looks for an order</text>
+<text x="24" y="72" class="sub">Example: a page asks for order 1042. The first place that has the answer wins.</text>
+<rect x="400" y="96" width="320" height="54" rx="8" class="card blue"/>
+<text x="560" y="128" class="name mid">“Show me order 1042”</text>
+<path d="M560 190L770 238L560 286L350 238Z" class="card blue"/>
+<text x="560" y="235" class="item mid">Seen in the last 5 minutes?</text>
+<text x="560" y="255" class="note mid">the web server keeps recent ones</text>
+<path d="M560 320L770 368L560 416L350 368Z" class="card blue"/>
+<text x="560" y="365" class="item mid">Younger than 3 months?</text>
+<text x="560" y="385" class="note mid">the order number tells the date</text>
+<path d="M560 150V186" class="line blue-line"/>
+<path d="M560 286V316" class="line blue-line"/>
+<path d="M560 416V446" class="line blue-line"/>
+<text x="572" y="306" class="item">no</text>
+<text x="572" y="436" class="item">no</text>
+<path d="M770 238H846" class="line green-line"/>
+<path d="M770 368H846" class="line amber-line"/>
+<text x="800" y="228" class="item mid">yes</text>
+<text x="800" y="358" class="item mid">yes</text>
+<rect x="850" y="200" width="246" height="76" rx="10" class="green-soft green"/>
+<use href="#i-cache" class="icon green" transform="translate(867.2 222) scale(1.4)"/>
+<text x="916" y="233" class="name">Memory</text>
+<text x="916" y="254" class="note">of the web server</text>
+<text x="1082" y="233" class="item end green-fill">0.1 ms</text>
+<rect x="850" y="330" width="246" height="76" rx="10" class="amber-soft amber"/>
+<use href="#i-database" class="icon amber" transform="translate(867.2 352) scale(1.4)"/>
+<text x="916" y="363" class="name">orders table</text>
+<text x="916" y="384" class="note">in the database</text>
+<text x="1082" y="363" class="item end amber-fill">5 ms</text>
+<rect x="400" y="450" width="320" height="76" rx="10" class="gray-soft gray"/>
+<use href="#i-folder" class="icon gray" transform="translate(417.2 472) scale(1.4)"/>
+<text x="466" y="483" class="name">Archive</text>
+<text x="466" y="504" class="note">one file for each month</text>
+<text x="706" y="483" class="item end gray-fill">2 seconds</text>
+<text x="24" y="200" class="name">How often it happens</text>
+<text x="24" y="239" class="item">Memory</text>
+<text x="270" y="239" class="note end">70 of 100</text>
+<rect x="24" y="246" width="246" height="10" rx="5" class="gray-mid"/>
+<rect x="24" y="246" width="172.2" height="10" rx="5" class="green-fill"/>
+<text x="24" y="291" class="item">orders table</text>
+<text x="270" y="291" class="note end">29 of 100</text>
+<rect x="24" y="298" width="246" height="10" rx="5" class="gray-mid"/>
+<rect x="24" y="298" width="71.34" height="10" rx="5" class="amber-fill"/>
+<text x="24" y="343" class="item">Archive</text>
+<text x="270" y="343" class="note end">1 of 100</text>
+<rect x="24" y="350" width="246" height="10" rx="5" class="gray-mid"/>
+<rect x="24" y="350" width="6" height="10" rx="5" class="gray-fill"/>
+<rect x="24" y="556" width="1072" height="34" rx="8" class="gray-soft"/>
+<text x="560" y="578" class="item mid">Every answer is put into memory on the way back, so the next page gets it from there.</text>
 </svg>

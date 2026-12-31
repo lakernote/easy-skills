@@ -1,80 +1,101 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 572" width="1120" height="572" role="img">
-<title>One slow job holds up the whole batch</title><desc>A dispatcher hands three jobs to workers and waits for all of them. Job A waits for a slow dependency, so two free workers and the queue wait too.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" width="1120" height="560" role="img">
+<title>Three workers pack five orders</title><desc>Swimlane of a dispatcher and three workers handling five orders.</desc>
 <defs>
-<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f2937"/></marker>
+<marker id="to-ink" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f2937"/></marker>
+<g id="i-queue"><path d="M1 6h22v12H1zM8.3 6v12M15.7 6v12"/></g>
+<g id="i-service"><path d="M3 3h18v8H3zM3 13h18v8H3zM7 7h1M7 17h1M12 7h5M12 17h5"/></g>
+<g id="i-worker"><circle cx="12" cy="12" r="3.5"/><circle cx="12" cy="12" r="7"/><path d="M12 1.5V5M12 19v3.5M1.5 12H5M19 12h3.5M4.6 4.6L7 7M17 17l2.4 2.4M4.6 19.4L7 17M17 7l2.4-2.4"/></g>
 </defs>
 <style>
-text{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;fill:#1f2937}
-.title{font-size:24px;font-weight:700} .head{font-size:15px;font-weight:700} .name{font-size:15px;font-weight:600} .note{font-size:13px;fill:#4b5563}
-.warn{font-size:13px;font-weight:600;fill:#b03a06} .lane{font-size:16px;font-weight:700;fill:#fff} .lane-note{font-size:13px;fill:#fff} .num{font-size:13px;font-weight:700;fill:#fff}
-.line{fill:none;stroke:#1f2937;stroke-width:2;marker-end:url(#arrow)}
+text{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:13px;fill:#1f2937}
+.title{font-size:25px;font-weight:700} .sub{font-size:15px;fill:#4b5563} .head{font-size:17px;font-weight:700} .name{font-size:15px;font-weight:600}
+.item{font-size:13.5px;font-weight:600} .note{fill:#4b5563} .code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;fill:#4b5563} .big{font-size:27px;font-weight:700}
+.white{fill:#fff} .mid{text-anchor:middle} .end{text-anchor:end} .num{font-size:14px;font-weight:700;fill:#fff;text-anchor:middle}
+.card{fill:#fff;stroke-width:1.5} .open{fill:none;stroke-width:2} .wait{fill:#fff;stroke-width:1.5;stroke-dasharray:5 4} .line{fill:none;stroke-width:2.5} .thin{stroke-width:1.6} .later{stroke-dasharray:6 5}
+.icon{fill:#fff;stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round} .badge{stroke:#fff;stroke-width:2} .grid{stroke:#cbd5e1;stroke-width:1.5;fill:none}
+.ink{stroke:#1f2937} .ink-fill{fill:#1f2937} .ink-line{stroke:#1f2937;marker-end:url(#to-ink)}
+.blue{stroke:#2563eb} .blue-soft{fill:#eaf2ff} .blue-mid{fill:#cfe0ff} .blue-fill{fill:#2563eb} .blue-line{stroke:#2563eb;marker-end:url(#to-blue)}
+.green{stroke:#15803d} .green-soft{fill:#e9f8ef} .green-mid{fill:#c6ecd3} .green-fill{fill:#15803d} .green-line{stroke:#15803d;marker-end:url(#to-green)}
+.purple{stroke:#7c3aed} .purple-soft{fill:#f3edff} .purple-mid{fill:#e0d3ff} .purple-fill{fill:#7c3aed} .purple-line{stroke:#7c3aed;marker-end:url(#to-purple)}
+.orange{stroke:#c2410c} .orange-soft{fill:#fff1e8} .orange-mid{fill:#ffd9c2} .orange-fill{fill:#c2410c} .orange-line{stroke:#c2410c;marker-end:url(#to-orange)}
+.amber{stroke:#b7791f} .amber-soft{fill:#fff8e8} .amber-mid{fill:#fde9b8} .amber-fill{fill:#b7791f} .amber-line{stroke:#b7791f;marker-end:url(#to-amber)}
+.gray{stroke:#64748b} .gray-soft{fill:#f1f5f9} .gray-mid{fill:#dbe3ec} .gray-fill{fill:#64748b} .gray-line{stroke:#64748b;marker-end:url(#to-gray)}
+.red{stroke:#dc2626} .red-soft{fill:#fdecec} .red-mid{fill:#f9c8c8} .red-fill{fill:#dc2626} .red-line{stroke:#dc2626;marker-end:url(#to-red)}
 </style>
-<rect width="1120" height="572" fill="#ffffff"/>
-<text x="24" y="40" class="title">One slow job holds up the whole batch</text>
-<text x="24" y="66" class="note">Example: jobs A, B, and C taken together. Left to right is order, not measured time. Solid: working. Dashed: waiting, doing nothing.</text>
-<!-- Rows: one per thread, process, or worker, with how many there are. The top row is the work that piles up. -->
-<rect x="24" y="92" width="1072" height="70" rx="10" fill="#f3f6fa"/>
-<rect x="24" y="92" width="100" height="70" rx="10" fill="#334155"/>
-<text x="74" y="124" class="lane" text-anchor="middle">Queue</text>
-<text x="74" y="145" class="lane-note" text-anchor="middle">40 jobs</text>
-<rect x="24" y="172" width="1072" height="70" rx="10" fill="#f3f6fa"/>
-<rect x="24" y="172" width="100" height="70" rx="10" fill="#334155"/>
-<text x="74" y="204" class="lane" text-anchor="middle">Dispatcher</text>
-<text x="74" y="225" class="lane-note" text-anchor="middle">1 thread</text>
-<rect x="24" y="262" width="1072" height="70" rx="10" fill="#f3f6fa"/>
-<rect x="24" y="262" width="100" height="70" rx="10" fill="#334155"/>
-<text x="74" y="294" class="lane" text-anchor="middle">Worker 1</text>
-<text x="74" y="315" class="lane-note" text-anchor="middle">pool of 3</text>
-<rect x="24" y="342" width="1072" height="70" rx="10" fill="#f3f6fa"/>
-<rect x="24" y="342" width="100" height="70" rx="10" fill="#334155"/>
-<text x="74" y="383" class="lane" text-anchor="middle">Worker 2</text>
-<rect x="24" y="422" width="1072" height="70" rx="10" fill="#f3f6fa"/>
-<rect x="24" y="422" width="100" height="70" rx="10" fill="#334155"/>
-<text x="74" y="463" class="lane" text-anchor="middle">Worker 3</text>
-<!-- Solid bars are work, dashed bars are waiting. Orange is what everybody else waits for. -->
-<path d="M200 149V176" class="line"/>
-<path d="M250 207H290V297H314" class="line"/>
-<path d="M290 297V377H314" class="line"/>
-<path d="M290 377V457H314" class="line"/>
-<path d="M830 297H852V238" class="line"/>
-<rect x="150" y="99" width="100" height="50" rx="8" fill="#fff0b8" stroke="#1f2937" stroke-width="1.6"/>
-<text x="200" y="120" class="name" text-anchor="middle">A, B, C</text>
-<text x="200" y="138" class="note" text-anchor="middle">taken</text>
-<rect x="320" y="99" width="640" height="50" rx="8" fill="#ffffff" stroke="#1f2937" stroke-width="1.6" stroke-dasharray="6 4"/>
-<text x="640" y="120" class="name" text-anchor="middle">37 more jobs wait</text>
-<text x="640" y="138" class="note" text-anchor="middle">nothing is taken until the batch is confirmed</text>
-<rect x="150" y="182" width="100" height="50" rx="8" fill="#d6ecff" stroke="#1f2937" stroke-width="1.6"/>
-<text x="200" y="212" class="name" text-anchor="middle">Take 3</text>
-<rect x="320" y="182" width="550" height="50" rx="8" fill="#ffffff" stroke="#1f2937" stroke-width="1.6" stroke-dasharray="6 4"/>
-<text x="595" y="212" class="name" text-anchor="middle">Waits for all three</text>
-<rect x="880" y="182" width="90" height="50" rx="8" fill="#d6ecff" stroke="#1f2937" stroke-width="1.6"/>
-<text x="925" y="212" class="name" text-anchor="middle">Confirm</text>
-<rect x="990" y="182" width="90" height="50" rx="8" fill="#d6ecff" stroke="#1f2937" stroke-width="1.6"/>
-<text x="1035" y="212" class="name" text-anchor="middle">Take next</text>
-<rect x="320" y="272" width="90" height="50" rx="8" fill="#e4dafc" stroke="#1f2937" stroke-width="1.6"/>
-<text x="365" y="302" class="name" text-anchor="middle">Job A</text>
-<rect x="410" y="272" width="330" height="50" rx="8" fill="#ffdcc7" stroke="#b03a06" stroke-width="1.6" stroke-dasharray="6 4"/>
-<text x="575" y="293" class="name" text-anchor="middle">Waits for a slow dependency</text>
-<text x="575" y="311" class="warn" text-anchor="middle">no time limit</text>
-<rect x="740" y="272" width="90" height="50" rx="8" fill="#e4dafc" stroke="#1f2937" stroke-width="1.6"/>
-<text x="785" y="302" class="name" text-anchor="middle">Job A</text>
-<rect x="320" y="352" width="120" height="50" rx="8" fill="#e4dafc" stroke="#1f2937" stroke-width="1.6"/>
-<text x="380" y="382" class="name" text-anchor="middle">Job B</text>
-<rect x="440" y="352" width="430" height="50" rx="8" fill="#ffffff" stroke="#1f2937" stroke-width="1.6" stroke-dasharray="6 4"/>
-<text x="655" y="382" class="name" text-anchor="middle">Idle</text>
-<rect x="320" y="432" width="170" height="50" rx="8" fill="#e4dafc" stroke="#1f2937" stroke-width="1.6"/>
-<text x="405" y="462" class="name" text-anchor="middle">Job C</text>
-<rect x="490" y="432" width="380" height="50" rx="8" fill="#ffffff" stroke="#1f2937" stroke-width="1.6" stroke-dasharray="6 4"/>
-<text x="680" y="462" class="name" text-anchor="middle">Idle</text>
-<circle cx="150" cy="207" r="12" fill="#1f2937" stroke="#fff" stroke-width="2"/>
-<text x="150" y="212" class="num" text-anchor="middle">1</text>
-<circle cx="290" cy="252" r="12" fill="#1f2937" stroke="#fff" stroke-width="2"/>
-<text x="290" y="257" class="num" text-anchor="middle">2</text>
-<circle cx="410" cy="297" r="11" fill="#b03a06" stroke="#fff" stroke-width="2"/><path d="M406 293l8 8M414 293l-8 8" stroke="#fff" stroke-width="2.2"/>
-<circle cx="852" cy="268" r="12" fill="#1f2937" stroke="#fff" stroke-width="2"/>
-<text x="852" y="273" class="num" text-anchor="middle">3</text>
-<circle cx="880" cy="207" r="12" fill="#1f2937" stroke="#fff" stroke-width="2"/>
-<text x="880" y="212" class="num" text-anchor="middle">4</text>
-<text x="24" y="524" class="note">Workers 2 and 3 are free after 2, but get nothing new before 4.</text>
-<text x="24" y="548" class="warn">Watch job A: adding workers does not help. A time limit on its wait does.</text>
+<rect width="1120" height="560" fill="#fff"/>
+<text x="24" y="44" class="title">Three workers pack five orders</text>
+<text x="24" y="72" class="sub">Orders of the same buyer stay in line, the others go side by side. Left to right is order, not measured time.</text>
+<rect x="24" y="92" width="22" height="16" rx="4" class="blue-fill"/>
+<text x="54" y="105" class="item">working</text>
+<rect x="134" y="92" width="22" height="16" rx="4" class="wait blue"/>
+<text x="164" y="105" class="item">waiting</text>
+<rect x="24" y="124" width="1072" height="72" rx="10" class="gray-soft"/>
+<use href="#i-queue" class="icon ink" transform="translate(42.2 146) scale(1.15)"/>
+<text x="82" y="157" class="name">Queue</text>
+<text x="82" y="176" class="note">waiting orders</text>
+<rect x="24" y="206" width="1072" height="72" rx="10" class="gray-soft"/>
+<use href="#i-service" class="icon ink" transform="translate(42.2 228) scale(1.15)"/>
+<text x="82" y="239" class="name">Dispatcher</text>
+<text x="82" y="258" class="note">1 thread</text>
+<rect x="24" y="300" width="1072" height="68" rx="10" class="gray-soft"/>
+<use href="#i-worker" class="icon ink" transform="translate(42.2 320) scale(1.15)"/>
+<text x="82" y="331" class="name">Worker 1</text>
+<text x="82" y="350" class="note">of a pool of 3</text>
+<rect x="24" y="378" width="1072" height="68" rx="10" class="gray-soft"/>
+<use href="#i-worker" class="icon ink" transform="translate(42.2 398) scale(1.15)"/>
+<text x="82" y="409" class="name">Worker 2</text>
+<text x="82" y="428" class="note">of a pool of 3</text>
+<rect x="24" y="456" width="1072" height="68" rx="10" class="gray-soft"/>
+<use href="#i-worker" class="icon ink" transform="translate(42.2 476) scale(1.15)"/>
+<text x="82" y="487" class="name">Worker 3</text>
+<text x="82" y="506" class="note">of a pool of 3</text>
+<rect x="210" y="146" width="30" height="28" rx="4" class="blue-mid blue"/>
+<text x="225" y="165" class="item mid">A1</text>
+<rect x="246" y="146" width="30" height="28" rx="4" class="blue-mid blue"/>
+<text x="261" y="165" class="item mid">A2</text>
+<rect x="282" y="146" width="30" height="28" rx="4" class="green-mid green"/>
+<text x="297" y="165" class="item mid">B1</text>
+<rect x="318" y="146" width="30" height="28" rx="4" class="purple-mid purple"/>
+<text x="333" y="165" class="item mid">C1</text>
+<rect x="354" y="146" width="30" height="28" rx="4" class="blue-mid blue"/>
+<text x="369" y="165" class="item mid">A3</text>
+<text x="960" y="165" class="note mid">the next five come in</text>
+<text x="420" y="165" class="note">A, B, C are buyers</text>
+<rect x="210" y="222" width="130" height="40" rx="6" class="gray-mid gray"/>
+<text x="275" y="247" class="item mid">takes 5</text>
+<rect x="420" y="222" width="480" height="40" rx="6" class="wait gray"/>
+<text x="660" y="247" class="note mid">waits until all five are done</text>
+<rect x="910" y="222" width="90" height="40" rx="6" class="gray-mid gray"/>
+<text x="955" y="247" class="item mid">confirms</text>
+<rect x="420" y="314" width="120" height="40" rx="6" class="blue-mid blue"/>
+<text x="480" y="339" class="item mid">A1</text>
+<rect x="544" y="314" width="150" height="40" rx="6" class="blue-mid blue"/>
+<text x="619" y="339" class="item mid">A2</text>
+<rect x="698" y="314" width="120" height="40" rx="6" class="blue-mid blue"/>
+<text x="758" y="339" class="item mid">A3</text>
+<rect x="420" y="392" width="180" height="40" rx="6" class="green-mid green"/>
+<text x="510" y="417" class="item mid">B1</text>
+<rect x="604" y="392" width="214" height="40" rx="6" class="wait gray"/>
+<text x="711" y="417" class="note mid">free</text>
+<rect x="420" y="470" width="90" height="40" rx="6" class="purple-mid purple"/>
+<text x="465" y="495" class="item mid">C1</text>
+<rect x="514" y="470" width="130" height="40" rx="6" class="wait purple"/>
+<text x="579" y="495" class="note mid">printer busy</text>
+<rect x="648" y="470" width="100" height="40" rx="6" class="purple-mid purple"/>
+<text x="698" y="495" class="item mid">C1</text>
+<rect x="752" y="470" width="66" height="40" rx="6" class="wait gray"/>
+<text x="785" y="495" class="note mid">free</text>
+<path d="M275 174V218" class="line ink-line"/>
+<path d="M340 242H380V334H416" class="line ink-line"/>
+<path d="M340 242H380V412H416" class="line ink-line"/>
+<path d="M340 242H380V490H416" class="line ink-line"/>
+<path d="M818 334H860V266" class="line ink-line"/>
+<circle cx="275" cy="196" r="13" class="badge ink-fill"/>
+<text x="275" y="201" class="num">1</text>
+<circle cx="380" cy="284" r="13" class="badge ink-fill"/>
+<text x="380" y="289" class="num">2</text>
+<circle cx="860" cy="304" r="13" class="badge ink-fill"/>
+<text x="860" y="309" class="num">3</text>
+<circle cx="910" cy="222" r="13" class="badge ink-fill"/>
+<text x="910" y="227" class="num">4</text>
 </svg>

@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 730" width="1120" height="730" role="img">
+<title>Inside the order service</title><desc>Component diagram of an example order service with entry, work, and output layers for three flows.</desc>
+<defs>
+<marker id="to-ink" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f2937"/></marker>
+<marker id="to-blue" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker>
+<marker id="to-green" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker>
+<marker id="to-purple" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7c3aed"/></marker>
+<g id="i-folder"><path d="M2 5h7l2 3h11v12H2z"/></g>
+<g id="i-database"><path d="M3 5v14c0 4 18 4 18 0V5"/><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 12c0 4 18 4 18 0"/></g>
+<g id="i-card"><path d="M2 5h20v14H2zM2 10h20M6 15h5"/></g>
+<g id="i-search"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></g>
+</defs>
+<style>
+text{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:13px;fill:#1f2937}
+.title{font-size:25px;font-weight:700} .sub{font-size:15px;fill:#4b5563} .head{font-size:17px;font-weight:700} .name{font-size:15px;font-weight:600}
+.item{font-size:13.5px;font-weight:600} .note{fill:#4b5563} .code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;fill:#4b5563} .big{font-size:27px;font-weight:700}
+.white{fill:#fff} .mid{text-anchor:middle} .end{text-anchor:end} .num{font-size:14px;font-weight:700;fill:#fff;text-anchor:middle}
+.card{fill:#fff;stroke-width:1.5} .open{fill:none;stroke-width:2} .wait{fill:#fff;stroke-width:1.5;stroke-dasharray:5 4} .line{fill:none;stroke-width:2.5} .thin{stroke-width:1.6} .later{stroke-dasharray:6 5}
+.icon{fill:#fff;stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round} .badge{stroke:#fff;stroke-width:2} .grid{stroke:#cbd5e1;stroke-width:1.5;fill:none}
+.ink{stroke:#1f2937} .ink-fill{fill:#1f2937} .ink-line{stroke:#1f2937;marker-end:url(#to-ink)}
+.blue{stroke:#2563eb} .blue-soft{fill:#eaf2ff} .blue-mid{fill:#cfe0ff} .blue-fill{fill:#2563eb} .blue-line{stroke:#2563eb;marker-end:url(#to-blue)}
+.green{stroke:#15803d} .green-soft{fill:#e9f8ef} .green-mid{fill:#c6ecd3} .green-fill{fill:#15803d} .green-line{stroke:#15803d;marker-end:url(#to-green)}
+.purple{stroke:#7c3aed} .purple-soft{fill:#f3edff} .purple-mid{fill:#e0d3ff} .purple-fill{fill:#7c3aed} .purple-line{stroke:#7c3aed;marker-end:url(#to-purple)}
+.orange{stroke:#c2410c} .orange-soft{fill:#fff1e8} .orange-mid{fill:#ffd9c2} .orange-fill{fill:#c2410c} .orange-line{stroke:#c2410c;marker-end:url(#to-orange)}
+.amber{stroke:#b7791f} .amber-soft{fill:#fff8e8} .amber-mid{fill:#fde9b8} .amber-fill{fill:#b7791f} .amber-line{stroke:#b7791f;marker-end:url(#to-amber)}
+.gray{stroke:#64748b} .gray-soft{fill:#f1f5f9} .gray-mid{fill:#dbe3ec} .gray-fill{fill:#64748b} .gray-line{stroke:#64748b;marker-end:url(#to-gray)}
+.red{stroke:#dc2626} .red-soft{fill:#fdecec} .red-mid{fill:#f9c8c8} .red-fill{fill:#dc2626} .red-line{stroke:#dc2626;marker-end:url(#to-red)}
+</style>
+<rect width="1120" height="730" fill="#fff"/>
+<text x="24" y="44" class="title">Inside the order service</text>
+<text x="24" y="72" class="sub">Three layers: what comes in, what is decided, what goes out. The small names are the ones in the code.</text>
+<rect x="24" y="92" width="26" height="8" rx="4" class="purple-fill"/>
+<text x="58" y="102" class="name purple-fill">Nightly report</text>
+<rect x="202.6" y="92" width="26" height="8" rx="4" class="blue-fill"/>
+<text x="236.6" y="102" class="name blue-fill">Checkout</text>
+<rect x="333.8" y="92" width="26" height="8" rx="4" class="green-fill"/>
+<text x="367.8" y="102" class="name green-fill">Search</text>
+<rect x="24" y="126" width="1072" height="132" rx="10" class="gray-soft"/>
+<text x="40" y="188" class="head">Way in</text>
+<text x="40" y="209" class="note">starts the work</text>
+<rect x="24" y="290" width="1072" height="132" rx="10" class="gray-soft"/>
+<text x="40" y="352" class="head">Work</text>
+<text x="40" y="373" class="note">decides</text>
+<rect x="24" y="454" width="1072" height="132" rx="10" class="gray-soft"/>
+<text x="40" y="516" class="head">Way out</text>
+<text x="40" y="537" class="note">talks to others</text>
+<rect x="180" y="146" width="190" height="92" rx="8" class="card purple"/>
+<text x="275" y="178" class="name mid">Night timer</text>
+<text x="275" y="197" class="code mid">SalesReportJob</text>
+<text x="275" y="216" class="note mid">every day at 02:00</text>
+<rect x="420" y="146" width="190" height="92" rx="8" class="card blue"/>
+<text x="515" y="178" class="name mid">Checkout page</text>
+<text x="515" y="197" class="code mid">CheckoutController</text>
+<text x="515" y="216" class="note mid">POST /orders</text>
+<rect x="900" y="146" width="176" height="92" rx="8" class="card green"/>
+<text x="988" y="178" class="name mid">Search box</text>
+<text x="988" y="197" class="code mid">SearchController</text>
+<text x="988" y="216" class="note mid">GET /products</text>
+<rect x="180" y="310" width="190" height="92" rx="8" class="card purple"/>
+<text x="275" y="342" class="name mid">Sales report</text>
+<text x="275" y="361" class="code mid">ReportService</text>
+<text x="275" y="380" class="note mid">adds up yesterday</text>
+<rect x="420" y="310" width="190" height="92" rx="8" class="card blue"/>
+<text x="515" y="342" class="name mid">Checkout</text>
+<text x="515" y="361" class="code mid">CheckoutService</text>
+<text x="515" y="380" class="note mid">check, charge, save</text>
+<rect x="660" y="310" width="190" height="92" rx="8" class="card blue"/>
+<text x="755" y="342" class="name mid">Price and stock</text>
+<text x="755" y="361" class="code mid">CatalogService</text>
+<text x="755" y="380" class="note mid">one place for both</text>
+<rect x="900" y="310" width="176" height="92" rx="8" class="card green"/>
+<text x="988" y="342" class="name mid">Search</text>
+<text x="988" y="361" class="code mid">SearchService</text>
+<text x="988" y="380" class="note mid">finds, then fills in</text>
+<rect x="160" y="474" width="160" height="92" rx="8" class="card purple"/>
+<text x="240" y="506" class="name mid">Report file</text>
+<text x="240" y="525" class="code mid">ReportWriter</text>
+<text x="240" y="544" class="note mid">one file a day</text>
+<rect x="340" y="474" width="170" height="92" rx="8" class="card blue"/>
+<text x="425" y="506" class="name mid">Orders</text>
+<text x="425" y="525" class="code mid">OrderRepository</text>
+<text x="425" y="544" class="note mid">read and save</text>
+<rect x="530" y="474" width="160" height="92" rx="8" class="card blue"/>
+<text x="610" y="506" class="name mid">Card payments</text>
+<text x="610" y="525" class="code mid">CardClient</text>
+<text x="610" y="544" class="note mid">waits 3 s at most</text>
+<rect x="710" y="474" width="170" height="92" rx="8" class="card blue"/>
+<text x="795" y="506" class="name mid">Products</text>
+<text x="795" y="525" class="code mid">ProductRepository</text>
+<text x="795" y="544" class="note mid">read only</text>
+<rect x="900" y="474" width="176" height="92" rx="8" class="card green"/>
+<text x="988" y="506" class="name mid">Word lookup</text>
+<text x="988" y="525" class="code mid">IndexClient</text>
+<text x="988" y="544" class="note mid">words → products</text>
+<path d="M275 238V306" class="line purple-line"/>
+<path d="M515 238V306" class="line blue-line"/>
+<path d="M988 238V306" class="line green-line"/>
+<path d="M610 356H656" class="line blue-line"/>
+<path d="M900 356H854" class="line green-line"/>
+<path d="M240 402V470" class="line purple-line"/>
+<path d="M340 402V436H390V470" class="line purple-line"/>
+<path d="M450 402V470" class="line blue-line"/>
+<path d="M580 402V470" class="line blue-line"/>
+<path d="M755 402V470" class="line blue-line"/>
+<path d="M822 402V470" class="line green-line"/>
+<path d="M988 402V470" class="line green-line"/>
+<rect x="160" y="640" width="160" height="60" rx="10" class="amber-soft amber"/>
+<use href="#i-folder" class="icon amber" transform="translate(174.2 656) scale(1.15)"/>
+<text x="256" y="675" class="name mid">File storage</text>
+<path d="M240.0 566V636" class="line thin ink-line"/>
+<rect x="340" y="640" width="170" height="60" rx="10" class="amber-soft amber"/>
+<use href="#i-database" class="icon amber" transform="translate(354.2 656) scale(1.15)"/>
+<text x="441" y="675" class="name mid">orders table</text>
+<path d="M425.0 566V636" class="line thin ink-line"/>
+<rect x="530" y="640" width="160" height="60" rx="10" class="gray-soft gray"/>
+<use href="#i-card" class="icon gray" transform="translate(544.2 656) scale(1.15)"/>
+<text x="626" y="675" class="name mid">Card provider</text>
+<path d="M610.0 566V636" class="line thin ink-line"/>
+<rect x="710" y="640" width="170" height="60" rx="10" class="amber-soft amber"/>
+<use href="#i-database" class="icon amber" transform="translate(724.2 656) scale(1.15)"/>
+<text x="811" y="675" class="name mid">products table</text>
+<path d="M795.0 566V636" class="line thin ink-line"/>
+<rect x="900" y="640" width="176" height="60" rx="10" class="amber-soft amber"/>
+<use href="#i-search" class="icon amber" transform="translate(914.2 656) scale(1.15)"/>
+<text x="1004" y="675" class="name mid">Search index</text>
+<path d="M988.0 566V636" class="line thin ink-line"/>
+<text x="40" y="668" class="item amber-fill">Storage</text>
+<text x="40" y="687" class="item gray-fill">Outside</text>
+</svg>
