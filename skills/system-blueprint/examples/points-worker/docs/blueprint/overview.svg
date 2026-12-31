@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 500" width="1120" height="500" role="img">
+<title>A crash before the message is confirmed adds the points twice</title><desc>Overview of an example service that adds loyalty points for paid orders.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f2937"/></marker><marker id="arrow-fail" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b03a06"/></marker></defs>
+<style>text{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;fill:#1f2937}.title{font-size:22px;font-weight:700}.head{font-size:15px;font-weight:700}.name{font-size:15px;font-weight:600}.note{font-size:13px;fill:#4b5563}.warn{font-size:13px;font-weight:600;fill:#b03a06}.line{fill:none;stroke:#1f2937;stroke-width:1.8;marker-end:url(#arrow)}.dash{stroke-dasharray:6 4}.fail{stroke:#b03a06;marker-end:url(#arrow-fail)}</style>
+<rect width="1120" height="500" fill="#ffffff"/>
+<text x="24" y="38" class="title">A crash before the message is confirmed adds the points twice</text>
+<text x="24" y="62" class="note">Example: order 1042, 30.00, buyer 7 with 100 points. Numbered arrows follow the order. The others read the balance.</text>
+<rect x="24" y="84" width="180" height="316" rx="8" fill="#f6f8fb" stroke="#9aa5b4" stroke-dasharray="5 4"/>
+<text x="40" y="110" class="head">Callers</text>
+<rect x="228" y="84" width="868" height="316" rx="8" fill="#f6f8fb" stroke="#9aa5b4" stroke-dasharray="5 4"/>
+<text x="244" y="110" class="head">Points service (ours)</text>
+<path d="M184 172H262" class="line "/>
+<path d="M428 172H554" class="line "/>
+<path d="M720 172H874" class="line "/>
+<path d="M640 204V262H348V210" class="line "/>
+<path d="M184 338H262" class="line side"/>
+<path d="M428 338H965V210" class="line side"/>
+<rect x="44" y="140" width="140" height="64" rx="7" fill="#d5f2df" stroke="#1f2937" stroke-width="1.6"/>
+<text x="114" y="169" class="name" text-anchor="middle">Shop</text>
+<text x="114" y="188" class="note" text-anchor="middle">order 1042 paid</text>
+<rect x="268" y="140" width="160" height="64" rx="7" fill="#fff0b8" stroke="#1f2937" stroke-width="1.6"/>
+<text x="348" y="169" class="name" text-anchor="middle">Paid-orders queue</text>
+<text x="348" y="188" class="note" text-anchor="middle">order 1042</text>
+<rect x="560" y="140" width="160" height="64" rx="7" fill="#e4dafc" stroke="#1f2937" stroke-width="1.6"/>
+<text x="640" y="169" class="name" text-anchor="middle">Worker</text>
+<text x="640" y="188" class="note" text-anchor="middle">one message at a time</text>
+<rect x="880" y="140" width="170" height="64" rx="7" fill="#fff0b8" stroke="#1f2937" stroke-width="1.6"/>
+<text x="965" y="169" class="name" text-anchor="middle">Balances</text>
+<text x="965" y="188" class="note" text-anchor="middle">buyer 7: 100 → 130</text>
+<rect x="44" y="306" width="140" height="64" rx="7" fill="#d6ecff" stroke="#1f2937" stroke-width="1.6"/>
+<text x="114" y="343" class="name" text-anchor="middle">Buyer’s app</text>
+<rect x="268" y="306" width="160" height="64" rx="7" fill="#e4dafc" stroke="#1f2937" stroke-width="1.6"/>
+<text x="348" y="343" class="name" text-anchor="middle">Points API</text>
+<circle cx="223" cy="154" r="11" fill="#1f2937"/><text x="223" y="159" text-anchor="middle" style="fill:#fff;font-size:13px;font-weight:700">1</text>
+<circle cx="491" cy="154" r="11" fill="#1f2937"/><text x="491" y="159" text-anchor="middle" style="fill:#fff;font-size:13px;font-weight:700">2</text>
+<circle cx="797" cy="154" r="11" fill="#1f2937"/><text x="797" y="159" text-anchor="middle" style="fill:#fff;font-size:13px;font-weight:700">3</text>
+<circle cx="332" cy="238" r="11" fill="#1f2937"/><text x="332" y="243" text-anchor="middle" style="fill:#fff;font-size:13px;font-weight:700">4</text>
+<text x="752" y="194" class="note">add 30 points</text>
+<text x="364" y="240" class="note">confirm</text>
+<circle cx="560" cy="262" r="10" fill="#b03a06"/><path d="M556 258L564 266M564 258L556 266" stroke="#fff" stroke-width="2"/>
+<text x="500" y="290" class="warn">dies here: the order is handed out again after 30 s</text>
+<text x="620" y="358" class="note">read the balance</text>
+<text x="24" y="434" class="note">The queue keeps an order until the worker confirms it, so a crash never loses points.</text>
+<text x="24" y="458" class="note">An order that fails 5 times is set aside, and only an error log line says so.</text>
+<text x="24" y="482" class="warn">If the worker dies between 3 and 4, order 1042 is counted again: 160 points instead of 130, and nothing notices.</text>
+</svg>

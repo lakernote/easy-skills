@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 486" width="1120" height="486" role="img">
+<title>Both forms are written until every reader has moved</title><desc>Three stages of moving from a points total to a points history.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f2937"/></marker><marker id="arrow-fail" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b03a06"/></marker></defs>
+<style>text{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;fill:#1f2937}.title{font-size:22px;font-weight:700}.head{font-size:15px;font-weight:700}.name{font-size:15px;font-weight:600}.note{font-size:13px;fill:#4b5563}.warn{font-size:13px;font-weight:600;fill:#b03a06}.line{fill:none;stroke:#1f2937;stroke-width:1.8;marker-end:url(#arrow)}.dash{stroke-dasharray:6 4}.fail{stroke:#b03a06;marker-end:url(#arrow-fail)}</style>
+<rect width="1120" height="486" fill="#ffffff"/>
+<text x="24" y="38" class="title">Both forms are written until every reader has moved</text>
+<text x="24" y="62" class="note">Example: buyer 7 had 100 points, then order 1042 adds 30. All tables are in one database.</text>
+<rect x="24" y="84" width="346" height="300" rx="8" fill="#f6f8fb" stroke="#9aa5b4" stroke-dasharray="5 4"/>
+<text x="40" y="110" class="head">Today</text>
+<path d="M154 194V240H250V288" class="line "/>
+<text x="104" y="226" class="note">add 30</text>
+<path d="M310 194V288" class="line side"/>
+
+<text x="318" y="250" class="note">read</text>
+<rect x="44" y="130" width="140" height="64" rx="7" fill="#e4dafc" stroke="#1f2937" stroke-width="1.6"/>
+<text x="114" y="159" class="name" text-anchor="middle">Worker</text>
+<text x="114" y="178" class="note" text-anchor="middle">total only</text>
+<rect x="210" y="130" width="140" height="64" rx="7" fill="#d6ecff" stroke="#1f2937" stroke-width="1.6"/>
+<text x="280" y="159" class="name" text-anchor="middle">Points API</text>
+<text x="280" y="178" class="note" text-anchor="middle">reads total</text>
+<rect x="210" y="294" width="140" height="64" rx="7" fill="#fff0b8" stroke="#1f2937" stroke-width="1.6"/>
+<text x="280" y="323" class="name" text-anchor="middle">Total</text>
+<text x="280" y="342" class="note" text-anchor="middle">buyer 7: 130</text>
+<rect x="387" y="84" width="346" height="300" rx="8" fill="#f6f8fb" stroke="#9aa5b4" stroke-dasharray="5 4"/>
+<text x="403" y="110" class="head">Together, steps 2 to 4</text>
+<path d="M447 194V288" class="line "/>
+<path d="M517 194V240H613V288" class="line "/>
+<text x="457" y="264" class="note">both or neither</text>
+<path d="M673 194V288" class="line side"/>
+
+
+<text x="681" y="250" class="note">read</text>
+<rect x="407" y="130" width="140" height="64" rx="7" fill="#e4dafc" stroke="#1f2937" stroke-width="1.6"/>
+<text x="477" y="159" class="name" text-anchor="middle">Worker</text>
+<text x="477" y="178" class="note" text-anchor="middle">history and total</text>
+<rect x="573" y="130" width="140" height="64" rx="7" fill="#d6ecff" stroke="#1f2937" stroke-width="1.6"/>
+<text x="643" y="159" class="name" text-anchor="middle">Points API</text>
+<text x="643" y="178" class="note" text-anchor="middle">history from step 4</text>
+<rect x="573" y="294" width="140" height="64" rx="7" fill="#fff0b8" stroke="#1f2937" stroke-width="1.6"/>
+<text x="643" y="323" class="name" text-anchor="middle">Total</text>
+<text x="643" y="342" class="note" text-anchor="middle">buyer 7: 130</text>
+<rect x="407" y="294" width="140" height="64" rx="7" fill="#fff0b8" stroke="#1f2937" stroke-width="1.6"/>
+<text x="477" y="323" class="name" text-anchor="middle">History</text>
+<text x="477" y="342" class="note" text-anchor="middle">100 + 30</text>
+<rect x="750" y="84" width="346" height="300" rx="8" fill="#f6f8fb" stroke="#9aa5b4" stroke-dasharray="5 4"/>
+<text x="766" y="110" class="head">Afterwards, step 5</text>
+<path d="M810 194V288" class="line "/>
+<text x="820" y="244" class="note">add once</text>
+<path d="M1006 194V326H916" class="line side"/>
+<text x="1016" y="264" class="note">read</text>
+<rect x="770" y="130" width="140" height="64" rx="7" fill="#e4dafc" stroke="#1f2937" stroke-width="1.6"/>
+<text x="840" y="159" class="name" text-anchor="middle">Worker</text>
+<text x="840" y="178" class="note" text-anchor="middle">history only</text>
+<rect x="936" y="130" width="140" height="64" rx="7" fill="#d6ecff" stroke="#1f2937" stroke-width="1.6"/>
+<text x="1006" y="159" class="name" text-anchor="middle">Points API</text>
+<text x="1006" y="178" class="note" text-anchor="middle">reads history</text>
+<rect x="770" y="294" width="140" height="64" rx="7" fill="#fff0b8" stroke="#1f2937" stroke-width="1.6"/>
+<text x="840" y="323" class="name" text-anchor="middle">History</text>
+<text x="840" y="342" class="note" text-anchor="middle">100 + 30</text>
+<text x="24" y="418" class="note">Together, one transaction writes both, so they can only differ through an old worker or a mistake.</text>
+<text x="24" y="442" class="note">The API can go back to the total at any time before step 5. After that, the total must first be rebuilt from the history.</text>
+<text x="24" y="466" class="warn">An old worker still running at step 3 changes the total but not the history: the buyer would lose those points at step 4.</text>
+</svg>

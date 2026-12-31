@@ -44,7 +44,7 @@
 <text x="360" y="233" class="warn" text-anchor="start">crash here: charged, no order</text>
 <text x="353" y="276" class="note" text-anchor="start">save order</text>
 <circle cx="325" cy="271" r="11" fill="#1f2937"/><text x="325" y="276" text-anchor="middle" style="fill:#fff;font-size:13px;font-weight:700">3</text>
-<path d="M418 186H565V310" class="line dash"/>
+<path d="M418 186H565V310" class="line "/>
 <text x="575" y="276" class="note" text-anchor="start">enqueue</text>
 <circle cx="547" cy="271" r="11" fill="#1f2937"/><text x="547" y="276" text-anchor="middle" style="fill:#fff;font-size:13px;font-weight:700">4</text>
 <path d="M630 348H694" class="line dash"/>

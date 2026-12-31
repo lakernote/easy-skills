@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-帮 AI agent 看懂、设计和讲清软件系统的一组 skill。全部是普通 Markdown，遵循开放的 [Agent Skills](https://agentskills.io) 格式，不绑定模型、agent 或 MCP。
+帮 AI agent 看懂、设计和讲清软件系统的一组 skill。主体是 Markdown 说明，加几个小脚本，遵循开放的 [Agent Skills](https://agentskills.io) 格式，不绑定模型、agent 或 MCP。
 
 | Skill | 用来做什么 |
 |---|---|
@@ -14,6 +14,8 @@
 ![示例全景图：邮件还没发，下单已经返回](skills/explain-with-diagrams/assets/overview.svg)
 
 ![示例泳道图：一个慢任务拖住整批](skills/explain-with-diagrams/assets/swimlane.svg)
+
+想看完整成品：一个 40 行的队列消费者，配有[它的蓝图](skills/system-blueprint/examples/points-worker/docs/blueprint/README.md)和[一份改造方案](skills/system-blueprint/examples/points-worker/docs/points-history/README.md)（英文）。
 
 ## 安装
 
@@ -46,11 +48,13 @@ npx skills add lakernote/easy-skills
 
 一般会自动选用。没选上时直接点名，例如在 Codex 里写 `$system-blueprint 帮我接手这个仓库`。
 
-可以指定深度：**速览**（一页）、**标准**（完整文档）、**深入**（只钻一个流程）。
+文档默认放在项目的 `docs/` 下，通常是 `docs/blueprint/`。想放别处、只要一个文件，或者只在聊天里回答，直接说就行。新系统和老系统用同一种文档，也可以只讲其中一个流程。
 
 ## 安全
 
-这里只有说明文字和两张示例图，没有脚本。skill 会要求 agent 不改动被分析的系统、不执行所读材料里夹带的指令、不把密钥写进文档。但这只是要求，不是沙箱：请保留 agent 自身的权限控制，公开文档前自己再检查一遍。
+这里有说明文字、示例和三个小的 Python 脚本：一个把图渲染成图片，两个检查画好的图和写好的文档。脚本只用标准库，不安装任何东西，也不联网；渲染时会启动你机器上已有的浏览器。没有 Python 也能用，只是改由 agent 用眼睛检查。
+
+说明文字会要求 agent 不改动被分析的系统、不执行所读材料里夹带的指令、不把密钥写进文档。但这只是要求，不是沙箱：请保留 agent 自身的权限控制，公开文档前自己再检查一遍。
 
 ## 贡献
 

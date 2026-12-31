@@ -21,6 +21,7 @@ List the flow's writes and sends in order. Then ask, for each gap between two of
 
 - The process stops here. What exists, what is missing, and does anything finish the job later?
 - The call timed out, but the other side did the work. What does the retry do?
+- Everything pauses for an hour without a restart: the machine sleeps, the network drops, a schedule is late. When it continues, is the missed work picked up, or skipped as too old?
 - The next step is slow for an hour. What fills up first, and who is affected?
 - The old and new versions both run during a release. Can each read what the other wrote?
 
@@ -42,7 +43,7 @@ Read the row when the flow uses it.
 | Database transaction | What is outside it, such as a message or an external call? |
 | Schedule | What if a run overlaps the next, is missed, or starts on two instances? |
 | Client state | What does the user see offline, on a double click, or after coming back to an old tab? |
-| Outside input or address | Is it checked before use? Can a caller reach another customer's data, or make this system call an internal address? |
+| Outside input or address | Follow text from the least trusted sender to every place it ends up, stored copies included. Does a part with more rights ever read it as if it were an instruction? Is it checked before use? Can a caller reach another customer's data, or make this system call an internal address? |
 | AI model call | What if the output is malformed, wrong but plausible, or steered by untrusted input? Which actions need approval? What bounds cost and loops? |
 
 ## Layout for one flow
@@ -89,8 +90,9 @@ The buyer gets an answer once the order is saved and its email is queued. The em
 | **After 2, before 3** | Charged, no order | **Nobody** | An error, and money gone |
 | After 3, before 4 | Order, no email | Nobody | The order page, no email |
 | Card call times out | `PAYMENT_UNKNOWN` | A job, within 5 min | "Still checking" |
+| Paused for an hour, then continues | Emails still queued | The email worker, on its own | The email, an hour late |
 
 Code: `checkout.py:40`, `payments.py:88`
 ````
 
-Put the worst ending first and in bold. A bad ending that depends on a longer chain of events gets a short numbered list below the table. For a new system, replace the code line with the part that owns the flow.
+Always fill in the row for the pause, because restarts and pauses often follow different rules: a service may catch up after a restart and still drop what arrived while the machine slept. Put the worst ending first and in bold. A bad ending that depends on a longer chain of events gets a short numbered list below the table. For a new system, replace the code line with the part that owns the flow.

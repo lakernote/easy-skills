@@ -2,7 +2,7 @@
 
 [中文](README.zh-CN.md)
 
-Agent skills for understanding, designing, and explaining software systems. They are plain Markdown in the open [Agent Skills](https://agentskills.io) format and need no particular model, agent, or MCP server.
+Agent skills for understanding, designing, and explaining software systems. They are Markdown instructions with a few small helper scripts, in the open [Agent Skills](https://agentskills.io) format, and need no particular model, agent, or MCP server.
 
 | Skill | Use it to |
 |---|---|
@@ -14,6 +14,8 @@ Agent skills for understanding, designing, and explaining software systems. They
 ![Example overview: checkout returns before the email is sent](skills/explain-with-diagrams/assets/overview.svg)
 
 ![Example swimlane: one slow job holds up the whole batch](skills/explain-with-diagrams/assets/swimlane.svg)
+
+See a whole result: a 40-line queue worker with [its blueprint](skills/system-blueprint/examples/points-worker/docs/blueprint/README.md) and [a plan for changing it](skills/system-blueprint/examples/points-worker/docs/points-history/README.md).
 
 ## Install
 
@@ -46,11 +48,13 @@ Ask in your own words:
 
 The agent normally picks the right skill by itself. If it does not, name it, for example `$system-blueprint explain this repository` in Codex.
 
-You can ask for a **quick** one-page view, a **standard** document, or a **deep** look at one flow.
+Documents go in your project's `docs/` folder, by default `docs/blueprint/`. Say so if you want another place, a single file, or only an answer in the chat. A new system and an existing one get the same document, and you can ask for a single flow.
 
 ## Safety
 
-The skills contain instructions and two example images, and no scripts. They tell the agent to leave the system as it was, to treat what it reads as data, and to keep secrets out of what it writes. These are instructions, not a sandbox, so keep your agent's own permissions in place and review a document before you publish it.
+The skills contain instructions, examples, and three small Python scripts: one renders diagrams to images, and two check the finished diagrams and documents. The scripts use only the standard library, install nothing, and make no network requests. Rendering starts a browser that is already on your machine. Everything still works without Python; the agent then checks by eye.
+
+The instructions tell the agent to leave the system as it was, to treat what it reads as data, and to keep secrets out of what it writes. These are instructions, not a sandbox, so keep your agent's own permissions in place and review a document before you publish it.
 
 ## Contributing
 

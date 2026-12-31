@@ -4,7 +4,7 @@
 <style>text{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;fill:#1f2937}.title{font-size:22px;font-weight:700}.head{font-size:15px;font-weight:700}.name{font-size:15px;font-weight:600}.note{font-size:13px;fill:#4b5563}.warn{font-size:13px;font-weight:600;fill:#b03a06}.line{fill:none;stroke:#1f2937;stroke-width:1.8;marker-end:url(#arrow)}.dash{stroke-dasharray:6 4}</style>
 <rect width="1120" height="440" fill="#ffffff"/>
 <text x="24" y="38" class="title" text-anchor="start">One slow job holds up the whole batch</text>
-<text x="24" y="62" class="note" text-anchor="start">Left to right is order, not measured time. Dashed box: blocked, doing nothing.</text>
+<text x="24" y="62" class="note" text-anchor="start">Left to right is order, not measured time. Solid box: working. Dashed box: blocked, doing nothing.</text>
 <rect x="16" y="86" width="1088" height="70" rx="8" fill="#f6f8fb"/>
 <text x="32" y="118.0" class="head" text-anchor="start">Dispatcher</text>
 <text x="32" y="138.0" class="note" text-anchor="start">1 thread</text>
@@ -25,9 +25,12 @@
 <text x="890.0" y="126.0" class="name" text-anchor="middle">Confirm batch</text>
 <rect x="966" y="97" width="120" height="48" rx="7" fill="#d6ecff" stroke="#1f2937" stroke-width="1.6"/>
 <text x="1026.0" y="126.0" class="name" text-anchor="middle">Take next</text>
-<rect x="330" y="177" width="430" height="48" rx="7" fill="#e4dafc" stroke="#1f2937" stroke-width="1.6"/>
-<text x="545.0" y="198.0" class="name" text-anchor="middle">Job A</text>
-<text x="545.0" y="217.0" class="note" text-anchor="middle">waiting for a slow dependency</text>
+<rect x="330" y="177" width="80" height="48" rx="7" fill="#e4dafc" stroke="#1f2937" stroke-width="1.6"/>
+<text x="370.0" y="206.0" class="name" text-anchor="middle">Job A</text>
+<rect x="410" y="177" width="270" height="48" rx="7" fill="#ffffff" stroke="#1f2937" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="545.0" y="206.0" class="name" text-anchor="middle">Waiting for a slow dependency</text>
+<rect x="680" y="177" width="80" height="48" rx="7" fill="#e4dafc" stroke="#1f2937" stroke-width="1.6"/>
+<text x="720.0" y="206.0" class="name" text-anchor="middle">Job A</text>
 <rect x="330" y="257" width="110" height="48" rx="7" fill="#e4dafc" stroke="#1f2937" stroke-width="1.6"/>
 <text x="385.0" y="286.0" class="name" text-anchor="middle">Job B</text>
 <rect x="330" y="337" width="150" height="48" rx="7" fill="#e4dafc" stroke="#1f2937" stroke-width="1.6"/>
@@ -35,7 +38,7 @@
 <path d="M270 121H300V201H324" class="line "/>
 <path d="M270 121H300V281H324" class="line "/>
 <path d="M270 121H300V361H324" class="line "/>
-<path d="M760 201H775V151" class="line dash"/>
+<path d="M760 201H775V151" class="line "/>
 <text x="456" y="277" class="note" text-anchor="start">finished early, but idle:</text>
 <text x="456" y="295" class="note" text-anchor="start">no new jobs until the batch is confirmed</text>
 <text x="24" y="424" class="warn" text-anchor="start">Adding workers does not help here. Limiting Job A's wait does.</text>

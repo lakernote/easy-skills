@@ -1,10 +1,12 @@
 ---
 name: explain-with-diagrams
-description: Draw diagrams that explain software, such as system overviews, request sequences, data lifecycles, state machines, concurrency lanes, table relationships, deployments, and before/after changes. Use when asked to draw, visualize, or redraw a system, flow, or mechanism (画架构图, 时序图, 流程图), or when an existing diagram is hard to follow. To document or design a whole system, use system-blueprint.
+description: Draw diagrams that explain software, such as system overviews, request sequences, data lifecycles, state machines, concurrency lanes, table relationships, deployments, and before/after changes. Use when asked to draw, visualize, or redraw a system, flow, or mechanism (画架构图, 时序图, 流程图), or when an existing diagram is hard to follow. For a document, design, or change plan that contains diagrams, use system-blueprint first.
 license: MIT
 ---
 
 # Explain with diagrams
+
+If the user wants a document about a system, a design, or a change plan, and the `system-blueprint` skill is available, read that one first. It decides what the document says, and comes back here for the pictures.
 
 One diagram answers one question. Decide the question first; the diagram type follows from it.
 
@@ -30,7 +32,7 @@ Done when the title states something a reader could disagree with or act on. A p
 | Where does it run, and what is shared or isolated? | Deployment |
 | What does this change alter? | Before/after |
 
-To explain a whole system, start with an overview, one sequence per important flow, and a data lifecycle. Add another type only when its question comes up.
+To take in a whole system, start with an overview. To dig into one path, start with a sequence. Add another type only when it answers a question those leave open.
 
 Read the chosen type's section in [references/diagram-types.md](references/diagram-types.md) for what it must show and a starting skeleton.
 
@@ -46,13 +48,13 @@ Done when each item has a source or a mark.
 
 ## 4. Run one concrete example through it
 
-Pick one instance, such as order 1042 or a batch of three jobs, and use it everywhere: in the messages, the stored records, and the final state. Use the same names as the code or the design, and keep them the same across all diagrams in a set.
+Pick one instance, such as order 1042 or a batch of three jobs, and use it everywhere: in the messages, the stored records, and the final state. Name each part by what it does, in words the reader already knows. Add the code's name on a second line only when the reader will go looking for it. Keep names the same across all diagrams in a set.
 
 ## 5. Draw
 
-Use what the user or the document already uses. Otherwise the type decides, inside a Markdown document too:
+Use the format the user asked for, or else what the document or project already uses. Otherwise the type decides:
 
-- **SVG** for overviews, swimlanes, and before/after, where position carries meaning. Start from [assets/overview.svg](assets/overview.svg) or [assets/swimlane.svg](assets/swimlane.svg), save it beside the document, and embed it as an image. The SVG is its own editable source. "Write it to notes.md" is no reason to switch: the picture goes next to it. Use Mermaid for these only when the user rules out a second file, with thick lines for the main path and an orange branch for the failure.
+- **SVG** for overviews, swimlanes, and before/after, where position carries meaning. Start from [assets/overview.svg](assets/overview.svg) or [assets/swimlane.svg](assets/swimlane.svg), save it beside the document, and embed it as an image. The SVG is its own editable source. When the user wants a single file, use Mermaid, with thick lines for the main path and an orange branch for the failure.
 - **Mermaid** for sequences, flowcharts, state machines, table relationships, and data lifecycles. Color the boxes by role with the classes in [references/drawing.md](references/drawing.md); a page of identical gray boxes hides what matters.
 
 Whatever the format:
@@ -61,14 +63,21 @@ Whatever the format:
 - Make the main path the first thing seen: numbered and dark. In a Mermaid sequence, the numbers come from `autonumber` on the first line. Keep side links thin and gray.
 - Mark the worst failure in orange at the place it happens, with a few words on what is lost.
 - Show waiting, time limits, retries, and the failure exit where they happen. They are usually why the diagram was needed.
-- Keep one reading direction, and one meaning for each color and line style. Never rely on color alone.
+- Keep one reading direction, and one meaning for each color and line style. Say what a dashed line means, then check every line against it. Never rely on color alone.
 - Past about 12 boxes, or once lines cross, split it into an overview and a detail.
 
 Read [references/drawing.md](references/drawing.md) before writing Mermaid or SVG. It covers syntax traps, layout sizes, and how to render.
 
 ## 6. Render it and look
 
-Render to an image and view it at the size readers will see. If you cannot render or view images, check the source against the list below and tell the user it was not visually checked.
+Two scripts in this skill's folder do the mechanical part. They need only Python 3; without it, do the same by hand as [references/drawing.md](references/drawing.md) describes.
+
+```bash
+python3 <this skill>/scripts/check_svg.py overview.svg                    # overflow, overlaps, crossings
+python3 <this skill>/scripts/render.py <scratch folder> overview.svg document.md   # PNG files to look at
+```
+
+Run both, even if you know another tool. Fix what the first one reports, then open every image from the second at the size readers will see. The script cannot tell whether a picture is clear; that is what looking is for. If you cannot render or view images, check the source against the list below and tell the user it was not visually checked.
 
 - At a glance, before reading any label, the main path and the worst failure stand out.
 - An SVG has its takeaway lines under the drawing, the worst failure last and in orange.
@@ -85,4 +94,4 @@ Fix and render again until every item passes.
 
 ## 7. Deliver
 
-Put each diagram beside the text it supports, keep its editable source, and add at most a few lines on what the picture cannot show. State what is inferred or was not checked.
+Put each diagram beside the text it supports. With no document or place given, save it under the project's `docs/` folder, with a short Markdown file that embeds it. Remove scratch files, keep its editable source, and add at most a few lines on what the picture cannot show. State what is inferred or was not checked.

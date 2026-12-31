@@ -27,7 +27,7 @@ Read the sections for the types you are drawing. The skeletons use a made-up ord
 - the worst failure in orange, where it happens
 - two or three lines below the drawing that say what follows from it
 
-**When the user rules out a second file**, use Mermaid and keep the same emphasis: `==>` for the numbered path, `-->` for side links, and an orange branch for the worst failure. `linkStyle` counts links from 0 in the order they are written, so check that it colors the right one. Keep at most 5 boxes in a row from left to right: a longer row shrinks until nobody can read it. Leave out replies and links that run backward.
+**When the user wants a single file**, use Mermaid and keep the same emphasis: `==>` for the numbered path, `-->` for side links, and an orange branch for the worst failure. `linkStyle` counts links from 0 in the order they are written, so check that it colors the right one. Keep at most 5 boxes in a row from left to right: a longer row shrinks until nobody can read it. Leave out replies and links that run backward.
 
 ```mermaid
 flowchart LR
@@ -169,9 +169,9 @@ stateDiagram-v2
 
 ## Concurrency swimlane
 
-**Must show:** one lane per thread, process, event loop, or worker, with its count. Work is a solid bar and waiting is a dashed bar. Show hand-offs, and what ends each wait.
+**Must show:** one lane per thread, process, event loop, or worker, with its count. Work is a solid bar and waiting is a dashed bar, also when a worker waits in the middle of its job. Show hand-offs, and what ends each wait.
 
-**Say whether the horizontal axis is measured time or only order.**
+**Say whether the horizontal axis is measured time or only order.** If it shows times but a bar is not to scale, such as a 5-second job beside 10-minute ones, draw it narrow with its label outside, or say "not to scale".
 
 **Common mistake:** drawing the pools and queues and calling it done. That shows what exists, not who is stuck. If both matter, draw both.
 
