@@ -5,7 +5,8 @@ Usage: python3 check_svg.py diagram.svg [more.svg ...]
 
 Reports text that leaves its box or sits on a border, a line, or other text;
 arrows that run through boxes, cross, end nowhere, or are too short to see;
-numbered circles that are off their line or cover text or an arrowhead; and text that is too small.
+numbered circles that are off their line or cover text or an arrowhead;
+text that is too small; and pictures that hold too much text.
 Lines without an arrowhead, such as a time grid, are left out.
 Text widths are estimates, so look at the picture before changing it.
 Uses only the standard library. Exits with 1 when it found something.
@@ -16,6 +17,8 @@ import unicodedata
 import xml.etree.ElementTree as ET
 
 MIN_FONT = 12.5
+MAX_TEXT = 1000
+MERMAID = re.compile(r'aria-roledescription=|class="mermaid|id="mermaid')
 SKIP = {"defs", "marker", "style", "title", "desc", "symbol", "clipPath", "mask", "pattern"}
 INHERITED = ("font-size", "font-weight", "text-anchor", "stroke", "fill", "marker-end", "marker-start",
              "stroke-dasharray")
@@ -116,7 +119,7 @@ def path_points(data):
 
 class Drawing:
     def __init__(self, filename):
-        self.rects, self.texts, self.lines, self.circles, self.frames, self.notes = [], [], [], [], [], []
+        self.rects, self.texts, self.lines, self.circles, self.frames, self.plain, self.notes = [], [], [], [], [], [], []
         root = ET.parse(filename).getroot()
         box = [number(part) for part in re.split(r"[\s,]+", (root.get("viewBox") or "").strip()) if part]
         if len(box) == 4:
@@ -161,7 +164,9 @@ class Drawing:
                 points = [(x + dx, y + dy) for x, y in run]
                 if arrow and len(points) > 1:
                     self.lines.append(points)
-                elif len(points) > 4 and points[0] == points[-1] and number(style.get("stroke-dasharray")):
+                elif len(points) > 1:
+                    self.plain.append(points)
+                if not arrow and len(points) > 4 and points[0] == points[-1] and number(style.get("stroke-dasharray")):
                     self.frames.append(points)
         for child in element:
             self.walk(child, style, dx, dy)
@@ -237,8 +242,14 @@ def crossing(a, b, c, d):
 
 
 def check(filename):
+    if MERMAID.search(open(filename, encoding="utf-8").read(4000)):
+        return [], ["drawn by Mermaid, so its layout was not checked; look at the rendered picture"]
     drawing = Drawing(filename)
     found = []
+    amount = sum(2 if ord(letter) > 0x2E80 else 1 for content, _, _ in drawing.texts for letter in content)
+    if amount > MAX_TEXT:
+        found.append(f"holds about {amount} characters of text (Chinese counts double); the templates have 550 to 820. "
+                     "Keep one example and what answers the question, and move the rest to a table below the picture")
     canvas = (drawing.left, drawing.top, drawing.left + drawing.width, drawing.top + drawing.height)
     area = max(drawing.width * drawing.height, 1)
     rects = [r for r in drawing.rects
@@ -276,6 +287,8 @@ def check(filename):
             if box[0] < home[0] + 3 or box[2] > home[2] - 3:
                 found.append(f"{label} does not fit its box: about {box[2] - box[0]:.0f} px of text "
                              f"in {home[2] - home[0]:.0f} px" + ("; move it" if spare > 12 else ""))
+            if box[1] < home[1] + 2 or box[3] > home[3] - 2:
+                found.append(f"{label} touches the top or bottom of its box; make the box taller or cut a line")
             continue
         for rect in boxes:
             across, down = overlap(box, rect)
@@ -301,10 +314,11 @@ def check(filename):
             elif -8 < across <= 3 and down > 3.5 and not any(inside(a, r) or inside(b, r) for r in boxes):
                 found.append(f'"{first[:30]}" and "{second[:30]}" run together; move them apart')
 
-    if len(boxes) > 2 and not drawing.lines:
+    unmarked = any(abs(q[0] - p[0]) + abs(q[1] - p[1]) > 22 for line in drawing.plain for p, q in zip(line, line[1:]))
+    if len(boxes) > 2 and unmarked and not drawing.lines:
         found.append("no line has an arrow marker, so no arrow was checked; draw arrows as in the templates")
 
-    segments = [pair for points in drawing.lines for pair in zip(points, points[1:])]
+    segments = [pair for points in drawing.lines + drawing.plain for pair in zip(points, points[1:])]
     for content, box, _ in drawing.texts:
         if box in badge_texts and content.isdigit() and segments:
             middle = ((box[0] + box[2]) / 2, (box[1] + box[3]) / 2)
@@ -327,7 +341,7 @@ def check(filename):
         if length < 22:
             found.append(f"{where} is only {length:.0f} px long; widen the gap between the boxes")
         for x, y, r in badges:
-            if distance(end, (x, y, x, y)) < r + 9 and not distance(end, (x, y, x, y)) < r:
+            if distance(end, (x, y, x, y)) < r + 9:
                 found.append(f"{where} has its arrowhead hidden by the circle at {x:.0f},{y:.0f}")
         targets = [distance(end, r) for r in rects] + [
             max(0.0, distance(end, (x, y, x, y)) - r) for x, y, r in drawing.circles] + [

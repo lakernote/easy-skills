@@ -101,7 +101,7 @@ Add another only when it answers a question those leave open:
 - **Where does this data go, and what removes it?** A data lifecycle, when data is copied or outlives the request.
 - **Where does it run, and what is shared?** A deployment diagram, when that changes what fails together.
 
-If the `explain-with-diagrams` skill is available, use it for all of them; it has the SVG template for the overview. Otherwise use Mermaid, title each diagram with the point it makes, label every line with what moves along it, and show the failure exit.
+If the `explain-with-diagrams` skill is available, use it for all of them; it has a template for each type and says what the rows and columns are. Otherwise use Mermaid, title each diagram with the point it makes, label every line with what moves along it, and show the failure exit.
 
 **Let the overview tell the whole story.** Its example should pass through what is special about this system, such as an approval, a change of permission, or a hand-over to a later job, and end in a result. The people, ways in, and outside systems listed in section 2 should be findable in the picture.
 

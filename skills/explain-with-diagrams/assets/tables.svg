@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 488" width="1120" height="488" role="img">
+<title>An order’s status repeats what its payment attempts say</title><desc>Three tables with the rows of one real order. Its id joins them. The status in orders is a copy of the result of the payment attempts.</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f2937"/></marker>
+</defs>
+<style>
+text{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;fill:#1f2937}
+.title{font-size:24px;font-weight:700} .head{font-size:15px;font-weight:700} .name{font-size:15px;font-weight:600} .note{font-size:13px;fill:#4b5563}
+.warn{font-size:13px;font-weight:600;fill:#b03a06} .lane{font-size:16px;font-weight:700;fill:#fff} .lane-note{font-size:13px;fill:#fff} .num{font-size:13px;font-weight:700;fill:#fff}
+.line{fill:none;stroke:#1f2937;stroke-width:2;marker-end:url(#arrow)}
+.cell{font-size:15px;font-weight:600}
+</style>
+<rect width="1120" height="488" fill="#ffffff"/>
+<text x="24" y="40" class="title">An order’s status repeats what its payment attempts say</text>
+<text x="24" y="66" class="note">Example: order 1042. Its first charge got no answer, the second one worked. Lines join the values that match.</text>
+<!-- One card per table: name, what it is for, the columns that matter, and real rows. The joining key comes first, in blue. -->
+<rect x="24" y="160" width="390" height="104" rx="8" fill="#fff" stroke="#1f2937" stroke-width="1.6"/>
+<path d="M24 196V168a8 8 0 0 1 8 -8H406a8 8 0 0 1 8 8V196z" fill="#334155"/>
+<text x="38" y="184" class="lane">orders</text>
+<text x="400" y="184" class="lane-note" text-anchor="end">one row per order</text>
+<rect x="32" y="224" width="72" height="26" rx="5" fill="#d6ecff"/>
+<rect x="306" y="224" width="100" height="26" rx="5" fill="#ffdcc7"/>
+<text x="40" y="242" class="cell">1042</text>
+<text x="120" y="242" class="cell">7</text>
+<text x="220" y="242" class="cell">30.00</text>
+<text x="314" y="242" class="cell">PAID</text>
+<text x="40" y="214" class="note">id</text>
+<text x="120" y="214" class="note">buyer_id</text>
+<text x="220" y="214" class="note">total</text>
+<text x="314" y="214" class="note">status</text>
+<rect x="620" y="96" width="476" height="134" rx="8" fill="#fff" stroke="#1f2937" stroke-width="1.6"/>
+<path d="M620 132V104a8 8 0 0 1 8 -8H1088a8 8 0 0 1 8 8V132z" fill="#334155"/>
+<text x="634" y="120" class="lane">order_lines</text>
+<text x="1082" y="120" class="lane-note" text-anchor="end">what was bought</text>
+<rect x="628" y="160" width="92" height="26" rx="5" fill="#d6ecff"/>
+<text x="636" y="178" class="cell">1042</text>
+<text x="736" y="178" class="cell">1</text>
+<text x="816" y="178" class="cell">Lamp</text>
+<text x="950" y="178" class="cell">20.00</text>
+<rect x="628" y="190" width="92" height="26" rx="5" fill="#d6ecff"/>
+<text x="636" y="208" class="cell">1042</text>
+<text x="736" y="208" class="cell">2</text>
+<text x="816" y="208" class="cell">Bulb</text>
+<text x="950" y="208" class="cell">10.00</text>
+<text x="636" y="150" class="note">order_id</text>
+<text x="736" y="150" class="note">line</text>
+<text x="816" y="150" class="note">product</text>
+<text x="950" y="150" class="note">price</text>
+<rect x="620" y="252" width="476" height="134" rx="8" fill="#fff" stroke="#1f2937" stroke-width="1.6"/>
+<path d="M620 288V260a8 8 0 0 1 8 -8H1088a8 8 0 0 1 8 8V288z" fill="#334155"/>
+<text x="634" y="276" class="lane">payment_attempts</text>
+<text x="1082" y="276" class="lane-note" text-anchor="end">every try to charge</text>
+<rect x="628" y="316" width="92" height="26" rx="5" fill="#d6ecff"/>
+<text x="636" y="334" class="cell">1042</text>
+<text x="736" y="334" class="cell">1</text>
+<text x="846" y="334" class="cell">10:02:11</text>
+<text x="950" y="334" class="cell">no answer</text>
+<rect x="628" y="346" width="92" height="26" rx="5" fill="#d6ecff"/>
+<rect x="942" y="346" width="146" height="26" rx="5" fill="#ffdcc7"/>
+<text x="636" y="364" class="cell">1042</text>
+<text x="736" y="364" class="cell">2</text>
+<text x="846" y="364" class="cell">10:02:19</text>
+<text x="950" y="364" class="cell">paid</text>
+<text x="636" y="306" class="note">order_id</text>
+<text x="736" y="306" class="note">try</text>
+<text x="846" y="306" class="note">sent at</text>
+<text x="950" y="306" class="note">result</text>
+<!-- Lines run from key to key. The words say how many rows match. -->
+<path d="M414 237H470V188H614" class="line"/>
+<path d="M414 237H470V344H614" class="line"/>
+<text x="544" y="178" class="note" text-anchor="middle">1 or more lines</text>
+<text x="544" y="334" class="note" text-anchor="middle">1 or more tries</text>
+<text x="24" y="290" class="note">Found by: id, or buyer_id for “my orders”</text>
+<text x="24" y="314" class="warn">PAID here is a copy of “paid” in the last attempt</text>
+<text x="24" y="420" class="note">Orders and their lines are removed after 7 years, payment attempts after 90 days.</text>
+<text x="24" y="444" class="note">If the status and the attempts differ, the attempts are right.</text>
+<text x="24" y="468" class="warn">Watch status: a crash between the two writes leaves PAYMENT_UNKNOWN here and “paid” there. The parcel is not sent.</text>
+</svg>

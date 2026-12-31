@@ -34,11 +34,11 @@ classDef waiting fill:#ffffff,stroke:#1f2937,stroke-dasharray:5 4,color:#1f2937
 
 To make one line stand out, use `linkStyle 5 stroke:#b03a00,stroke-width:3px`. Lines are numbered from 0 in the order they are written, so check in the rendered image that the right one changed.
 
-Sequence diagrams have no classes; leave their colors to the viewer, with one exception. Shade the messages of a failure so it is found at a glance. Keep the color see-through, so the text stays readable on light and dark pages:
+Sequence diagrams have no classes; leave their colors to the viewer, with two exceptions. Group the participants with `box`, as in the skeleton in [diagram-types.md](diagram-types.md#sequence), and shade the messages of a failure so it is found at a glance. Keep the colors see-through, so the text stays readable on light and dark pages:
 
 ```text
 else no answer within 3 s
-    rect rgba(255, 130, 60, 0.18)
+    rect rgba(255, 120, 40, 0.3)
         A->>D: insert order 1042, PAYMENT_UNKNOWN
     end
 end
@@ -46,9 +46,9 @@ end
 
 ## SVG
 
-Copy the closest file in `assets/` and change it. The sizes below are what makes those two readable.
+Copy the template for the type from `assets/` and change it. The sizes below are what makes them readable. An icon a template lacks can be copied from `overview.svg`, which has them all.
 
-Plan on a grid before writing coordinates: write down the x of every column and the y of every row, then place boxes in cells. For an overview, [diagram-types.md](diagram-types.md#overview) says what the rows and columns are. Line up the boxes of a column, and make a box tall when several rows pass through it. Then nearly every line is straight.
+Plan on a grid before writing coordinates: write down the x of every column and the y of every row, then place boxes in cells. [diagram-types.md](diagram-types.md) says what the rows and columns are for each type. Line up the boxes of a column, and make a box tall when several rows pass through it. Then nearly every line is straight.
 
 - 1120 wide, height as needed, white background so it also works on dark pages.
 - Titles 22 to 24 px, names 15 px, notes 13 px. Nothing smaller.
@@ -65,7 +65,7 @@ Plan on a grid before writing coordinates: write down the x of every column and 
 - Route lines with horizontal and vertical segments through the gaps. End each one 6 px before the box edge so the arrowhead shows.
 - Keep the template's arrow markers, line classes, and numbered circles. The checker reads the arrows from the markers.
 - Draw rows and zones first, then lines, then boxes, then labels.
-- Numbers sit on their line, near its middle and at least 20 px from the arrowhead. Words go above or below the line, two to four of them, and do not touch the frame of a zone.
+- Numbers sit on their line, near its middle and at least 20 px from the arrowhead. For a step inside a box, or a moment in time, put the number on the edge of the box or at the top of the line that marks the moment. Words go above or below the line, two to four of them, and do not touch the frame of a zone.
 - Give each box the template icon for what it is, above its name: person, chat, phone, web page, service, worker, queue, clock, card, external. Draw stored data as a cylinder. If none fits, leave the icon out. Do not copy product logos.
 - Main path lines are 2 px and dark `#1f2937`, other paths 1.5 px and gray `#64748b`, failure lines and marks orange `#b03a06`.
 - Escape `&`, `<`, and `>` in text. Include a `<title>` and a `<desc>` for screen readers.

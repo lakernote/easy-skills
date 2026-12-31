@@ -47,15 +47,19 @@ The shop's part ends when the message is on the queue. The buyer sees the points
 ```mermaid
 sequenceDiagram
     autonumber
-    participant S as Shop
-    participant Q as Paid-orders queue
-    participant W as Worker
-    participant D as Balances
+    box rgba(100, 160, 230, 0.12) Caller
+        participant S as Shop
+    end
+    box rgba(140, 110, 220, 0.08) Ours: points service
+        participant Q as Paid-orders queue
+        participant W as Worker
+        participant D as Balances
+    end
     S->>Q: order 1042 paid, buyer 7, 30.00
     Q->>W: order 1042, first try
     W->>D: buyer 7: add 30 points
     opt worker dies before confirming
-        rect rgba(255, 130, 60, 0.18)
+        rect rgba(255, 120, 40, 0.3)
             Q->>W: order 1042 again, after 30 s
             W->>D: buyer 7: add 30 points again
         end

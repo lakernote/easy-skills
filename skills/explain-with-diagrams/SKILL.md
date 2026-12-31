@@ -58,8 +58,31 @@ Name each part by what it does, in words the reader already knows. Add the code'
 
 Use the format the user asked for, or else what the document or project already uses. Otherwise the type decides:
 
-- **SVG** for overviews, swimlanes, and before/after, where position carries meaning. Start from [assets/overview.svg](assets/overview.svg) or [assets/swimlane.svg](assets/swimlane.svg), save it beside the document, and embed it as an image. The SVG is its own editable source. When the user wants a single file, use Mermaid, with thick lines for the main path and an orange branch for the failure.
-- **Mermaid** for sequences, flowcharts, state machines, table relationships, and data lifecycles. Color the boxes by role with the classes in [references/drawing.md](references/drawing.md); a page of identical gray boxes hides what matters.
+- **Mermaid** for sequences, and for anything else when the user wants a single file. Group and color by role as [references/drawing.md](references/drawing.md) shows, with thick lines for the main path and orange for the failure. A page of identical gray boxes hides what matters.
+- **SVG** for all the others, because their position carries meaning and automatic layout loses it. Embed the SVG in the document as an image. It is its own editable source.
+
+  | Type | Template | Rows | Columns |
+  |---|---|---|---|
+  | Overview | [overview.svg](assets/overview.svg) | Channels | Places |
+  | Data lifecycle | [lifecycle.svg](assets/lifecycle.svg) | Places that keep a copy | Moments |
+  | Flowchart | [decision.svg](assets/decision.svg) | Checks, in order | Check, ending, who finds out |
+  | State machine | [state.svg](assets/state.svg) | On track, in doubt, ended | Progress |
+  | Swimlane | [swimlane.svg](assets/swimlane.svg) | Threads or workers | Time |
+  | Entity relationship | [tables.svg](assets/tables.svg) | — | Parent table, then its children |
+  | Deployment | [deployment.svg](assets/deployment.svg) | Layers | Zones, then what happens if it stops |
+  | Before/after | [before-after.svg](assets/before-after.svg) | Versions | The same parts, then the result |
+
+  A small one, such as a chart with two checks or a record with three states, can stay in Mermaid.
+
+  **Edit a copy of the template.** Do not start from an empty file or write a script that draws in a style of its own: the dark row names, the spacing, and the numbers are what make these readable, and they are the first things lost.
+
+  ```bash
+  cp <this skill>/assets/lifecycle.svg docs/order-lifecycle.svg
+  ```
+
+  Read the whole copy, replace its text, then add or remove rows and columns by repeating the lines of a neighbor and shifting what follows.
+
+**Draw less than you know.** One picture holds one example, three to six rows, and about as many words as its template. Code reading turns up far more: other kinds of records, rare branches, settings. Put those in a table under the picture, or in a second picture if they answer a question of their own. A picture that lists everything is a table with arrows.
 
 Whatever the format:
 
@@ -78,16 +101,18 @@ Read [references/drawing.md](references/drawing.md) before writing Mermaid or SV
 Two scripts in this skill's folder do the mechanical part. They need only Python 3; without it, do the same by hand as [references/drawing.md](references/drawing.md) describes.
 
 ```bash
-python3 <this skill>/scripts/check_svg.py overview.svg                    # overflow, overlaps, crossings
+python3 <this skill>/scripts/check_svg.py overview.svg                    # overflow, overlaps, crossings, too much text
 python3 <this skill>/scripts/render.py <scratch folder> overview.svg document.md   # PNG files to look at
 ```
 
 Run both, even if you know another tool. Fix what the first one reports, then open every image from the second at the size readers will see. The script cannot tell whether a picture is clear; that is what looking is for. If you cannot render or view images, check the source against the list below and tell the user it was not visually checked.
 
+- Next to its template, rendered the same way, it looks like one of the family and no fuller.
 - At a glance, before reading any label, the structure, the main path, and the worst failure stand out.
+- The shapes answer the question, not only the words. In a data lifecycle the bars end at different moments, in a swimlane the waits are dashed, in a before/after only the changes have color.
 - Told aloud from the numbers alone, the example is a complete story: who wanted what, who decided, what came out.
 - The worst failure has its orange mark on the step that fails, not on the one before it, with a few words beside it. A sentence below the drawing alone does not count.
-- An overview has a name on every row, a heading on every column, and a frame around what is ours.
+- Every row has a name and every column a heading, unless the template has none. An overview has a frame around what is ours.
 - An SVG has its takeaway lines under the drawing, the worst failure last and in orange.
 - The title makes a point. "X hands work to Y" fits any system; say what is special about this one.
 - Text is readable and stays inside its box: a name and at most two short lines.

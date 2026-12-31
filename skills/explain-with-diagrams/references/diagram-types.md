@@ -1,6 +1,8 @@
 # Diagram types
 
-Read the sections for the types you are drawing. The skeletons use a made-up order system; replace every name and value.
+Read the sections for the types you are drawing. The templates and skeletons use a made-up order system; replace every name and value.
+
+What makes each of these easy to follow is a fixed place for every kind of thing: rows and columns that mean something, one numbered example, and the worst failure marked where it happens. Copy the template's structure, then change the number of rows and columns to fit. The Mermaid versions are for a single file, or for a project that keeps its diagrams in Mermaid.
 
 - [Overview](#overview)
 - [Sequence](#sequence)
@@ -75,18 +77,54 @@ flowchart LR
 
 **Must show:** what starts it, each message with its content, when data is written, when the caller gets its answer, and at least one failure that matters.
 
-**Choose the failure** by asking what happens if a participant stops right after each write or send. Draw the one with the worst result.
+**Give it structure:**
+
+1. **Group the participants** with `box`: people, ours, external. Order them so that most messages go to a neighbor.
+2. **Number the messages** with `autonumber`, so the text can say "step 4".
+3. **Say who waits, and for how long**, in a note on the one who waits.
+4. **Shade the worst failure**, even when its branch holds only a note. Find it by asking what happens if a participant stops right after each write or send.
 
 **Common mistake:** only the success path, or arrows named after functions with no hint of what they carry.
 
-Keep to about 7 participants and 15 messages. When it runs longer, split it where the work is handed over, such as at a queue or a saved record. Use `alt` for outcomes, `loop` for retries with the limit written in, and `Note over` for waiting. Turn on `autonumber`, so the text can say "step 4". Shade the worst failure, even when its branch holds only a note.
+Use Mermaid; no template needed. Keep to about 7 participants and 15 messages. When it runs longer, split it where the work is handed over, such as at a queue or a saved record. Use `alt` for outcomes and `loop` for retries with the limit written in.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    box rgba(100, 160, 230, 0.12) People
+        participant B as Buyer
+    end
+    box rgba(140, 110, 220, 0.08) Ours: order system
+        participant A as Order API
+        participant D as Orders database
+    end
+    box rgba(90, 180, 120, 0.12) External
+        participant P as Card provider
+    end
+    B->>A: pay for cart 77
+    Note over B: waits,<br/>up to 3 s
+    A->>P: charge 30.00, key = cart 77
+    alt charged
+        P-->>A: paid
+        A->>D: insert order 1042, PAID
+        A-->>B: “paid”, order 1042
+    else no answer within 3 s
+        rect rgba(255, 120, 40, 0.3)
+            A->>D: insert order 1042, PAYMENT_UNKNOWN
+            A-->>B: “still checking”
+            Note over A,D: Maybe charged. Stays unknown<br/>if the provider never answers
+        end
+    end
+```
+
+A `box` title must not contain brackets, or its color is lost.
 
 **Keep the normal path readable from top to bottom.** When a failure ends the flow halfway, use `break`. The steps after it then continue at the same level, instead of sinking into nested `alt` boxes:
 
 ```text
 A->>D: mark the alert as taken
 break process stops here
-    rect rgba(255, 130, 60, 0.18)
+    rect rgba(255, 120, 40, 0.3)
         Note over A,D: Taken but never sent.<br/>Nobody retries it
     end
 end
@@ -95,124 +133,149 @@ A->>P: send the alert
 
 For something a participant does alone, use `Note over A`. A message to itself puts its text on top of the line and the number.
 
-```mermaid
-sequenceDiagram
-    autonumber
-    participant B as Browser
-    participant A as Order API
-    participant P as Payment provider
-    participant D as Order database
-    B->>A: POST /orders {cart: 77}
-    A->>P: charge 30.00, key = cart 77
-    Note over A,P: Request thread blocked, 3 s limit
-    alt charged
-        P-->>A: paid
-        A->>D: insert order 1042, PAID
-        A-->>B: 201 {order: 1042}
-    else no answer within 3 s
-        rect rgba(255, 130, 60, 0.18)
-            A->>D: insert order 1042, PAYMENT_UNKNOWN
-            A-->>B: 202, still checking
-            Note over A,D: A job asks the provider later, using the same key
-        end
-    end
-```
-
 ## Data lifecycle
 
 **Must show:** what creates the data, each place it is copied to, what changes it, and what removes it from each place. Mark which copy is the authority.
 
-**Common mistakes:** stopping at "saved", when expiry, deletion, and leftover copies are the reason to draw this one. Or putting every kind of record in one picture, with all lines meeting at a single "delete" box.
+**Lay it out as bars over time.** Start from `assets/lifecycle.svg`:
 
-Draw the one record that matters most. If several matter, give each its own row, read from created to removed, with its own ending. Put the rest in a table.
+1. **Rows are places** that keep the data. Put the authority between its copies, so that no copy line crosses a bar. With more than two copies, write "copied from orders" in the bar instead of drawing the line.
+2. **Columns are moments**, numbered in order: created, copied, changed, removed. They need not be to scale.
+3. **A bar is one stored copy.** It starts when the copy is made, holds the example values, and ends when it is removed. Start a new bar where the values change. **Bars end in the order the copies go**, even when the rules are as unlike as "last 500", "7 days", and "on restart". Write each rule at the end of its bar.
+4. **A bar that never ends** runs to the edge with an arrow. Data that outlives its purpose is usually the worst failure here, so make that part orange.
+
+**Common mistakes:** stopping at "saved", when expiry, deletion, and leftover copies are the reason to draw this one. Or putting every kind of record in one picture. When one message leaves traces in a dozen places, draw the three to five that hold the message itself, and put the rest in a table. Or bars that all stop at the same place, with the real answer in a column of text: then nobody sees which copy lives longest.
 
 ```mermaid
 flowchart LR
-    C["Checkout"] -->|create| D[("orders<br/>authority<br/>kept 7 years")]
-    D -->|"copied within 5 s"| S[("search index<br/>copy")]
-    D -->|"nightly export"| W[("warehouse<br/>copy, no expiry")]
-    X["Account deletion"] -->|"erases buyer fields"| D
-    X -->|"removes entry"| S
-    X -. "not covered" .-> W
+    C["Order paid"] ==>|"1 save"| D[("Orders<br/>authority, 7 years")]
+    D ==>|"2 copy, 5 s later"| S[("Search<br/>copy")]
+    D ==>|"3 export, that night"| W[("Warehouse<br/>copy, no end date")]
+    S -->|"4 account deleted"| SX["Entry removed"]
+    W -->|"4 account deleted"| WX["Ada’s name stays"]
     classDef entry fill:#d6ecff,stroke:#1f2937,color:#1f2937
     classDef store fill:#fff0b8,stroke:#1f2937,color:#1f2937
-    class C,X entry
+    classDef work fill:#e4dafc,stroke:#1f2937,color:#1f2937
+    classDef failure fill:#ffdcc7,stroke:#b03a06,stroke-width:2px,color:#1f2937
+    class C entry
     class D,S,W store
+    class SX work
+    class WX failure
 ```
 
 ## Flowchart
 
 **Must show:** one entry, the exact condition at each branch, and an end for every branch.
 
-**Common mistake:** a chain of steps with no decisions. Use a sequence or a numbered list for that.
+**Lay it out as a list of checks.** Start from `assets/decision.svg`:
 
-It should fit on one screen. Diamonds grow with their text, so for a condition longer than a few words use a plain box ending in a question mark, and lay the chart out with `LR`. When lines to a shared ending cross, repeat the ending instead.
+1. **Checks run down the left**, numbered in the order the code makes them. Word each so that the same answer always leads down.
+2. **The other answer goes right**, straight to where it ends. Endings line up in one column.
+3. **A last column answers what the reader asks next** about each ending, such as who finds out or what the user sees. An empty answer there is often the worst failure.
+4. **One example runs down in dark lines.** The other branches are gray.
+
+**Common mistake:** a chain of steps with no decisions. Use a sequence or a numbered list for that. Or a second chart or table added below the first. Past about 6 checks, merge those that end the same way, or give the part that splits further a picture of its own. A tree that really splits into equal halves can stay a tree.
+
+In Mermaid use plain boxes with a question mark, because diamonds grow with their text. Repeat an ending when lines to it would cross.
 
 ```mermaid
 flowchart TD
-    F["Email send failed"] --> T{"Timeout or 5xx?"}
-    T -- "no, address rejected" --> G["Mark undeliverable, stop"]
-    T -- yes --> N{"Fewer than 5 tries?"}
-    N -- yes --> R["Queue again after 1, 2, 4, 8 min"]
-    N -- no --> P["Move to failed emails, alert"]
+    F(["Email failed, 2nd time"]) ==> T("1. A temporary error?")
+    T ==>|yes| N("2. Fewer than 5 tries?")
+    N ==>|yes| R["Send again after 2 min"]
+    T -->|no| G["Mark address as bad"]
+    N -->|no| P["Failed emails: no alert"]
     classDef entry fill:#d6ecff,stroke:#1f2937,color:#1f2937
     classDef work fill:#e4dafc,stroke:#1f2937,color:#1f2937
-    classDef failure fill:#ffdcc7,stroke:#1f2937,color:#1f2937
-    class F entry
-    class T,N,R work
-    class G,P failure
+    classDef failure fill:#ffdcc7,stroke:#b03a06,stroke-width:2px,color:#1f2937
+    class F,T,N entry
+    class R,G work
+    class P failure
 ```
 
 ## State machine
 
 **Must show:** the states of one thing, the event and condition on every transition, and the final states.
 
-**Common mistake:** drawing process steps as states. A state is something you could read from storage or memory at rest.
+**Lay it out by how well things are going.** Start from `assets/state.svg`:
 
-Check each state for a way out. A non-final state that only leaves on an event that may never come needs a time limit.
+1. **Rows are conditions**: on track, in doubt, ended. The normal life runs straight along the top row.
+2. **Columns follow time.** Put a state in doubt below the state it hopes to reach, so its line back up is straight.
+3. **Under each name, write what someone notices** in that state, such as what the user sees.
+4. **Final states have a double edge.** Number one example, preferably one that leaves the top row and comes back.
+
+Check each state for a way out. A non-final state that only leaves on an event that may never come needs a time limit. If it has none, that is the failure to mark.
+
+**Common mistake:** drawing process steps as states. A state is something you could read from storage or memory at rest.
 
 ```mermaid
 stateDiagram-v2
-    [*] --> PAID: charge confirmed
+    direction LR
+    [*] --> PAID: charged
     [*] --> PAYMENT_UNKNOWN: no answer in 3 s
     PAYMENT_UNKNOWN --> PAID: provider says charged
     PAYMENT_UNKNOWN --> CANCELLED: provider says not charged
     PAID --> SHIPPED: parcel handed over
     SHIPPED --> [*]
     CANCELLED --> [*]
+    classDef work fill:#e4dafc,stroke:#1f2937,color:#1f2937
+    classDef done fill:#d5f2df,stroke:#1f2937,color:#1f2937
+    classDef stuck fill:#ffdcc7,stroke:#b03a06,stroke-width:2px,color:#1f2937
+    class PAID work
+    class SHIPPED,CANCELLED done
+    class PAYMENT_UNKNOWN stuck
 ```
 
 ## Concurrency swimlane
 
-**Must show:** one lane per thread, process, event loop, or worker, with its count. Work is a solid bar and waiting is a dashed bar, also when a worker waits in the middle of its job. Show hand-offs, and what ends each wait.
+**Must show:** who works, who waits, for whom, and what ends each wait.
+
+**Lay it out as lanes over time.** Start from `assets/swimlane.svg`:
+
+1. **Rows are threads, processes, event loops, or workers**, each with its count. Add a row on top for the work that piles up behind them.
+2. **A solid bar is work, a dashed bar is waiting**, also when a worker waits in the middle of its job. Leave no gap unexplained: an idle worker gets a dashed bar too.
+3. **The wait that everybody else waits for is orange**, with its time limit, or the words "no time limit".
+4. **Number the hand-offs**: work taken, handed out, finished, confirmed.
 
 **Say whether the horizontal axis is measured time or only order.** If it shows times but a bar is not to scale, such as a 5-second job beside 10-minute ones, draw it narrow with its label outside, or say "not to scale".
 
 **Common mistake:** drawing the pools and queues and calling it done. That shows what exists, not who is stuck. If both matter, draw both.
 
-Start from `assets/swimlane.svg`. Mermaid has no good equivalent; if you must stay in Mermaid, use a sequence diagram whose participants are the threads, with `activate` for work and `Note over` for waiting.
+Mermaid has no good equivalent. If you must stay in Mermaid, use a sequence diagram whose participants are the threads, with `activate` for work and `Note over` for waiting.
 
 ## Entity relationship
 
 **Must show:** the tables involved in the question, their keys, how many of each relate, and the lookup each one serves.
 
-**Common mistake:** every column of every table. Show keys and the columns that matter here. Put the rest in a table with example values.
+**For up to about 5 tables, show real rows.** Start from `assets/tables.svg`:
 
-For stores without joins, draw which lookups share the same data and which copy is the authority.
+1. **One card per table**, with its name and what one row stands for. The table the others depend on goes on the left.
+2. **One example in every card.** The shared key has the same value and the same color everywhere, and comes first in its card.
+3. **Lines run between the cards** and say how many rows match.
+4. **Mark a value that is stored twice** in orange, and say below which copy is right.
+
+**Common mistake:** every column of every table. Show keys and the columns that matter here, and list the rest in the text.
+
+For more tables, or a single file, use Mermaid. For stores without joins, draw which lookups share the same data and which copy is the authority.
 
 ```mermaid
 erDiagram
     ORDERS ||--|{ ORDER_LINES : contains
-    ORDERS ||--o{ PAYMENT_ATTEMPTS : "paid by"
+    ORDERS ||--|{ PAYMENT_ATTEMPTS : "paid by"
     ORDERS {
         bigint id PK
         bigint buyer_id "index: my orders"
-        text status
+        text status "copy of the last result"
+    }
+    ORDER_LINES {
+        bigint order_id FK
+        int line
+        text product
     }
     PAYMENT_ATTEMPTS {
-        text idempotency_key PK
         bigint order_id FK
-        text result
+        int try
+        text result "authority"
     }
 ```
 
@@ -220,7 +283,12 @@ erDiagram
 
 **Must show:** what runs where, how many, what each zone or region shares, and where traffic enters.
 
-**Ask of each box:** if this one stops, what else stops? If the drawing does not answer that, add the shared part.
+**Lay it out as layers across zones.** Start from `assets/deployment.svg`:
+
+1. **Columns are what fails together**: zones, regions, or machines, each in a dashed frame.
+2. **Rows are layers**, from the outside in: traffic, app, data. Something that spans the zones is one wide box across them.
+3. **The last column says what happens if that layer stops.** This is the answer the reader came for.
+4. **Number one request**, preferably one that has to cross from one zone to another. Mark the part whose loss stops everything.
 
 **Common mistake:** repeating the overview with cloud icons.
 
@@ -252,6 +320,13 @@ flowchart LR
 
 **Must show:** the same layout twice, with only the changed parts highlighted, and what each change improves or costs.
 
-**Common mistake:** two unrelated drawings the reader must compare by hand. Keep every unchanged box in the same place.
+**Lay it out as one row for each version.** Start from `assets/before-after.svg`:
 
-If old and new will run together for a while, add that middle state. It is often where things break.
+1. **Keep every part in the same column** in all rows. A part that is added gets a column of its own, left empty in the row before.
+2. **Unchanged boxes are white.** Only what changes has color, and new parts carry a *new* tag. The line or box that goes away is orange in the first row.
+3. **The last column is the result**, one large number or a few words for each row, measured or marked as an estimate.
+4. **Say what gets worse**, and mark where. A change with no cost has not been looked at closely.
+
+If old and new will run together for a while, add that middle state as a row of its own. It is often where things break.
+
+**Common mistake:** two unrelated drawings the reader must compare by hand.

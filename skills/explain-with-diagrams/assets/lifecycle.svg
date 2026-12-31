@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 520" width="1120" height="520" role="img">
+<title>A deleted buyer’s name stays in the warehouse</title><desc>Life of one order record in three places. The warehouse copy keeps the buyer's name after the account is deleted and has no end date.</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f2937"/></marker>
+</defs>
+<style>
+text{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;fill:#1f2937}
+.title{font-size:24px;font-weight:700} .head{font-size:15px;font-weight:700} .name{font-size:15px;font-weight:600} .note{font-size:13px;fill:#4b5563}
+.warn{font-size:13px;font-weight:600;fill:#b03a06} .lane{font-size:16px;font-weight:700;fill:#fff} .lane-note{font-size:13px;fill:#fff} .num{font-size:13px;font-weight:700;fill:#fff}
+.line{fill:none;stroke:#1f2937;stroke-width:2;marker-end:url(#arrow)}
+</style>
+<rect width="1120" height="520" fill="#ffffff"/>
+<text x="24" y="40" class="title">A deleted buyer’s name stays in the warehouse</text>
+<text x="24" y="66" class="note">Example: order 1042, bought by Ada. Each bar is one stored copy: it starts when the copy is made and ends when it is removed.</text>
+<!-- Rows: one per place that keeps the data. The authority sits between its copies, so no copy line crosses a bar. -->
+<rect x="24" y="130" width="1072" height="88" rx="10" fill="#f3f6fa"/>
+<rect x="24" y="130" width="100" height="88" rx="10" fill="#334155"/>
+<text x="74" y="171" class="lane" text-anchor="middle">Search</text>
+<text x="74" y="192" class="lane-note" text-anchor="middle">copy</text>
+<rect x="24" y="228" width="1072" height="88" rx="10" fill="#f3f6fa"/>
+<rect x="24" y="228" width="100" height="88" rx="10" fill="#334155"/>
+<text x="74" y="269" class="lane" text-anchor="middle">Orders</text>
+<text x="74" y="290" class="lane-note" text-anchor="middle">authority</text>
+<rect x="24" y="326" width="1072" height="88" rx="10" fill="#f3f6fa"/>
+<rect x="24" y="326" width="100" height="88" rx="10" fill="#334155"/>
+<text x="74" y="367" class="lane" text-anchor="middle">Warehouse</text>
+<text x="74" y="388" class="lane-note" text-anchor="middle">copy</text>
+<!-- Columns: moments, in order. A line runs down only as far as the places it touches. -->
+<path d="M190 122V240" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3 4"/>
+<path d="M660 122V400" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3 4"/>
+<path d="M960 122V240" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3 4"/>
+<path d="M300 122V142" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3 4"/>
+<path d="M410 122V240" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3 4"/>
+<text x="190" y="92" class="name" text-anchor="middle">order paid</text>
+<circle cx="190" cy="112" r="12" fill="#1f2937" stroke="#fff" stroke-width="2"/>
+<text x="190" y="117" class="num" text-anchor="middle">1</text>
+<text x="300" y="92" class="name" text-anchor="middle">5 s later</text>
+<circle cx="300" cy="112" r="12" fill="#1f2937" stroke="#fff" stroke-width="2"/>
+<text x="300" y="117" class="num" text-anchor="middle">2</text>
+<text x="410" y="92" class="name" text-anchor="middle">that night</text>
+<circle cx="410" cy="112" r="12" fill="#1f2937" stroke="#fff" stroke-width="2"/>
+<text x="410" y="117" class="num" text-anchor="middle">3</text>
+<text x="660" y="92" class="name" text-anchor="middle">Ada deletes her account</text>
+<circle cx="660" cy="112" r="12" fill="#1f2937" stroke="#fff" stroke-width="2"/>
+<text x="660" y="117" class="num" text-anchor="middle">4</text>
+<text x="960" y="92" class="name" text-anchor="middle">after 7 years</text>
+<circle cx="960" cy="112" r="12" fill="#1f2937" stroke="#fff" stroke-width="2"/>
+<text x="960" y="117" class="num" text-anchor="middle">5</text>
+<!-- Bars: what is stored, and how it changes. -->
+<rect x="300" y="146" width="360" height="56" rx="6" fill="#fff0b8" stroke="#1f2937" stroke-width="1.6"/>
+<text x="480" y="179" class="name" text-anchor="middle">1042, Ada, 30.00</text>
+<rect x="190" y="244" width="470" height="56" rx="6" fill="#fff0b8" stroke="#1f2937" stroke-width="1.6"/>
+<text x="425" y="277" class="name" text-anchor="middle">1042, Ada, 30.00</text>
+<rect x="660" y="244" width="300" height="56" rx="6" fill="#fff0b8" stroke="#1f2937" stroke-width="1.6"/>
+<text x="810" y="277" class="name" text-anchor="middle">1042, name erased, 30.00</text>
+<rect x="410" y="342" width="250" height="56" rx="6" fill="#fff0b8" stroke="#1f2937" stroke-width="1.6"/>
+<text x="535" y="375" class="name" text-anchor="middle">1042, Ada, 30.00</text>
+<rect x="660" y="342" width="400" height="56" rx="6" fill="#ffdcc7" stroke="#b03a06" stroke-width="1.6"/>
+<text x="860" y="366" class="name" text-anchor="middle">1042, Ada, 30.00</text>
+<text x="860" y="384" class="warn" text-anchor="middle">no end date</text>
+<path d="M300 244V208" class="line"/>
+<path d="M410 300V336" class="line"/>
+<path d="M1060 370H1090" class="line"/>
+<text x="314" y="227" class="note">copied</text>
+<text x="424" y="324" class="note">copied</text>
+<text x="676" y="179" class="note">entry removed</text>
+<text x="976" y="277" class="note">row deleted</text>
+<circle cx="660" cy="370" r="11" fill="#b03a06" stroke="#fff" stroke-width="2"/><path d="M656 366l8 8M664 366l-8 8" stroke="#fff" stroke-width="2.2"/>
+<text x="24" y="452" class="note">Deleting the account changes the orders database and the search index within a minute.</text>
+<text x="24" y="476" class="note">If two copies differ, the orders database is right. The search index can be rebuilt from it at any time.</text>
+<text x="24" y="500" class="warn">Watch 4: nothing tells the warehouse, so Ada’s name stays there for good.</text>
+</svg>

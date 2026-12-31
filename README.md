@@ -13,7 +13,26 @@ Agent skills for understanding, designing, and explaining software systems. They
 
 ![Example overview: the buyer gets an answer before the email is sent](skills/explain-with-diagrams/assets/overview.svg)
 
-![Example swimlane: one slow job holds up the whole batch](skills/explain-with-diagrams/assets/swimlane.svg)
+Each type has a layout of its own. Click one to see it in full; sequence diagrams use Mermaid.
+
+<table>
+<tr>
+<td width="50%"><b>Data lifecycle</b>: how long does each copy live?<br><a href="skills/explain-with-diagrams/assets/lifecycle.svg"><img src="skills/explain-with-diagrams/assets/lifecycle.svg" alt="Data lifecycle"></a></td>
+<td width="50%"><b>Swimlane</b>: who is stuck behind whom?<br><a href="skills/explain-with-diagrams/assets/swimlane.svg"><img src="skills/explain-with-diagrams/assets/swimlane.svg" alt="Swimlane"></a></td>
+</tr>
+<tr>
+<td width="50%"><b>Flowchart</b>: which condition leads where?<br><a href="skills/explain-with-diagrams/assets/decision.svg"><img src="skills/explain-with-diagrams/assets/decision.svg" alt="Flowchart"></a></td>
+<td width="50%"><b>State machine</b>: which state can get stuck?<br><a href="skills/explain-with-diagrams/assets/state.svg"><img src="skills/explain-with-diagrams/assets/state.svg" alt="State machine"></a></td>
+</tr>
+<tr>
+<td width="50%"><b>Deployment</b>: what stops when this stops?<br><a href="skills/explain-with-diagrams/assets/deployment.svg"><img src="skills/explain-with-diagrams/assets/deployment.svg" alt="Deployment"></a></td>
+<td width="50%"><b>Before/after</b>: what gets better, and what does it cost?<br><a href="skills/explain-with-diagrams/assets/before-after.svg"><img src="skills/explain-with-diagrams/assets/before-after.svg" alt="Before/after"></a></td>
+</tr>
+<tr>
+<td width="50%"><b>Table relationships</b>: how do real rows fit together?<br><a href="skills/explain-with-diagrams/assets/tables.svg"><img src="skills/explain-with-diagrams/assets/tables.svg" alt="Table relationships"></a></td>
+<td></td>
+</tr>
+</table>
 
 See a whole result: a 40-line queue worker with [its blueprint](skills/system-blueprint/examples/points-worker/docs/blueprint/README.md) and [a plan for changing it](skills/system-blueprint/examples/points-worker/docs/points-history/README.md).
 
