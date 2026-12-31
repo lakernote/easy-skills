@@ -1,6 +1,6 @@
 # Explaining a flow
 
-Follow one concrete example, such as order 1042, through the flow. The page answers these questions, most of them in the picture.
+Follow one concrete example, such as order 1042, through the flow. The page answers these questions, most of them in the picture. Questions 7 and 8 are part of how it works: answer each in a sentence or a table row, as built, without judging it.
 
 1. **What starts it?** Who or what, with an example input. How often, or how many at a time?
 2. **What happens, in order?** Which part does each step, and what goes from one to the next?
@@ -41,6 +41,8 @@ Read the row when the flow uses it, and find the answers in the code and in the 
 ![What happens when a buyer presses “Pay”](images/02-checkout.svg)
 
 ## Step by step
+
+<The numbers are the ones in the picture above. If a step there needs no words, join it with its neighbor: "3 and 4".>
 
 1. **Check.** The Order API (`CheckoutService`) looks up product 12: 8 left, 30.00.
 2. **Pay.** It charges the card and waits 3 seconds at most.

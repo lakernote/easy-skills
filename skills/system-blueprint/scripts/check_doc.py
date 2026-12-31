@@ -22,6 +22,7 @@ from urllib.parse import unquote
 
 WIDE = re.compile("[\u3040-\u9fff\uac00-\ud7af]")
 LINK = re.compile(r"(!?)\[((?:[^\[\]]|\[[^\]]*\])*)\]\(\s*<?([^)\s>]+)>?(?:\s+\"[^\"]*\")?\s*\)")
+HTML_LINK = re.compile(r"<(?:a|img)\b[^>]*?\s(?:href|src)=\"([^\"]+)\"", re.I)
 REFERENCE = re.compile(r"`([\w@.+~/-]*\w\.\w+|[\w.+~-]+/[\w@.+~/-]+):(\d+)(?:\s*[-–]\s*(\d+))?`")
 PRIVATE = [
     (re.compile(r"(?:/Users|/home)/(?!(?:you|user|me|name|example)\b)[\w.-]+|[A-Z]:\\Users\\[\w.-]+"), "a home folder"),
@@ -129,7 +130,7 @@ def check(document, root):
                     and "autonumber" not in body:
                 hint(line, "sequence diagram without `autonumber`, so the text cannot point at a step")
             continue
-        if kind == "text":
+        if kind == "text" and not re.match(r"</?[a-z]", body, re.I):
             size = too_long(re.sub(r"^(?:[-*+]|\d+[.)])\s+", "", body), TEXT_LIMIT)
             if size:
                 hint(line, f"{size} characters in one paragraph or step: {plain(body)[:40]}...")
@@ -144,7 +145,7 @@ def check(document, root):
         if re.sub(r"\\`", "", body).count("`") % 2:
             say(line, f"a code mark ` is left open: {body[:50]}...")
         prose = re.sub(r"(`+)(?:(?!\1).)+?\1", "", body)
-        for _, _, target in LINK.findall(prose):
+        for target in [link[2] for link in LINK.findall(prose)] + HTML_LINK.findall(prose):
             if re.match(r"[a-z][\w+.-]*:", target, re.I):
                 continue
             name, _, anchor = unquote(target).partition("#")
@@ -181,7 +182,7 @@ def main():
             continue
         root = options.root or next((p for p in document.parents if (p / ".git").exists()), document.parent)
         found = check(document, root.resolve())
-        overview = overview or bool(re.search(r"!\[[^\]]*\]\([^)]*\.svg\)", document.read_text(encoding="utf-8")))
+        overview = overview or bool(re.search(r"!\[[^\]]*\]\([^)]*\.svg\)|<img\b[^>]*\.svg\"", document.read_text(encoding="utf-8")))
         print(f"{document.name}: " + ("" if found else "ok"))
         for kind in ("fix", "consider"):
             for line, level, message in found:

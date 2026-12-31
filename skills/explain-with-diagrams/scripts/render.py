@@ -19,6 +19,7 @@ import signal
 import subprocess
 import sys
 import tempfile
+from contextlib import contextmanager
 from pathlib import Path
 
 LIMIT = 45
@@ -89,6 +90,15 @@ def run(command, target):
     return " | ".join((errors or lines or ["no image was written"])[:3])[:400]
 
 
+@contextmanager
+def scratch_folder():
+    folder = tempfile.mkdtemp()
+    try:
+        yield folder
+    finally:
+        shutil.rmtree(folder, ignore_errors=True)
+
+
 def svg_size(source):
     text = source.read_text(encoding="utf-8")
     box = re.search(r'viewBox="\s*[-\d.]+[\s,]+[-\d.]+[\s,]+([\d.]+)[\s,]+([\d.]+)', text)
@@ -128,7 +138,7 @@ def main():
         print("No Chromium browser found. Set BROWSER_PATH, or say the diagrams were not visually checked.")
         return 1
     failed = 0
-    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
+    with scratch_folder() as folder:
         scratch, jobs = Path(folder), []
         for name in sys.argv[2:]:
             source = Path(name)

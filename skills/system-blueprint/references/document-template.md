@@ -19,7 +19,7 @@ docs/blueprint/
 
 **Names.** Two digits give the reading order: the flows in the order of the flow list, the main one first, then the pages for looking things up. Use lowercase English words joined by hyphens, even when the text is in another language. A document added later takes the next free number, so that existing links keep working.
 
-A small system has only `README.md`, with these parts as sections, and one or two pictures in `images/`, which then need no numbers. Merge files that would be shorter than a screen.
+A small system has only `README.md`, with these parts as sections, and its pictures in `images/`: an overview and one per main flow. They then need no numbers. Merge files that would be shorter than a screen.
 
 If the project already has a place and a style for documents, use them.
 
@@ -30,7 +30,7 @@ If the project already has a place and a style for documents, use them.
 ```markdown
 # <System>
 
-> Describes <commit or date>. Unmarked statements were confirmed in the code.
+> Describes <commit, or today's date without Git>. Unmarked statements were confirmed in the code.
 
 ## In one minute
 <what it does and for whom, then how it works, in one short paragraph for each flow color>

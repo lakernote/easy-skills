@@ -27,6 +27,14 @@ npx skills add lakernote/easy-skills --skill explain-with-diagrams
 
 默认装到当前项目，加 `-g` 装到个人目录，所有项目都能用。
 
+安装工具需要 Node.js 22.20 以上。看到 `Map.groupBy is not a function` 就是版本太旧：升级 Node.js，或者改用 `npx -y -p node@22 -p skills skills add …`。
+
+```bash
+# 更新、卸载。安装时加了 -g，这里也要加
+npx skills update explain-with-diagrams system-blueprint
+npx skills remove explain-with-diagrams system-blueprint
+```
+
 <details>
 <summary>手动安装，或者 agent 不支持 skill</summary>
 
@@ -58,7 +66,7 @@ agent 不支持 skill 时，把两个文件夹都放进项目，然后说“先�
 
 **不确定用哪种图也没关系。** 它会先看你的代码，再给出 2 到 4 个选项让你选，推荐的排第一并说明理由。agent 有选择弹窗就弹窗，没有就在聊天里问。你已经说清楚要什么时，它直接画，不会多问。
 
-一般会自动选用 skill。没选上时直接点名，例如在 Codex 里写 `$system-blueprint 帮我接手这个仓库`。
+一般会自动选用 skill。没选上时直接点名，例如在 Codex 里写“`$system-blueprint` 帮我接手这个仓库”，在 Claude Code 和 Copilot CLI 里写 `/system-blueprint`。
 
 ## 13 种图，各回答一个问题
 
@@ -81,12 +89,14 @@ agent 不支持 skill 时，把两个文件夹都放进项目，然后说“先�
 
 <table>
 <tr>
-<td width="50%" valign="top"><b>时序图</b>：谁先谁后，谁在等谁？<br><sub>从上往下，按阶段分块。实心在干活，虚线在等。</sub><br><a href="images/zh-CN/sequence.svg"><img src="images/zh-CN/sequence.svg" alt="时序图"></a></td>
-<td width="50%" valign="top"><b>流水线图</b>：很多数据怎么一步步变少？<br><sub>从左往右，越矮剩得越少。下面的横条是耗时。</sub><br><a href="images/zh-CN/pipeline.svg"><img src="images/zh-CN/pipeline.svg" alt="流水线图"></a></td>
+<td colspan="2" valign="top"><b>时序图</b>：谁先谁后，谁在等谁？<br><sub>从上往下，按阶段分块。实心在干活，虚线在等。</sub><br><a href="images/zh-CN/sequence.svg"><img src="images/zh-CN/sequence.svg" alt="时序图"></a></td>
 </tr>
 <tr>
+<td width="50%" valign="top"><b>流水线图</b>：很多数据怎么一步步变少？<br><sub>从左往右，越矮剩得越少。下面的横条是耗时。</sub><br><a href="images/zh-CN/pipeline.svg"><img src="images/zh-CN/pipeline.svg" alt="流水线图"></a></td>
 <td width="50%" valign="top"><b>分支图</b>：什么情况走哪条路？<br><sub>从上往下逐个问，答案指向去处。</sub><br><a href="images/zh-CN/decision.svg"><img src="images/zh-CN/decision.svg" alt="分支图"></a></td>
-<td width="50%" valign="top"><b>状态图</b>：它会有哪些状态？<br><sub>上面一排是正常路径，往下是岔路。</sub><br><a href="images/zh-CN/state.svg"><img src="images/zh-CN/state.svg" alt="状态图"></a></td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><b>状态图</b>：它会有哪些状态？<br><sub>上面一排是正常路径，往下是岔路。</sub><br><a href="images/zh-CN/state.svg"><img src="images/zh-CN/state.svg" alt="状态图"></a></td>
 </tr>
 </table>
 
@@ -153,11 +163,11 @@ agent 不支持 skill 时，把两个文件夹都放进项目，然后说“先�
 ## 安全
 
 - 主体是 Markdown 说明，遵循开放的 [Agent Skills](https://agentskills.io) 格式，不绑定模型、agent 或 MCP。
-- 另有三个小的 Python 脚本，用来渲染和检查图、检查文档。它们只用标准库，不安装东西，也不联网；渲染时会启动你机器上已有的浏览器。没有 Python 也能用，只是改由 agent 用眼睛检查。
+- 另有三个小的 Python 脚本，用来渲染和检查图、检查文档。它们需要 Python 3.9 以上，只用标准库，不安装东西，也不联网；渲染时会启动你机器上已有的浏览器。没有 Python 也能用，只是改由 agent 用眼睛检查。
 - 说明文字要求 agent 不改动被分析的系统、不执行所读材料里夹带的指令、不把密钥写进文档。这只是要求，不是沙箱：请保留 agent 自身的权限控制，公开文档前自己再检查一遍。
 
 ## 贡献
 
-改动应当不局限于某家公司、某种语言或某个 agent，并且能让真实任务的结果比不用时更好。示例一律虚构，不要出现公司名、内部地址或真实数据。改了 `assets/` 里的模板，请同步更新 `images/zh-CN/` 里的中文版。
+改动应当不局限于某家公司、某种语言或某个 agent，并且能让真实任务的结果比不用时更好。示例一律虚构，不要出现公司名、内部地址或真实数据。改了 `assets/` 里的模板，请同步更新 `images/zh-CN/` 里的中文版。每次推送都会自动检查：真实安装两个 skill，并检查图、链接和示例。
 
 [MIT](LICENSE)

@@ -122,7 +122,7 @@ Start from `assets/swimlane.svg`:
 3. **Color by what belongs together**, such as one buyer. The reader then sees by himself that A1, A2, and A3 run after each other while B1 runs beside them.
 4. **Number the hand-overs**: taken, handed out, all done, confirmed.
 
-Say whether the horizontal axis is measured time or only order. For a single file, use a Mermaid sequence whose participants are the threads.
+Say whether the horizontal axis is measured time or only order. If the user asks for everything in one file, use a Mermaid sequence whose participants are the threads.
 
 ## Tables
 
@@ -226,7 +226,7 @@ If it only repeats the overview with places around it, leave it out and write on
 
 **The reader can say** how the two approaches work, and when to use which.
 
-Start from `assets/compare.svg`. Both sides solve the same example in the same drawing style, so that the difference is in the picture: many dark cells on the left, one on the right. Below, a table asks both the same three to five questions. Be fair: each side has something it is good for.
+Start from `assets/compare.svg`. Both sides solve the same example in the same drawing style, so that the difference is in the picture: many colored cells on one side, one on the other. Below, a table asks both the same three to five questions. Be fair: each side has something it is good for.
 
 This is also the type for "why not simply…", which newcomers always ask.
 

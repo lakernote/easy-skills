@@ -54,10 +54,10 @@ HAVING b.points <> COALESCE(SUM(h.points), 0);
 
 | Decision | Chosen, and why | Given up | What would change it |
 |---|---|---|---|
-| How the two stay equal | Write both in one transaction, because both tables are in one database | Nothing to run beside it, but the worker is briefly more complex | History in another database: then copy from the change log |
-| Old points | One opening row per buyer | Buyers cannot see orders from before the change | The shop can export its old orders |
-| Points already doubled (*undecided*) | Leave them in the opening row. There is no record to correct them from | Buyers keep points they did not earn | Someone can list the affected orders |
-| Smaller fix for doubling only | Not chosen: a table of counted orders would be enough for that | It is a day's work with no move at all | Support no longer needs the history |
+| How the two stay equal | Write both in one transaction, because both tables are in one database | Copying from the change log. The worker would stay as it is | History in another database: then copy from the change log |
+| Old points | One opening row per buyer | Rebuilding every old order. Buyers would see them all, but only the shop has them | The shop can export its old orders |
+| Points already doubled (*undecided*) | Leave them in the opening row. There is no record to correct them from | Correcting them by hand. The totals would be right | Someone can list the affected orders |
+| Size of the change | The full history, because support needs to see each order | Only a table of counted orders. It ends the doubling in a day, with no move | Support no longer needs the history |
 
 ## Check before each step
 

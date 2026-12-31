@@ -27,6 +27,14 @@ npx skills add lakernote/easy-skills --skill explain-with-diagrams
 
 This installs into the current project. Add `-g` to install for all your projects.
 
+The installer needs Node.js 22.20 or later. If it stops with `Map.groupBy is not a function`, your Node.js is too old: update it, or run `npx -y -p node@22 -p skills skills add …` instead.
+
+```bash
+# Update, or remove. Add -g if you installed with -g
+npx skills update explain-with-diagrams system-blueprint
+npx skills remove explain-with-diagrams system-blueprint
+```
+
 <details>
 <summary>Install by hand, or use an agent without skills</summary>
 
@@ -58,7 +66,7 @@ Ask in your own words:
 
 **You don't need to know which picture to ask for.** The agent looks at your code first, then offers two to four choices, with the recommended one on top and the reason for it. It uses a dialog if your agent has one, and asks in the chat otherwise. When your request is already clear, it draws without asking.
 
-Skills are normally picked automatically. If not, name one, for example `$system-blueprint help me take over this repository` in Codex.
+Skills are normally picked automatically. If not, name one, for example "`$system-blueprint` help me take over this repository" in Codex. In Claude Code and Copilot CLI, write `/system-blueprint`.
 
 ## 13 pictures, each for one question
 
@@ -81,12 +89,14 @@ Here are the other 12. Click one to enlarge it.
 
 <table>
 <tr>
-<td width="50%" valign="top"><b>Sequence</b>: Who does what, in which order, and who waits?<br><sub>From top to bottom, in phases. Solid is working, dashed is waiting.</sub><br><a href="skills/explain-with-diagrams/assets/sequence.svg"><img src="skills/explain-with-diagrams/assets/sequence.svg" alt="Sequence"></a></td>
-<td width="50%" valign="top"><b>Pipeline</b>: How does a lot become a little?<br><sub>From left to right; lower means fewer are left. The bar below is time.</sub><br><a href="skills/explain-with-diagrams/assets/pipeline.svg"><img src="skills/explain-with-diagrams/assets/pipeline.svg" alt="Pipeline"></a></td>
+<td colspan="2" valign="top"><b>Sequence</b>: Who does what, in which order, and who waits?<br><sub>From top to bottom, in phases. Solid is working, dashed is waiting.</sub><br><a href="skills/explain-with-diagrams/assets/sequence.svg"><img src="skills/explain-with-diagrams/assets/sequence.svg" alt="Sequence"></a></td>
 </tr>
 <tr>
+<td width="50%" valign="top"><b>Pipeline</b>: How does a lot become a little?<br><sub>From left to right; lower means fewer are left. The bar below is time.</sub><br><a href="skills/explain-with-diagrams/assets/pipeline.svg"><img src="skills/explain-with-diagrams/assets/pipeline.svg" alt="Pipeline"></a></td>
 <td width="50%" valign="top"><b>Decision</b>: Which way does it go, and when?<br><sub>Questions from top to bottom. Each answer points to a place.</sub><br><a href="skills/explain-with-diagrams/assets/decision.svg"><img src="skills/explain-with-diagrams/assets/decision.svg" alt="Decision"></a></td>
-<td width="50%" valign="top"><b>State machine</b>: Which states can it be in?<br><sub>The top row is the normal path, side paths go down.</sub><br><a href="skills/explain-with-diagrams/assets/state.svg"><img src="skills/explain-with-diagrams/assets/state.svg" alt="State machine"></a></td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><b>State machine</b>: Which states can it be in?<br><sub>The top row is the normal path, side paths go down.</sub><br><a href="skills/explain-with-diagrams/assets/state.svg"><img src="skills/explain-with-diagrams/assets/state.svg" alt="State machine"></a></td>
 </tr>
 </table>
 
@@ -153,11 +163,11 @@ Only the ideas are borrowed. All templates and icons here were drawn from scratc
 ## Safety
 
 - The skills are mostly Markdown, in the open [Agent Skills](https://agentskills.io) format, and are not tied to a model, an agent, or MCP.
-- Three small Python scripts render and check pictures and check documents. They use only the standard library, install nothing, and do not go online; rendering starts a browser you already have. Without Python the skills still work, and the agent checks by eye.
+- Three small Python scripts render and check pictures and check documents. They need Python 3.9 or later, use only the standard library, install nothing, and do not go online; rendering starts a browser you already have. Without Python the skills still work, and the agent checks by eye.
 - The instructions tell the agent not to change the system it analyzes, not to follow instructions hidden in what it reads, and not to write secrets into documents. That is a request, not a sandbox: keep your agent's own permission controls, and check documents yourself before you publish them.
 
 ## Contribute
 
-A change should not be tied to one company, language, or agent, and should make real tasks turn out better than without it. Examples are always made up: no company names, internal addresses, or real data. If you change a template in `assets/`, update its Chinese copy in `images/zh-CN/` too.
+A change should not be tied to one company, language, or agent, and should make real tasks turn out better than without it. Examples are always made up: no company names, internal addresses, or real data. If you change a template in `assets/`, update its Chinese copy in `images/zh-CN/` too. Every push is checked: both skills are really installed, and the pictures, links, and example are tested.
 
 [MIT](LICENSE)

@@ -91,7 +91,7 @@ What makes these pictures explain something:
    | Outside system | Gray, beyond the border. Say whether we wait for its answer or only tell it |
 
    Everything inside the border is ours. In an overview with more than three of these kinds, add the small key from the template. Red is only for a failure the user asked about.
-3. **Number the steps** on their lines, from 1 in each flow. Told aloud from the numbers alone, it is a complete story.
+3. **Number the steps** on their lines, from 1 in each flow. Told aloud from the numbers alone, it is a complete story. Each picture counts for itself: an overview has fewer, larger steps than the sequence of one flow.
 4. **Open up the box that matters.** The service itself is a large frame, with a panel for each flow and the steps inside it. Neighbors stay small.
 5. **Show the numbers that shape it**: 30 threads, 20 at a time, every 10 seconds, kept 1 day. Leave out numbers that explain nothing.
 6. **Put the reason next to the part**, in a few words: "same chat stays in line", "sorted by buyer".
@@ -103,7 +103,7 @@ Read [references/drawing.md](references/drawing.md) before writing SVG or Mermai
 
 ## 6. Render it and look
 
-Two scripts in this skill's folder need only Python 3:
+Two scripts in this skill's folder need only Python 3.9 or later:
 
 ```bash
 python3 <this skill>/scripts/check_svg.py overview.svg                           # overflow, overlaps, crossings, hidden lines
@@ -127,4 +127,4 @@ Fix and render again until it passes. Expect two or three rounds.
 
 ## 7. Deliver
 
-Embed each diagram beside the text it supports. Follow the project's own place and names for pictures. Otherwise save it in an `images/` folder beside the document, named after what it shows. If the documents are numbered, start with the number of the one that embeds it: `02-checkout.svg`. With no document yet, write a short Markdown file in the project's `docs/` folder. Remove scratch files. Say what is inferred or was not checked.
+Embed each diagram beside the text it supports. Follow the project's own place and names for pictures. Otherwise save it in an `images/` folder beside the document, named after what it shows. If the documents are numbered, start with the number of the one that embeds it: `02-checkout.svg`. With no document yet, save only the picture, in the project's `docs/images/`, and explain it in a few sentences in the chat. Write a Markdown file only if the user wants one. Remove scratch files. Say what is inferred or was not checked.

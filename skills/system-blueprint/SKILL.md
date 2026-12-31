@@ -8,7 +8,7 @@ license: MIT
 
 Explain a system so that someone new understands how it works: first the whole picture, then each flow with pictures and one real example, then the data, the threads, and the edges.
 
-This is teaching, not an audit. Describe retries, timeouts, and fallbacks as the mechanisms they are. Do not go looking for risks, and add no section about them, unless the user asks.
+This is teaching, not an audit. Describe retries, timeouts, and fallbacks as the mechanisms they are, and say in one sentence what happens when the same thing arrives twice. Do not go looking for risks, and add no section about them, unless the user asks.
 
 ## Choose the situation
 
@@ -102,10 +102,10 @@ If it is not installed, say so once, and offer to install it with `npx skills ad
    python3 <this skill>/scripts/check_doc.py --root <analyzed project> docs/blueprint/*.md
    ```
 
-   Correct everything under *fix*. Reread what is under *consider*, and shorten what is hard to read. Without Python 3, check links, line references, and private data by eye.
+   Correct everything under *fix*. Reread what is under *consider*, and shorten what is hard to read. Without Python 3.9 or later, check links, line references, and private data by eye.
 5. Look at every picture as rendered, beside its text.
 6. Read the front page as someone who starts today. Every word is known or explained, and it says how the system works.
-7. Record the version, commit, or date described. Remove scratch files.
+7. Record the version, commit, or date described. Remove scratch files. Drafts belong outside the project, or in an ignored folder inside it if you cannot write elsewhere.
 
 Then tell the user where to start reading, what is covered, and what is inferred or unknown. If you came across a plain bug or a setting without effect, mention it in one line; the document stays an explanation. Ask here what only they can answer, each with the answer you recommend.
 

@@ -1,0 +1,50 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.9"
+
+      - name: Both skills can be installed
+        run: |
+          mkdir "$RUNNER_TEMP/project" && cd "$RUNNER_TEMP/project"
+          npx -y skills@latest add "$GITHUB_WORKSPACE" --skill '*' -a codex -y
+          diff -r "$GITHUB_WORKSPACE/skills" .agents/skills
+
+      - name: Pictures have no layout mistakes
+        run: |
+          find skills images -name '*.svg' -print0 |
+            xargs -0 python skills/explain-with-diagrams/scripts/check_svg.py
+          python .github/check_chinese_pictures.py
+
+      - name: Pictures can be rendered
+        run: |
+          python skills/explain-with-diagrams/scripts/render.py "$RUNNER_TEMP/pictures" \
+            skills/explain-with-diagrams/assets/overview.svg
+
+      - name: Links and references in documents exist
+        run: |
+          python skills/system-blueprint/scripts/check_doc.py --root . README.md README.zh-CN.md
+          cd skills/system-blueprint/examples/points-worker
+          python ../../scripts/check_doc.py --root . docs/*/README.md
+
+      - name: The example works as its document says
+        working-directory: skills/system-blueprint/examples/points-worker
+        run: python test_worker.py
