@@ -35,11 +35,13 @@ Decide the place in this order:
 2. The place the project has for exactly this kind of document. Having a `docs/` folder with other files does not count.
 3. Otherwise `docs/blueprint/` in the project. For a single flow or a change, `docs/<short-topic>/`.
 
+Number the files in reading order and keep the pictures in an `images/` folder beside them, as shown in [references/document-template.md](references/document-template.md). A project's own naming style comes first.
+
 If good documents already exist, read them as a source and as the level of detail to reach. Someone who used them must not miss anything in yours.
 
 ## What to write
 
-[references/document-template.md](references/document-template.md) has the layout of each file. Drop what does not apply.
+[references/document-template.md](references/document-template.md) also has the layout of each file. Drop what does not apply.
 
 | Part | The reader can say afterwards |
 |---|---|
@@ -76,7 +78,7 @@ Use the `explain-with-diagrams` skill for all of them if it is available, and fo
 - **Say why.** After what a part does, add the reason in half a sentence: "same chat stays in line, so an edit never overtakes its message". Mark a reason you worked out yourself as *inferred*.
 - **Numbers belong in the text**: 30 threads, 220 at a time, 10 seconds. Use the ones from production.
 - **Short paragraphs, one idea each.** Steps are numbered, one action to a step. Tables are for looking up; keep a cell under about 20 words, or 50 Chinese characters.
-- **End each part with *Where in the code***: what to look for, and `path:line`. In running text, cite only what a reader will doubt.
+- **Point to the code inside the text.** The code name in brackets is enough to find it. Add `path:line` only to a statement a reader will doubt, and put no list of code locations at the end of a page.
 - **Complete, not exhaustive.** Explain everything someone needs to follow a flow. List the special cases in a table instead of telling each one.
 
 ## Rules that always apply

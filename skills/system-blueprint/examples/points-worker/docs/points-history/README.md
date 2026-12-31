@@ -8,7 +8,7 @@ Support must be able to tell a buyer which order gave which points. Today only a
 
 ## The three stages
 
-![From one total to a history of points](stages.svg)
+![From one total to a history of points](images/stages.svg)
 
 | | Today | Together | Afterwards |
 |---|---|---|---|

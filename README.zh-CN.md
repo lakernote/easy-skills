@@ -48,18 +48,19 @@ npx skills add lakernote/easy-skills
 
 ## system-blueprint 会写出哪些文档
 
-默认放在 `docs/blueprint/`。小系统只有一篇，全在里面；大一点的系统拆成这几篇：
+默认放在 `docs/blueprint/`。小系统只有一篇，全在里面；大一点的系统拆成几篇，按阅读顺序编号。以有两个流程的系统为例：
 
 | 文件 | 干什么用 | 里面的图 |
 |---|---|---|
 | `README.md` | 从这里开始看：一分钟讲明白系统、全部流程清单、要先懂的词 | 全景图 |
-| `architecture.md` | 上下游是谁，内部分几块，哪块代码管什么 | 内部结构图、部署图 |
-| `flow-<流程>.md` | 一个主要流程从头讲到尾，跟着一个例子走 | 时序图、分支图或流水线图 |
-| `data.md` | 每张表长什么样，做一件事写哪几行，数据留多久 | 数据表图、数据生命周期 |
-| `threads.md` | 有哪些线程和线程池，怎么分工，谁在等 | 线程全景图、泳道图 |
-| `interfaces.md` | 入口、依赖、出口的真实名字，和生产上实际用的配置值 | — |
+| `01-architecture.md` | 上下游是谁，内部分几块，哪块代码管什么 | 内部结构图、部署图 |
+| `02-flow-save.md`、`03-flow-search.md` | 每个主要流程一篇，从头讲到尾，跟着一个例子走 | 时序图、分支图或流水线图 |
+| `04-data.md` | 每张表长什么样，做一件事写哪几行，数据留多久 | 数据表图、数据生命周期 |
+| `05-threads.md` | 有哪些线程和线程池，怎么分工，谁在等 | 线程全景图、泳道图 |
+| `06-interfaces.md` | 入口、依赖、出口的真实名字，和生产上实际用的配置值 | — |
+| `images/` | 所有的图，编号和用到它的那篇一致，例如 `00-overview.svg`、`02-save.svg` | |
 
-老系统和新系统用同一套文件，新系统多一篇 `decisions.md`。改造方案单独一篇，分三段：现在、新旧并存、改完以后。太短的会合并。
+老系统和新系统用同一套文件，新系统最后多一篇，写做了哪些决定。改造方案单独一篇，分三段：现在、新旧并存、改完以后。太短的会合并。
 
 文档只讲系统怎么工作，你问到风险时才会去分析。
 
@@ -113,6 +114,16 @@ npx skills add lakernote/easy-skills
 <td width="50%"><b>改造前后</b><br><a href="skills/explain-with-diagrams/assets/before-after.svg"><img src="skills/explain-with-diagrams/assets/before-after.svg" alt="改造前后"></a></td>
 </tr>
 </table>
+
+## 图参考了谁
+
+| 参考 | 学了什么 |
+|---|---|
+| [ByteByteGo](https://github.com/ByteByteGoHq/system-design-101) | 怎么讲明白：东西画成它本来的样子（队列是一排格子，表里放真实的行），步骤编号，一种颜色一条流程 |
+| [C4 model](https://c4model.com/diagrams/notation) | 怎么不含糊：标明每个部件是什么，画出系统边界，附上图例 |
+| [Azure 架构图指南](https://learn.microsoft.com/en-us/azure/well-architected/architect-role/design-diagrams) | 怎么区分部件：不只靠颜色，同一类东西画法处处一致，通用部件不用厂商 logo |
+
+只借鉴了思路。这里的模板和图标都是自己重新画的，和这三家没有关系。
 
 ## 安全
 

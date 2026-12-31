@@ -60,7 +60,7 @@ Use the format the user asked for, or else what the document or project already 
 **Edit a copy of the template.** Do not start from an empty file.
 
 ```bash
-cp <this skill>/assets/sequence.svg docs/pay-sequence.svg
+cp <this skill>/assets/sequence.svg docs/images/pay-sequence.svg
 ```
 
 Read the whole copy and keep its `<style>` and `<defs>`: they hold the colors, the text sizes, and the arrowheads. Then change what is inside to fit *this* system. Templates show a manner, not a form to fill in: add panels, change widths, drop what you do not need. [parts.svg](assets/parts.svg) has every icon and part, such as queues, topics, tables, time buckets, and work bars, ready to copy.
@@ -117,4 +117,4 @@ Fix and render again until it passes. Expect two or three rounds.
 
 ## 7. Deliver
 
-Put each diagram beside the text it supports. With no place given, save it under the project's `docs/` folder, with a short Markdown file that embeds it. Remove scratch files. Say what is inferred or was not checked.
+Embed each diagram beside the text it supports. Follow the project's own place and names for pictures. Otherwise save it in an `images/` folder beside the document, named after what it shows. If the documents are numbered, start with the number of the one that embeds it: `02-checkout.svg`. With no document yet, write a short Markdown file in the project's `docs/` folder. Remove scratch files. Say what is inferred or was not checked.

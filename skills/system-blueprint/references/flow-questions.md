@@ -10,7 +10,6 @@ Follow one concrete example, such as order 1042, through the flow. The page answ
 6. **When does it count as done?** When is the caller answered or the message confirmed, and what continues after that?
 7. **What if it does not work the first time?** The retry, fallback, or timeout as built: which cases, how often, how far apart, where it ends up.
 8. **Same thing twice, or in the wrong order?** What keeps the result right.
-9. **Where is it in the code?**
 
 ## Know the mechanism before you explain it
 
@@ -39,7 +38,7 @@ Read the row when the flow uses it, and find the answers in the code and in the 
 
 **Example:** buyer 7 pays for cart 77, 30.00.
 
-![What happens when a buyer presses “Pay”](checkout.svg)
+![What happens when a buyer presses “Pay”](images/02-checkout.svg)
 
 ## Step by step
 
@@ -66,11 +65,6 @@ Read the row when the flow uses it, and find the answers in the code and in the 
 | Done when | The order is saved |
 | If the card call fails | Tried once more after 1 s with the same key, then the buyer is asked to try later |
 | Same cart twice | One charge: the provider knows the key |
-
-## Where in the code
-
-- The steps: `checkout.py:40`
-- The card call and its limit: `payments.py:88`
 ````
 
 A flow with several ways through, such as a query that goes to one of three stores, starts with the decision picture and then follows the most common way in detail. The other ways get a paragraph each on what differs.

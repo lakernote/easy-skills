@@ -48,18 +48,19 @@ Documents go in your project's `docs/` folder, by default `docs/blueprint/`. Say
 
 ## What system-blueprint writes
 
-By default in `docs/blueprint/`. A small system gets one file with everything; a larger one is split like this:
+By default in `docs/blueprint/`. A small system gets one file with everything; a larger one is split into files numbered in reading order. With two flows, for example:
 
 | File | What it is for | Pictures in it |
 |---|---|---|
 | `README.md` | Start here: the system in one minute, a list of every flow, and the words you need | Overview |
-| `architecture.md` | Who is before and after it, what is inside, which code does what | Inside, deployment |
-| `flow-<name>.md` | One main flow from start to end, following one example | Sequence, decision, or pipeline |
-| `data.md` | Tables with example rows, what one action writes, how long it is kept | Tables, data lifecycle |
-| `threads.md` | Threads and pools, how work is shared out, who waits | Thread map, swimlane |
-| `interfaces.md` | Real names of all ways in, dependencies, and ways out, and the settings production uses | — |
+| `01-architecture.md` | Who is before and after it, what is inside, which code does what | Inside, deployment |
+| `02-flow-save.md`, `03-flow-search.md` | One file for each main flow, from start to end, following one example | Sequence, decision, or pipeline |
+| `04-data.md` | Tables with example rows, what one action writes, how long it is kept | Tables, data lifecycle |
+| `05-threads.md` | Threads and pools, how work is shared out, who waits | Thread map, swimlane |
+| `06-interfaces.md` | Real names of all ways in, dependencies, and ways out, and the settings production uses | — |
+| `images/` | All pictures, each with the number of the file that shows it: `00-overview.svg`, `02-save.svg` | |
 
-An old system and a new one get the same files; a new one also gets `decisions.md`. A plan for a change is a single document with three stages: today, together, afterwards. Files that would be too short are merged.
+An old system and a new one get the same files; a new one also gets a last one for its decisions. A plan for a change is a single document with three stages: today, together, afterwards. Files that would be too short are merged.
 
 The documents explain how things work. They look for risks only when you ask.
 
@@ -113,6 +114,16 @@ Color says which flow. Shape says what kind of thing it is: a filled label on th
 <td width="50%"><b>Before/after</b><br><a href="skills/explain-with-diagrams/assets/before-after.svg"><img src="skills/explain-with-diagrams/assets/before-after.svg" alt="Before/after"></a></td>
 </tr>
 </table>
+
+## What the pictures are modeled on
+
+| Source | What we took from it |
+|---|---|
+| [ByteByteGo](https://github.com/ByteByteGoHq/system-design-101) | How a picture explains: draw things as what they are, such as a queue as a row of cells and a table with real rows, number the steps, and give each flow a color |
+| [C4 model](https://c4model.com/diagrams/notation) | How a picture stays clear: say what kind of thing each part is, draw the border of the system, and add a key |
+| [Azure's guide to architecture diagrams](https://learn.microsoft.com/en-us/azure/well-architected/architect-role/design-diagrams) | How parts are told apart: never by color alone, with the same style for the same kind everywhere, and no vendor logos for general parts |
+
+These are ideas only. All templates and icons here are drawn from scratch, and none of the three is connected with this project.
 
 ## Safety
 

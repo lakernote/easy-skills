@@ -9,7 +9,7 @@ Buyers earn one point for every whole euro they spend, and see their points in t
 - **Earn.** When an order is paid, the shop puts it on a queue. A worker takes one order at a time, adds the points to the buyer's balance, and tells the queue that the order is finished.
 - **Look.** The app asks a small API, which reads the balance.
 
-![How a buyer gets points, and sees them](overview.svg)
+![How a buyer gets points, and sees them](images/overview.svg)
 
 ## The flows
 
@@ -25,11 +25,11 @@ Buyers earn one point for every whole euro they spend, and see their points in t
 
 **Example:** buyer 7 has 100 points and pays 30.00 for order 1042.
 
-![How order 1042 becomes 30 points](add-points.svg)
+![How order 1042 becomes 30 points](images/add-points.svg)
 
 1. **Hand over.** The shop puts `{"order_id": 1042, "buyer_id": 7, "total_cents": 3000}` on the queue. Its part ends here.
-2. **Take.** A worker takes the order. The queue hides it from the other workers for 30 seconds (*assumed*).
-3. **Add.** The worker turns 3000 cents into 30 points and adds them in one transaction.
+2. **Take.** A worker (`handle_next`) takes the order. The queue hides it from the other workers for 30 seconds (*assumed*).
+3. **Add.** The worker turns 3000 cents into 30 points (`add_points`) and adds them in one transaction.
 
    | | Before | After |
    |---|---|---|
@@ -74,9 +74,3 @@ The worker does not confirm, and does nothing else. After 30 seconds the queue g
 |---|---|---|
 | Tries before an order is set aside | 5, in the code | How long a short outage may last: about 2.5 minutes |
 | Time an order stays hidden | 30 s, *assumed* | How soon it is tried again. Must be longer than the slowest save |
-
-## Where in the code
-
-- Taking an order, setting it aside, confirming it: `worker.py:21`
-- Turning cents into points and adding them: `worker.py:9`
-- Reading the balance: `api.py:4`
