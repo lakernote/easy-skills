@@ -67,10 +67,7 @@ The document has the same sections for an old system and a new one. A section th
 | Each important flow | One real example step by step: what is saved, who waits, what a repeat does, what is left after a crash |
 | Data | Where each kind of data is kept, which copy is right, and what removes it |
 | Running it | Settings and their values, limits, what to watch, how to release and roll back |
-| Decisions and risks | Why it was built this way, what was given up, and known risks, worst first |
-| Taking it over (old systems) | What to read first, and one small safe change to start with |
-| Build or release order (new systems and changes) | Steps that can each be tested; for a change, also how old and new run side by side, and how to go back |
-| Unknown or undecided | What the code did not answer, or what you still have to decide |
+| Decisions and risks | Why it was built this way, what was given up, and known risks, worst first. For a change, also how to go back |
 
 A finished example, for a 40-line queue worker: [its blueprint](skills/system-blueprint/examples/points-worker/docs/blueprint/README.md) and [a plan for changing it](skills/system-blueprint/examples/points-worker/docs/points-history/README.md).
 

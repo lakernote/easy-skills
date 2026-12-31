@@ -42,7 +42,3 @@ Without access to an environment's configuration, write *unknown* instead of ass
 If an important claim rests on how a library or language behaves, a ten-line program settles it faster than an argument. Write it in a scratch folder outside the repository, or in an ignored folder if you cannot write elsewhere. Use the same version, and delete it afterwards. To test the system's own code, load the real module and replace only what it talks to with local stand-ins. Say in the document what was tested and what was only read.
 
 Never test against a live environment unless the user asked for that.
-
-## Reading order
-
-For a system someone is taking over, finish with the order to learn it in, the first few files to read, and one small safe change that would exercise the main flow.

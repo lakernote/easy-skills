@@ -52,12 +52,6 @@ If the project already has a place and style for documents, use them. When good 
 ## 7. Decisions and risks
 | Decision | Reason | Given up |
 | Risk | What the user sees | How to confirm | What to do |
-
-## Taking it over
-<existing systems only: order to learn it in, first files to read, one small safe change>
-
-## Unknown or undecided
-| Question | Why it matters | Where to look, or options with a recommendation |
 ```
 
 ## New system or change
@@ -68,4 +62,4 @@ Use the same layout with these differences:
 - **5. Data** also holds the contracts, each with an example payload.
 - **6. Running it** gives planned limits, timeouts, and capacity in place of values in effect.
 - **7. Decisions and risks** compares the options for each decision that is hard to reverse.
-- **8. Build order** comes last: slices that can each be tested, riskiest assumption first. For a change, it is the release order, with the way back at each step.
+- A **change** has the three stages, today, together, and afterwards, in place of sections 1 to 4. The table for them is in [new-and-changed-systems.md](new-and-changed-systems.md).

@@ -67,10 +67,7 @@ npx skills add lakernote/easy-skills
 | 每个重要流程 | 跟着一个真实例子走：存了什么、谁在等、重复了会怎样、中途崩溃留下什么 |
 | 数据 | 每种数据存在哪、以哪份为准、什么时候删 |
 | 运行 | 配置和实际取值、容量上限、该盯什么、怎么发布和回滚 |
-| 决策与风险 | 为什么这样做、放弃了什么、已知风险（最严重的在前） |
-| 接手指南（老系统） | 先看哪些代码，第一个可以放心改的小地方 |
-| 建设或上线顺序（新系统、改造） | 每一步都能单独测试；改造还会写新旧怎么并存、每步怎么退回 |
-| 未知或待定 | 代码里查不到的，或还要你拍板的 |
+| 决策与风险 | 为什么这样做、放弃了什么、已知风险（最严重的在前）。改造方案还会写怎么退回 |
 
 完整成品可以看这个 40 行的队列消费者：[它的蓝图](skills/system-blueprint/examples/points-worker/docs/blueprint/README.md)和[一份改造方案](skills/system-blueprint/examples/points-worker/docs/points-history/README.md)（英文）。
 

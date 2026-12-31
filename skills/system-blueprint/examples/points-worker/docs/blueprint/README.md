@@ -122,7 +122,7 @@ One row per buyer: `buyer_id = 7, points = 130`.
 | Setting | Value | Effect |
 |---|---|---|
 | Tries before parking | 5, in the code | Fewer lose messages in a short outage. More delay noticing a bad one |
-| Time a message stays hidden | 30 s, *assumed* | Must be longer than the slowest save, or points double |
+| Time a message stays hidden | 30 s, *assumed*; the queue's settings have the real value | Must be longer than the slowest save, or points double |
 
 More workers can run side by side. Watch the age of the oldest message, and count orders that have more than one `points added` line. Queue length alone does not show doubled points.
 
@@ -138,16 +138,3 @@ More workers can run side by side. Watch the age of the oldest message, and coun
 | Points added twice, [explained above](#if-it-stops-or-fails) | Record each order with its points, and skip orders already recorded: [the plan](../points-history/README.md) |
 | The API may show anyone's points | Find out who checks the caller before this function runs |
 | Orders set aside are forgotten | Alert on the `parked` log line, and write down how to put them back |
-
-## Taking it over
-
-1. Run `python3 test_worker.py`. The second test shows the doubled points.
-2. Read `handle_next` in `worker.py`. It is the whole flow.
-3. A safe first change: log a warning when a message arrives with `tries` above 1.
-
-## Unknown
-
-| Question | Why it matters | Where to look |
-|---|---|---|
-| How long is a message hidden? | Too short doubles points without any crash | The queue's settings |
-| Who checks the caller of the API? | Privacy | Whatever sits in front of `api.py` |
