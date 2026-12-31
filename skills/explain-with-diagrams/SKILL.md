@@ -72,6 +72,8 @@ Render to an image and view it at the size readers will see. If you cannot rende
 - No line passes through a box or a label it does not belong to, and no two lines cross where a different order or a split would avoid it.
 - Following the example from start to end works, including the failure exit.
 - Someone who has not read the surrounding text can say what the title says and why.
+- The diagram and the text beside it agree. If the text names two ways something goes wrong, the picture shows both or says which one it leaves out.
+- Across a set, the same connection has the same ends, direction, and name in every diagram. Compare the overview with each detail; this is where contradictions hide.
 - Removing the diagram would cost the reader something. If not, remove it.
 
 Fix and render again until every item passes.

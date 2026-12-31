@@ -50,7 +50,7 @@ Read the row when the flow uses it.
 ```markdown
 ## Flow: <name>
 
-<sequence diagram, titled with the one thing to remember about this flow>
+<sequence diagram, or a flowchart when conditions are the hard part, titled with the one thing to remember about this flow>
 
 | Question | Answer |
 |---|---|
@@ -71,4 +71,4 @@ Read the row when the flow uses it.
 <path:line for existing systems, owning component for new ones>
 ```
 
-The table holds six of the eight questions. The other two, steps and data, are answered by the walkthrough. Leave out anything the diagram already says.
+The table holds six of the eight questions. The other two, steps and data, are answered by the walkthrough. The diagram shows the order, the walkthrough shows the data at each step, and the table gives the limits and rules. Say each thing in one of them; if the walkthrough would only repeat the diagram, keep just the steps where data changes.

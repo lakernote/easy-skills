@@ -80,14 +80,14 @@ A flow is important if losing, repeating, or delaying it would hurt someone, if 
 For each kind of stored data: an example record, which copy is the authority, who writes it, how it is looked up, and what removes it. Say how copies are kept in step and what happens when they are not.
 
 ### 6. Running it
-The settings that change behavior with the values actually in effect, where capacity runs out first, what to watch, and how to release and roll back. For a library or tool, give the defaults, the supported versions, and how a release reaches its users.
+The settings that change behavior with the values actually in effect, where capacity runs out first, what to watch and which failures that would not show, and how to release and roll back. For a library or tool, give the defaults, the supported versions, and how a release reaches its users.
 
 ### 7. Decisions and risks
 Why it is built this way and what was given up. Then the risks and any bugs you found, worst first: what goes wrong, what the user would see, how to confirm it, and what to do. Where a flow section already explains one, link to it. End with everything unknown or undecided.
 
 ## Diagrams
 
-Draw an overview, one sequence for each flow you walk through, and a data lifecycle when data outlives a request. When threads, workers, or processes wait on each other, add a swimlane showing who is blocked. A pool with a fixed size counts, and a pool of one always does: show what a slow item does to the ones behind it.
+Draw an overview, one main diagram for each flow you walk through, and a data lifecycle when data outlives a request. A flow's diagram is usually a sequence. Use a flowchart when the hard part is which condition leads where, such as what is kept or dropped after a restart. When threads, workers, or processes wait on each other, add a swimlane showing who is blocked. A pool with a fixed size counts, and a pool of one always does: show what a slow item does to the ones behind it.
 
 If the `explain-with-diagrams` skill is available, use it for all of them. Otherwise use Mermaid, title each diagram with the point it makes, label every line with what moves along it, and show the failure exit.
 
@@ -95,7 +95,7 @@ If the `explain-with-diagrams` skill is available, use it for all of them. Other
 
 1. Pick one real input and follow it through the document alone. Every gap you have to fill from memory is a gap in the document.
 2. Reopen the sources of the claims that would hurt most if wrong.
-3. Compare names, numbers, and limits across text, tables, and diagrams.
+3. Compare names, numbers, and limits across text, tables, and diagrams, and compare the overview with every flow diagram: the same connection must have the same ends in both.
 4. Look at the finished document for its longest table cells and paragraphs. Split or cut every one over the limits above; the first draft always has some.
 5. Check that the flow list is a table of its own, separate from the ways in, and that every flow carries its mark.
 6. Read only the summary. It must say what the system does, how, and the worst thing that can go wrong.

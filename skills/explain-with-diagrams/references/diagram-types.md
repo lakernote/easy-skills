@@ -1,6 +1,6 @@
 # Diagram types
 
-Read only the section you need. The skeletons use a made-up order system; replace every name and value.
+Read the sections for the types you are drawing. The skeletons use a made-up order system; replace every name and value.
 
 - [Overview](#overview)
 - [Sequence](#sequence)
@@ -105,6 +105,8 @@ flowchart LR
 **Must show:** one entry, the exact condition at each branch, and an end for every branch.
 
 **Common mistake:** a chain of steps with no decisions. Use a sequence or a numbered list for that.
+
+It should fit on one screen. Diamonds grow with their text, so for a condition longer than a few words use a plain box ending in a question mark, and lay the chart out with `LR`. When lines to a shared ending cross, repeat the ending instead.
 
 ```mermaid
 flowchart TD

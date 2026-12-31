@@ -32,7 +32,17 @@ classDef zone fill:#f6f8fb,stroke:#9aa5b4,color:#1f2937
 classDef waiting fill:#ffffff,stroke:#1f2937,stroke-dasharray:5 4,color:#1f2937
 ```
 
-Sequence diagrams have no classes; leave their colors to the viewer.
+To make one line stand out, use `linkStyle 5 stroke:#b03a00,stroke-width:3px`. Lines are numbered from 0 in the order they are written, so check in the rendered image that the right one changed.
+
+Sequence diagrams have no classes; leave their colors to the viewer, with one exception. Shade the messages of a failure so it is found at a glance. Keep the color see-through, so the text stays readable on light and dark pages:
+
+```text
+else no answer within 3 s
+    rect rgba(255, 130, 60, 0.18)
+        A->>D: insert order 1042, PAYMENT_UNKNOWN
+    end
+end
+```
 
 ## SVG
 
@@ -61,7 +71,7 @@ Colors in the templates:
 
 ## Rendering to an image
 
-Use whatever is already installed. If something is missing, put it in a scratch folder; ask before installing it on the user's machine. Do not send private diagrams to an online renderer.
+Use whatever is already installed. If something is missing, put it in a scratch folder (if the system's temporary folder is not writable, use one your environment allows, and delete it afterwards); ask before installing it on the user's machine. Do not send private diagrams to an online renderer.
 
 Mermaid, if `mmdc` is available:
 
