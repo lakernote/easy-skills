@@ -61,7 +61,7 @@ Use the Standard layout with these differences:
 
 ## Quick
 
-Keep *In one minute*, the overview diagram, the flow table, and the three biggest risks.
+Keep *In one minute*, the overview diagram, the flow table, and the three biggest risks. A new system or a change also keeps the decision table and *Unknown or undecided*, because those are what the reader has to respond to.
 
 ## Deep
 

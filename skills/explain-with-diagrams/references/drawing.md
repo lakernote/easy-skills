@@ -73,13 +73,13 @@ Colors in the templates:
 
 Use whatever is already installed. If something is missing, put it in a scratch folder (if the system's temporary folder is not writable, use one your environment allows, and delete it afterwards); ask before installing it on the user's machine. Do not send private diagrams to an online renderer.
 
-Mermaid, if `mmdc` is available:
+Mermaid, if `mmdc` is available. It may be installed without being on the path; look in `node_modules/.bin` and `~/.npm/_npx/*/node_modules/.bin`:
 
 ```bash
 mmdc -i diagram.mmd -o diagram.png -w 1600
 ```
 
-Without `mmdc`, open an HTML page that loads a local copy of `mermaid.min.js` in a headless browser and take a screenshot. Give every diagram on the page its own id.
+Without `mmdc`, open an HTML page that loads a local copy of `mermaid.min.js` in a headless browser and take a screenshot, with `--timeout=4000` so the script has time to draw. Give every diagram on the page its own id.
 
 SVG with any Chromium browser:
 
@@ -108,6 +108,8 @@ For `mmdc`, pass the same through `-p puppeteer.json`:
 }
 ```
 
+Copy all of it. Without `"pipe": true` the command hangs instead of failing, and without `executablePath` it may start the browser that crashes. Give each attempt a limit of about 40 seconds.
+
 `--no-sandbox` turns off the browser's own protection, so open only files you wrote.
 
-If two more attempts fail, stop and say the diagram was not visually checked. If nothing can render, at least check that the SVG is valid XML: `python3 -c "import sys,xml.dom.minidom as m; m.parse(sys.argv[1])" diagram.svg`.
+If two more attempts fail, stop and say the diagram was not visually checked. An unseen diagram has to be simpler: at most eight boxes, one line between any two, and labels of a few words. If nothing can render, at least check that the SVG is valid XML: `python3 -c "import sys,xml.dom.minidom as m; m.parse(sys.argv[1])" diagram.svg`.

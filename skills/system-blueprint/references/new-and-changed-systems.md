@@ -1,12 +1,24 @@
 # New systems and changes
 
+Every design and every change plan, even a one-page one, contains these two tables, because they are what the reader has to respond to:
+
+```markdown
+| Decision | Chosen, and why | Given up | What would change it |
+
+| Open question | Why it matters | Recommended answer |
+```
+
+*Given up* names a real alternative and what it would have done better.
+
 ## New systems
 
 **Get the numbers first.** Volume now and at peak, size of each item, how fast it must be, how much loss or downtime is acceptable, how long data is kept, who builds and runs it, and what it must work with. If a number is missing, assume one, mark it, and say at what value the design would have to change.
 
 **Start with the simplest design that meets them.** Add a component only when you can name the requirement that fails without it.
 
-**Compare real options.** For each decision that is hard to reverse, such as storage, messaging, boundaries between parts, or public contracts, give two or three options, what each costs, and one recommendation. Skip the ceremony for easily reversed choices.
+**Compare real options.** For each decision that is hard to reverse, such as storage, messaging, boundaries between parts, or public contracts, give two or three options, what each costs, and one recommendation. Skip the ceremony for easily reversed choices. Record each in the decision table.
+
+**Hand back the open questions.** List what only the user can answer, such as a policy, a budget, or a legal duty, with a recommended answer so that work can start before they reply. An assumption buried in a paragraph does not count as asked.
 
 **Decide who may do what.** For each way in, say who is allowed, how that is checked, and what a hostile caller could try.
 

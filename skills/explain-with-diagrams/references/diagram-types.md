@@ -18,7 +18,7 @@ Read the sections for the types you are drawing. The skeletons use a made-up ord
 
 **Boxes are** things that run or store data. Do not mix in classes, teams, or features. **Zones are** ownership: callers, ours, external.
 
-**Common mistake:** every component joined to every other one. Draw the numbered path strongly and leave out links that do not help explain it.
+**Common mistake:** every component joined to every other one. Draw the numbered path strongly and leave out links that do not help explain it. Another is a request line and a reply line between the same two boxes: their labels collide. Draw one line, and add the reply only when it is the point.
 
 Start from `assets/overview.svg`, or in Mermaid:
 

@@ -18,11 +18,11 @@ Describe a system so that someone new can explain it, change it, and predict wha
 
 ## Choose the depth
 
-- **Quick**: one page. Purpose, overview diagram, flow list, three biggest risks.
+- **Quick**: one page. Purpose, overview diagram, flow list, three biggest risks. For a new system or a change, also the decisions that are hard to reverse, with what was given up, and the open questions.
 - **Standard**: every section below, with the important flows walked through.
 - **Deep**: one flow, walked through completely, with just enough overview to place it.
 
-A question about one flow gets Deep. "Help me understand this system" gets Standard. A request for both gets Standard, with that flow walked through completely. A small project, or a user in a hurry, gets Quick. State the choice and carry on. Ask only when the answer would change the scope and the material cannot tell you.
+A question about one flow gets Deep. "Help me understand this system" gets Standard. A request for both gets Standard, with that flow walked through completely. A small project, or a user in a hurry, gets Quick. Tell the user which you chose and carry on. Ask only when the answer would change the scope and the material cannot tell you.
 
 ## Rules that always apply
 
@@ -40,11 +40,11 @@ A reader who stops after the first screen should know what the system does and w
 - **Cut before you compress.** Keep a detail only if it changes what the reader would do or believe. Do not list every option, field, or special case because you found it; link to the source instead.
 - **Tables are for scanning.** Keep a cell under about 20 words, or 50 Chinese characters, not counting links. When it needs more, give the row its own short heading and list below the table.
 - **One idea to a paragraph**, about four lines at most. Use numbered steps for anything that happens in order.
-- **Collect citations** at the end of the paragraph or row, two or three at most.
+- **Collect citations** at the end of the paragraph or row, two or three at most. Keep the ones a reader would open to check a surprising claim; drop those that only show you looked.
 
 ## Work through the sections
 
-Drop a section that does not apply instead of leaving it empty. [references/document-template.md](references/document-template.md) has the layout.
+Drop a section that does not apply instead of leaving it empty. Read [references/document-template.md](references/document-template.md) for the layout before you write.
 
 ### 1. Purpose
 What problem it solves, for whom, what it deliberately does not do, and the few terms a newcomer needs.
@@ -87,9 +87,11 @@ Why it is built this way and what was given up. Then the risks and any bugs you 
 
 ## Diagrams
 
-Draw an overview, one main diagram for each flow you walk through, and a data lifecycle when data outlives a request. A flow's diagram is usually a sequence. Use a flowchart when the hard part is which condition leads where, such as what is kept or dropped after a restart. When threads, workers, or processes wait on each other, add a swimlane showing who is blocked. A pool with a fixed size counts, and a pool of one always does: show what a slow item does to the ones behind it.
+Draw an overview, one main diagram for each flow you walk through, and a data lifecycle when data outlives a request. A flow's diagram is usually a sequence. Use a flowchart when the hard part is which condition leads where, such as routing, permission checks, or parsing rules. When threads, workers, or processes wait on each other, add a swimlane showing who is blocked. A pool with a fixed size counts, and a pool of one always does: show what a slow item does to the ones behind it.
 
 If the `explain-with-diagrams` skill is available, use it for all of them. Otherwise use Mermaid, title each diagram with the point it makes, label every line with what moves along it, and show the failure exit.
+
+**Draw the worst risk.** The failure named in the summary must appear in a diagram, at the step where it happens. A picture that shows only a milder failure tells the reader the wrong thing to worry about.
 
 ## Check before delivering
 
@@ -98,7 +100,7 @@ If the `explain-with-diagrams` skill is available, use it for all of them. Other
 3. Compare names, numbers, and limits across text, tables, and diagrams, and compare the overview with every flow diagram: the same connection must have the same ends in both.
 4. Look at the finished document for its longest table cells and paragraphs. Split or cut every one over the limits above; the first draft always has some.
 5. Check that the flow list is a table of its own, separate from the ways in, and that every flow carries its mark.
-6. Read only the summary. It must say what the system does, how, and the worst thing that can go wrong.
+6. Read only the summary. It must say what the system does, how, and the worst thing that can go wrong. Then find that same failure in a diagram.
 7. Record the version, commit, or date described, so a later update can start from what changed.
 
 Then tell the user the main points, the worst risk or bug you found, what is not covered, and what is inferred.

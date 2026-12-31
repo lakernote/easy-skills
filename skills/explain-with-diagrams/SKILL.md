@@ -69,6 +69,7 @@ Read [references/drawing.md](references/drawing.md) before writing Mermaid or SV
 Render to an image and view it at the size readers will see. If you cannot render or view images, check the source against the list below and tell the user it was not visually checked.
 
 - Text is readable and stays inside its box.
+- No label sits on another label, on a zone border, or on a line it does not describe.
 - No line passes through a box or a label it does not belong to, and no two lines cross where a different order or a split would avoid it.
 - Following the example from start to end works, including the failure exit.
 - Someone who has not read the surrounding text can say what the title says and why.
