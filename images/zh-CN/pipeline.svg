@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" width="1120" height="560" role="img" xml:lang="zh-CN">
+<title>搜索怎么从 200 万件商品里挑出 20 盏灯</title><desc>商品搜索的流水线图：分四段，每段剩多少商品、花多久。</desc>
+<defs>
+<marker id="to-ink" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f2937"/></marker>
+<g id="i-database"><path d="M3 5v14c0 4 18 4 18 0V5"/><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 12c0 4 18 4 18 0"/></g>
+<g id="i-search"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></g>
+<g id="i-chart"><path d="M3 2v20h19M7 18v-5M12 18V7M17 18v-8"/></g>
+<g id="i-file"><path d="M4 2h11l5 5v15H4zM15 2v5h5M8 12h8M8 16h8"/></g>
+</defs>
+<style>
+text{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:13px;fill:#1f2937}
+.title{font-size:25px;font-weight:700} .sub{font-size:15px;fill:#4b5563} .head{font-size:17px;font-weight:700} .name{font-size:15px;font-weight:600}
+.item{font-size:13.5px;font-weight:600} .note{fill:#4b5563} .code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;fill:#4b5563} .big{font-size:27px;font-weight:700}
+.white{fill:#fff} .mid{text-anchor:middle} .end{text-anchor:end} .num{font-size:14px;font-weight:700;fill:#fff;text-anchor:middle}
+.card{fill:#fff;stroke-width:1.5} .open{fill:none;stroke-width:2} .wait{fill:#fff;stroke-width:1.5;stroke-dasharray:5 4} .line{fill:none;stroke-width:2.5} .thin{stroke-width:1.6} .later{stroke-dasharray:6 5}
+.icon{fill:#fff;stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round} .badge{stroke:#fff;stroke-width:2} .grid{stroke:#cbd5e1;stroke-width:1.5;fill:none}
+.ink{stroke:#1f2937} .ink-fill{fill:#1f2937} .ink-line{stroke:#1f2937;marker-end:url(#to-ink)}
+.blue{stroke:#2563eb} .blue-soft{fill:#eaf2ff} .blue-mid{fill:#cfe0ff} .blue-fill{fill:#2563eb} .blue-line{stroke:#2563eb;marker-end:url(#to-blue)}
+.green{stroke:#15803d} .green-soft{fill:#e9f8ef} .green-mid{fill:#c6ecd3} .green-fill{fill:#15803d} .green-line{stroke:#15803d;marker-end:url(#to-green)}
+.purple{stroke:#7c3aed} .purple-soft{fill:#f3edff} .purple-mid{fill:#e0d3ff} .purple-fill{fill:#7c3aed} .purple-line{stroke:#7c3aed;marker-end:url(#to-purple)}
+.orange{stroke:#c2410c} .orange-soft{fill:#fff1e8} .orange-mid{fill:#ffd9c2} .orange-fill{fill:#c2410c} .orange-line{stroke:#c2410c;marker-end:url(#to-orange)}
+.amber{stroke:#b7791f} .amber-soft{fill:#fff8e8} .amber-mid{fill:#fde9b8} .amber-fill{fill:#b7791f} .amber-line{stroke:#b7791f;marker-end:url(#to-amber)}
+.gray{stroke:#64748b} .gray-soft{fill:#f1f5f9} .gray-mid{fill:#dbe3ec} .gray-fill{fill:#64748b} .gray-line{stroke:#64748b;marker-end:url(#to-gray)}
+.red{stroke:#dc2626} .red-soft{fill:#fdecec} .red-mid{fill:#f9c8c8} .red-fill{fill:#dc2626} .red-line{stroke:#dc2626;marker-end:url(#to-red)}
+</style>
+<rect width="1120" height="560" fill="#fff"/>
+<text x="24" y="44" class="title">搜索怎么从 200 万件商品里挑出 20 盏灯</text>
+<text x="24" y="72" class="sub">例子：访客搜“蓝色 台灯”。越往后商品越少，看得越仔细。高度没按比例画。</text>
+<path d="M24 125.0L256 138.5V361.5L24 375.0Z" class="gray-soft gray" stroke-width="1.5"/>
+<text x="140" y="252" class="big mid">2,000,000</text>
+<text x="140" y="274" class="note mid">件商品</text>
+<use href="#i-database" class="icon gray" transform="translate(30.4 408) scale(1.3)"/>
+<text x="74" y="421" class="head">全部商品</text>
+<text x="74" y="443" class="note">网店卖的所有东西</text>
+<path d="M304 152.0L536 165.5V334.5L304 348.0Z" class="blue-soft blue" stroke-width="1.5"/>
+<text x="420" y="252" class="big mid blue-fill">900</text>
+<text x="420" y="274" class="note mid">件商品</text>
+<use href="#i-search" class="icon blue" transform="translate(310.4 408) scale(1.3)"/>
+<text x="354" y="421" class="head">对上词</text>
+<text x="354" y="443" class="note">有“蓝色”也有“台灯”</text>
+<text x="354" y="463" class="note">直接查索引</text>
+<path d="M260 250H298" class="line ink-line"/>
+<circle cx="318" cy="146" r="13" class="badge blue-fill"/>
+<text x="318" y="151" class="num">1</text>
+<path d="M584 179.0L816 190.5V309.5L584 321.0Z" class="blue-soft blue" stroke-width="1.5"/>
+<text x="700" y="252" class="big mid blue-fill">200</text>
+<text x="700" y="274" class="note mid">件商品</text>
+<use href="#i-chart" class="icon blue" transform="translate(590.4 408) scale(1.3)"/>
+<text x="634" y="421" class="head">打分</text>
+<text x="634" y="443" class="note">词对得上、卖得多的分高</text>
+<text x="634" y="463" class="note">每件一个分数</text>
+<path d="M540 250H578" class="line ink-line"/>
+<circle cx="598" cy="173" r="13" class="badge blue-fill"/>
+<text x="598" y="178" class="num">2</text>
+<path d="M864 202.0L1096 202.0V298.0L864 298.0Z" class="green-soft green" stroke-width="1.5"/>
+<text x="980" y="252" class="big mid green-fill">20</text>
+<text x="980" y="274" class="note mid">件商品</text>
+<use href="#i-file" class="icon green" transform="translate(870.4 408) scale(1.3)"/>
+<text x="914" y="421" class="head">补全并排序</text>
+<text x="914" y="443" class="note">补上现在的价格和库存</text>
+<text x="914" y="463" class="note">卖完的排最后</text>
+<path d="M820 250H858" class="line ink-line"/>
+<circle cx="878" cy="192" r="13" class="badge green-fill"/>
+<text x="878" y="197" class="num">3</text>
+<rect x="304" y="494" width="126.7" height="32" rx="5" class="blue-mid blue"/>
+<text x="367.35" y="515" class="item mid">8 毫秒</text>
+<rect x="430.7" y="494" width="475.2" height="32" rx="5" class="blue-mid blue"/>
+<text x="668.3" y="515" class="item mid">30 毫秒</text>
+<rect x="905.9" y="494" width="190.1" height="32" rx="5" class="green-mid green"/>
+<text x="1000.95" y="515" class="item mid">12 毫秒</text>
+<text x="24" y="515" class="name">每段用时，共 50 毫秒</text>
+</svg>

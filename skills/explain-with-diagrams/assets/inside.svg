@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 730" width="1120" height="730" role="img">
-<title>Inside the order service</title><desc>Component diagram of an example order service with entry, work, and output layers for three flows.</desc>
+<title>Inside the shop’s back end</title><desc>Component diagram of an example back end with entry, work, and output layers for three flows.</desc>
 <defs>
 <marker id="to-ink" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f2937"/></marker>
 <marker id="to-blue" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker>
@@ -27,7 +27,7 @@ text{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaH
 .red{stroke:#dc2626} .red-soft{fill:#fdecec} .red-mid{fill:#f9c8c8} .red-fill{fill:#dc2626} .red-line{stroke:#dc2626;marker-end:url(#to-red)}
 </style>
 <rect width="1120" height="730" fill="#fff"/>
-<text x="24" y="44" class="title">Inside the order service</text>
+<text x="24" y="44" class="title">Inside the shop’s back end</text>
 <text x="24" y="72" class="sub">Three layers: what comes in, what is decided, what goes out. The small names are the ones in the code.</text>
 <rect x="24" y="92" width="26" height="8" rx="4" class="purple-fill"/>
 <text x="58" y="102" class="name purple-fill">Nightly report</text>

@@ -37,7 +37,7 @@ text{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaH
 <text x="190" y="496.5" class="note mid">“130 points”</text>
 <rect x="44" y="258" width="132" height="150" rx="8" class="card amber"/>
 <text x="110" y="284" class="name mid">balances</text>
-<text x="110" y="304" class="note mid">one row a buyer</text>
+<text x="110" y="304" class="note mid">one row per buyer</text>
 <path d="M52 316H168" class="grid"/>
 <text x="60" y="342" class="item">7</text>
 <text x="92" y="342" class="item">130</text>
@@ -55,7 +55,7 @@ text{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaH
 <text x="560" y="496.5" class="note mid">“130 points”</text>
 <rect x="414" y="258" width="132" height="150" rx="8" class="card amber"/>
 <text x="480" y="284" class="name mid">balances</text>
-<text x="480" y="304" class="note mid">one row a buyer</text>
+<text x="480" y="304" class="note mid">one row per buyer</text>
 <path d="M422 316H538" class="grid"/>
 <text x="430" y="342" class="item">7</text>
 <text x="462" y="342" class="item">130</text>
@@ -64,7 +64,7 @@ text{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaH
 <text x="492" y="434" class="note">first</text>
 <rect x="562" y="258" width="144" height="150" rx="8" class="card green"/>
 <text x="634" y="284" class="name mid">points_history</text>
-<text x="634" y="304" class="note mid">one row an order</text>
+<text x="634" y="304" class="note mid">one row per order</text>
 <path d="M570 316H698" class="grid"/>
 <text x="574" y="342" class="item">opening:7</text>
 <text x="694" y="342" class="item end">100</text>
@@ -85,7 +85,7 @@ text{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaH
 <text x="930" y="496.5" class="note mid">“130 points”</text>
 <rect x="784" y="258" width="292" height="150" rx="8" class="card green"/>
 <text x="930" y="284" class="name mid">points_history</text>
-<text x="930" y="304" class="note mid">one row an order</text>
+<text x="930" y="304" class="note mid">one row per order</text>
 <path d="M792 316H1068" class="grid"/>
 <text x="796" y="342" class="item">opening:7</text>
 <text x="1064" y="342" class="item end">100</text>

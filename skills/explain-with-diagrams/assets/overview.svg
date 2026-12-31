@@ -238,6 +238,7 @@ text{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaH
 <text x="620" y="629" class="num">3</text>
 <path d="M744 535H829V898" class="line blue"/>
 <path d="M829 926V956" class="line blue-line"/>
+<text x="786" y="526" class="item mid">charge</text>
 <circle cx="829" cy="624" r="13" class="badge blue-fill"/>
 <text x="829" y="629" class="num">2</text>
 <path d="M980 598V650" class="line purple-line"/>

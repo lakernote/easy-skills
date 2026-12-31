@@ -1,20 +1,18 @@
 ---
 name: explain-with-diagrams
-description: Draw diagrams that explain how software works, for someone who has never seen it - system overviews, what is inside a service, request sequences, pipelines, threads and queues, tables with example rows, data lifecycles, states, decisions, deployments, comparisons of two approaches, and before/after changes. Use when asked to draw, visualize, or redraw a system, flow, or mechanism (画架构图, 时序图, 流程图, 线程模型), or when an existing diagram is hard to follow. For a document, design, or change plan that contains diagrams, use system-blueprint first.
+description: Draw diagrams that explain how software works, for someone who has never seen it - system overviews, what is inside a service, request sequences, pipelines, threads and queues, tables with example rows, data lifecycles, states, decisions, deployments, comparisons of two approaches, and before/after changes. Use when asked to draw, visualize, or redraw a system, flow, or mechanism (画架构图, 时序图, 流程图, 线程模型), or when an existing diagram is hard to follow. Also use when someone wants a picture but is not sure which kind: it recommends one and lets them choose. Works on its own; for a whole document or design with diagrams, use system-blueprint if it is installed.
 license: MIT
 ---
 
 # Explain with diagrams
 
-If the user wants a document about a system, a design, or a change plan, and the `system-blueprint` skill is available, read that one first. It decides what the document says, and comes back here for the pictures.
+This skill works on its own. If the user wants a whole document about a system, a design, or a change plan, and the `system-blueprint` skill is installed, read that one first: it decides what the document says and comes back here for the pictures.
 
 A diagram here is a small lesson. Someone who has never seen the system looks at it for a minute and can then say how it works. It is not a review: draw failures and risks only when the user asks about them, or when handling them *is* the mechanism, as in a retry queue.
 
 ## 1. Write the question
 
 Write the one question the reader has. The title answers it or names it in plain words: "What happens when a buyer presses Pay", "Where order 1042 is saved, and how it is found again". Not "Order module architecture".
-
-If the user only said "draw a diagram of X", take the question a newcomer to X would ask first, and say which one you took.
 
 ## 2. Pick the type
 
@@ -36,6 +34,16 @@ If the user only said "draw a diagram of X", take the question a newcomer to X w
 
 To introduce a whole system, start with an overview. To explain one flow, start with a sequence. Two questions need two diagrams. If a sentence or a small table answers just as well, use that.
 
+**Draw without asking** when the user named a picture, when the question points to one row of the table, when `system-blueprint` sent you here, or when the user left the choice to you. Say in one line which one you took.
+
+**Let the user choose** when they are not sure what they need, or when "draw X" could mean several rows. Look through the material first, so that the choices fit this system. Then ask once, with the agent's own question dialog if it has one (such as `ask_user` or `AskUserQuestion`), otherwise as a short numbered list:
+
+- Offer two to four pictures, not all thirteen. Put the best one first, mark it *recommended*, and say why in half a sentence.
+- Word each choice as what the reader will see, in the user's language, with the type behind it: "What happens after a buyer presses Pay, step by step (sequence)". Someone who has never heard of a swimlane must be able to choose.
+- Let them pick more than one if the dialog can.
+
+If nobody can answer, draw the recommended one and name the others as possible next pictures.
+
 Read the chosen type's section in [references/diagram-types.md](references/diagram-types.md).
 
 ## 3. Collect the facts
@@ -50,12 +58,14 @@ Pick one real-looking case, such as order 1042 or a batch of 220 messages, and r
 
 **Name things twice.** The large name says what the part does, in words an outsider knows: "Night timer", "Orders to pack". The small one below is the name in the code: `SalesReportJob`. Use the same pair in every diagram of a set.
 
+**Write in the user's language**, title and labels included. Names from the code keep their spelling.
+
 ## 5. Draw
 
 Use the format the user asked for, or else what the document or project already uses. Otherwise:
 
 - **SVG** for everything a reader will come back to. Position, icons, and example data carry the explanation, and automatic layout loses them. The SVG is its own editable source; embed it as an image.
-- **Mermaid** when the user wants a single file, and for side flows in a document whose main flows have an SVG.
+- **Mermaid** when the user asks for everything in one file, and for side flows in a document whose main flows have an SVG.
 
 **Edit a copy of the template.** Do not start from an empty file.
 

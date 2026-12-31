@@ -57,8 +57,10 @@ text{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaH
 <text x="452" y="348" class="name mid">orders table: answers in milliseconds</text>
 <rect x="775" y="320" width="215" height="46" rx="8" class="amber-mid amber"/>
 <text x="882" y="348" class="name mid">archive: minutes</text>
-<rect x="130" y="378" width="860" height="34" rx="8" class="gray-mid gray"/>
-<text x="560" y="400" class="item mid">daily backup, kept 35 days, so the last copy goes 35 days after the delete</text>
+<rect x="130" y="378" width="966" height="34" rx="8" class="gray-mid gray"/>
+<rect x="989.5" y="378" width="1" height="34" class="gray-fill"/>
+<text x="560" y="400" class="item mid">daily backup, each one kept for 35 days</text>
+<text x="1043" y="400" class="item mid">+35 days</text>
 <text x="130" y="444" class="note">Who does it: 1 and 2 the order service, 3 to 5 the nightly job retention-job.</text>
 <circle cx="96" cy="146" r="13" class="badge blue-fill"/>
 <text x="96" y="151" class="num">1</text>

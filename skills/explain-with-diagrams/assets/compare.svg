@@ -22,7 +22,7 @@ text{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaH
 </style>
 <rect width="1120" height="690" fill="#fff"/>
 <text x="24" y="44" class="title">Two ways to find order 1042</text>
-<text x="24" y="72" class="sub">The table has 1,000,000 orders. Dark cells are the ones that get read.</text>
+<text x="24" y="72" class="sub">The table has 1,000,000 orders. Colored cells are the ones that get read.</text>
 <rect x="24" y="96" width="524" height="300" rx="12" class="purple-soft"/>
 <text x="48" y="128" class="head purple-fill">Read every row</text>
 <text x="48" y="150" class="note">No preparation. Start at the top, stop at the end.</text>

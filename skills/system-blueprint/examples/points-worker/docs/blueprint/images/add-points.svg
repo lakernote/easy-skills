@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 640" width="1120" height="640" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 512" width="1120" height="512" role="img">
 <title>How order 1042 becomes 30 points</title><desc>Sequence of adding points: the shop queues the order, the worker saves points, then confirms the message.</desc>
 <defs>
 <marker id="to-blue" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker>
@@ -23,7 +23,7 @@ text{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaH
 .gray{stroke:#64748b} .gray-soft{fill:#f1f5f9} .gray-mid{fill:#dbe3ec} .gray-fill{fill:#64748b} .gray-line{stroke:#64748b;marker-end:url(#to-gray)}
 .red{stroke:#dc2626} .red-soft{fill:#fdecec} .red-mid{fill:#f9c8c8} .red-fill{fill:#dc2626} .red-line{stroke:#dc2626;marker-end:url(#to-red)}
 </style>
-<rect width="1120" height="640" fill="#fff"/>
+<rect width="1120" height="512" fill="#fff"/>
 <text x="24" y="44" class="title">How order 1042 becomes 30 points</text>
 <text x="24" y="72" class="sub">Buyer 7 has 100 points and pays 30.00.</text>
 <rect x="760" y="56" width="22" height="16" rx="4" class="blue-fill"/>
@@ -37,25 +37,22 @@ text{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaH
 <text x="40" y="320" class="head blue-fill">2. Add</text>
 <text x="40" y="342" class="note">Points first,</text>
 <text x="40" y="361" class="note">then “finished”.</text>
-<rect x="24" y="498" width="1072" height="122" rx="10" class="blue-soft"/>
-<text x="40" y="526" class="head blue-fill">3. Look</text>
-<text x="40" y="548" class="note">Any time later.</text>
-<path d="M240 172V620" class="grid"/>
+<path d="M240 172V488" class="grid"/>
 <rect x="150" y="96" width="180" height="76" rx="10" class="gray-soft gray"/>
 <use href="#i-cart" class="icon gray" transform="translate(165.4 121) scale(1.05)"/>
 <text x="258" y="130" class="name mid">Shop</text>
 <text x="258" y="151" class="note mid">outside</text>
-<path d="M480 172V620" class="grid"/>
-<rect x="390" y="96" width="180" height="76" rx="10" class="amber-soft amber"/>
-<use href="#i-queue" class="icon amber" transform="translate(405.4 121) scale(1.05)"/>
+<path d="M480 172V488" class="grid"/>
+<rect x="390" y="96" width="180" height="76" rx="10" class="card ink"/>
+<use href="#i-queue" class="icon ink" transform="translate(405.4 121) scale(1.05)"/>
 <text x="498" y="130" class="name mid">Paid orders</text>
 <text x="498" y="151" class="note mid">queue</text>
-<path d="M740 172V620" class="grid"/>
+<path d="M740 172V488" class="grid"/>
 <rect x="650" y="96" width="180" height="76" rx="10" class="blue-soft blue"/>
 <use href="#i-worker" class="icon blue" transform="translate(665.4 121) scale(1.05)"/>
 <text x="758" y="130" class="name mid">Worker</text>
 <text x="758" y="151" class="code mid">worker.py</text>
-<path d="M980 172V620" class="grid"/>
+<path d="M980 172V488" class="grid"/>
 <rect x="890" y="96" width="180" height="76" rx="10" class="amber-soft amber"/>
 <use href="#i-database" class="icon amber" transform="translate(905.4 121) scale(1.05)"/>
 <text x="998" y="130" class="name mid">Balances</text>
@@ -82,12 +79,7 @@ text{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaH
 <text x="604" y="443" class="item mid">finished, forget it</text>
 <circle cx="722" cy="452" r="13" class="badge blue-fill"/>
 <text x="722" y="457" class="num">4</text>
-<text x="228" y="350" class="note"></text>
-<rect x="250" y="384" width="212" height="62" rx="8" class="card amber"/>
+<rect x="250" y="384" width="212" height="62" rx="8" class="card ink"/>
 <text x="356" y="410" class="item mid">hidden for 30 s</text>
 <text x="356" y="430" class="note mid">then tried again, if not finished</text>
-<rect x="770" y="528" width="190" height="64" rx="8" class="card green"/>
-<text x="865" y="555.5" class="name mid">130 points</text>
-<text x="865" y="574.5" class="note mid">the app reads the row</text>
-<path d="M960 560H980" class="grid"/>
 </svg>

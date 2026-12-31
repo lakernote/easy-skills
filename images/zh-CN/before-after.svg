@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" width="1120" height="560" role="img" xml:lang="zh-CN">
+<title>发收据：改造前后</title><desc>改造前后对比图：发收据邮件从网页请求里挪到后台去做。</desc>
+<defs>
+<marker id="to-blue" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker>
+<marker id="to-green" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker>
+<marker id="to-gray" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker>
+<g id="i-mail"><path d="M2 5h20v14H2zM2 6l10 7 10-7"/></g>
+</defs>
+<style>
+text{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:13px;fill:#1f2937}
+.title{font-size:25px;font-weight:700} .sub{font-size:15px;fill:#4b5563} .head{font-size:17px;font-weight:700} .name{font-size:15px;font-weight:600}
+.item{font-size:13.5px;font-weight:600} .note{fill:#4b5563} .code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;fill:#4b5563} .big{font-size:27px;font-weight:700}
+.white{fill:#fff} .mid{text-anchor:middle} .end{text-anchor:end} .num{font-size:14px;font-weight:700;fill:#fff;text-anchor:middle}
+.card{fill:#fff;stroke-width:1.5} .open{fill:none;stroke-width:2} .wait{fill:#fff;stroke-width:1.5;stroke-dasharray:5 4} .line{fill:none;stroke-width:2.5} .thin{stroke-width:1.6} .later{stroke-dasharray:6 5}
+.icon{fill:#fff;stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round} .badge{stroke:#fff;stroke-width:2} .grid{stroke:#cbd5e1;stroke-width:1.5;fill:none}
+.ink{stroke:#1f2937} .ink-fill{fill:#1f2937} .ink-line{stroke:#1f2937;marker-end:url(#to-ink)}
+.blue{stroke:#2563eb} .blue-soft{fill:#eaf2ff} .blue-mid{fill:#cfe0ff} .blue-fill{fill:#2563eb} .blue-line{stroke:#2563eb;marker-end:url(#to-blue)}
+.green{stroke:#15803d} .green-soft{fill:#e9f8ef} .green-mid{fill:#c6ecd3} .green-fill{fill:#15803d} .green-line{stroke:#15803d;marker-end:url(#to-green)}
+.purple{stroke:#7c3aed} .purple-soft{fill:#f3edff} .purple-mid{fill:#e0d3ff} .purple-fill{fill:#7c3aed} .purple-line{stroke:#7c3aed;marker-end:url(#to-purple)}
+.orange{stroke:#c2410c} .orange-soft{fill:#fff1e8} .orange-mid{fill:#ffd9c2} .orange-fill{fill:#c2410c} .orange-line{stroke:#c2410c;marker-end:url(#to-orange)}
+.amber{stroke:#b7791f} .amber-soft{fill:#fff8e8} .amber-mid{fill:#fde9b8} .amber-fill{fill:#b7791f} .amber-line{stroke:#b7791f;marker-end:url(#to-amber)}
+.gray{stroke:#64748b} .gray-soft{fill:#f1f5f9} .gray-mid{fill:#dbe3ec} .gray-fill{fill:#64748b} .gray-line{stroke:#64748b;marker-end:url(#to-gray)}
+.red{stroke:#dc2626} .red-soft{fill:#fdecec} .red-mid{fill:#f9c8c8} .red-fill{fill:#dc2626} .red-line{stroke:#dc2626;marker-end:url(#to-red)}
+</style>
+<rect width="1120" height="560" fill="#fff"/>
+<text x="24" y="44" class="title">发收据：改造前后</text>
+<text x="24" y="72" class="sub">按钮没变，邮件也没变，变的是由谁来发。</text>
+<rect x="24" y="92" width="524" height="300" rx="12" class="gray-soft"/>
+<rect x="44" y="108" width="84" height="28" rx="14" class="gray-fill"/>
+<text x="86" y="127" class="name mid white">以前</text>
+<rect x="572" y="92" width="524" height="300" rx="12" class="blue-soft"/>
+<rect x="592" y="108" width="84" height="28" rx="14" class="blue-fill"/>
+<text x="634" y="127" class="name mid white">现在</text>
+<rect x="44" y="196" width="132" height="64" rx="8" class="card gray"/>
+<text x="110" y="223.5" class="name mid">买家</text>
+<text x="110" y="242.5" class="note mid">等 2.3 秒</text>
+<rect x="230" y="176" width="170" height="104" rx="8" class="card gray"/>
+<text x="315" y="204.5" class="name mid">订单接口</text>
+<text x="315" y="223.5" class="note mid">保存订单</text>
+<text x="315" y="242.5" class="note mid">发邮件</text>
+<text x="315" y="261.5" class="note mid">回答买家</text>
+<use href="#i-mail" class="icon gray" transform="translate(465.6 196) scale(1.7)"/>
+<text x="486" y="256" class="item mid">邮件服务</text>
+<path d="M176 228H226" class="line gray-line"/>
+<path d="M400 228H456" class="line gray-line"/>
+<text x="286" y="330" class="name mid">买家连发邮件的时间也要等。</text>
+<rect x="592" y="196" width="118" height="64" rx="8" class="card blue"/>
+<text x="651" y="223.5" class="name mid">买家</text>
+<text x="651" y="242.5" class="note mid">等 0.3 秒</text>
+<rect x="748" y="176" width="132" height="104" rx="8" class="card blue"/>
+<text x="814" y="214" class="name mid">订单接口</text>
+<text x="814" y="233" class="note mid">保存订单</text>
+<text x="814" y="252" class="note mid">回答买家</text>
+<rect x="914" y="176" width="66" height="44" rx="7" class="card green"/>
+<rect x="922" y="190" width="14" height="16" rx="2.5" class="green green-mid"/>
+<rect x="940" y="190" width="14" height="16" rx="2.5" class="green green-mid"/>
+<rect x="958" y="190" width="14" height="16" rx="2.5" class="green green-mid"/>
+<text x="947" y="166" class="item mid green-fill">新加：队列</text>
+<rect x="894" y="280" width="120" height="64" rx="8" class="card green"/>
+<text x="954" y="307.5" class="name mid">新加：线程</text>
+<text x="954" y="326.5" class="note mid">发邮件</text>
+<use href="#i-mail" class="icon gray" transform="translate(1045.2 294) scale(1.4)"/>
+<text x="1062" y="346" class="item mid">邮件</text>
+<text x="1062" y="364" class="item mid">服务</text>
+<path d="M710 228H744" class="line blue-line"/>
+<path d="M880 198H910" class="line green-line"/>
+<path d="M947 220V276" class="line green-line"/>
+<path d="M1014 312H1042" class="line green-line"/>
+<text x="748" y="330" class="name mid">先回答买家，邮件随后再发。</text>
+<rect x="24" y="408" width="1072" height="40" rx="8" class="gray-soft"/>
+<text x="44" y="434" class="name">买家要等</text>
+<text x="286" y="434" class="name">2.3 秒</text>
+<text x="592" y="434" class="name blue-fill">0.3 秒</text>
+<rect x="24" y="456" width="1072" height="40" rx="8" class="gray-soft"/>
+<text x="44" y="482" class="name">邮件什么时候到</text>
+<text x="286" y="482" class="name">在回答之前</text>
+<text x="592" y="482" class="name blue-fill">回答之后几秒</text>
+<rect x="24" y="504" width="1072" height="40" rx="8" class="gray-soft"/>
+<text x="44" y="530" class="name">要多维护什么</text>
+<text x="286" y="530" class="name">没有</text>
+<text x="592" y="530" class="name blue-fill">一个队列、两个后台线程</text>
+</svg>

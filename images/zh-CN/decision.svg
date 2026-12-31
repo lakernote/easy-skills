@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 600" width="1120" height="600" role="img" xml:lang="zh-CN">
+<title>查一个订单，去哪找</title><desc>分支图：先看内存，再看订单表，最后看归档。</desc>
+<defs>
+<marker id="to-blue" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker>
+<marker id="to-green" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker>
+<marker id="to-amber" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b7791f"/></marker>
+<g id="i-cache"><path d="M13 1L4 14h7l-1 9 10-13h-7z"/></g>
+<g id="i-database"><path d="M3 5v14c0 4 18 4 18 0V5"/><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 12c0 4 18 4 18 0"/></g>
+<g id="i-folder"><path d="M2 5h7l2 3h11v12H2z"/></g>
+</defs>
+<style>
+text{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:13px;fill:#1f2937}
+.title{font-size:25px;font-weight:700} .sub{font-size:15px;fill:#4b5563} .head{font-size:17px;font-weight:700} .name{font-size:15px;font-weight:600}
+.item{font-size:13.5px;font-weight:600} .note{fill:#4b5563} .code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;fill:#4b5563} .big{font-size:27px;font-weight:700}
+.white{fill:#fff} .mid{text-anchor:middle} .end{text-anchor:end} .num{font-size:14px;font-weight:700;fill:#fff;text-anchor:middle}
+.card{fill:#fff;stroke-width:1.5} .open{fill:none;stroke-width:2} .wait{fill:#fff;stroke-width:1.5;stroke-dasharray:5 4} .line{fill:none;stroke-width:2.5} .thin{stroke-width:1.6} .later{stroke-dasharray:6 5}
+.icon{fill:#fff;stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round} .badge{stroke:#fff;stroke-width:2} .grid{stroke:#cbd5e1;stroke-width:1.5;fill:none}
+.ink{stroke:#1f2937} .ink-fill{fill:#1f2937} .ink-line{stroke:#1f2937;marker-end:url(#to-ink)}
+.blue{stroke:#2563eb} .blue-soft{fill:#eaf2ff} .blue-mid{fill:#cfe0ff} .blue-fill{fill:#2563eb} .blue-line{stroke:#2563eb;marker-end:url(#to-blue)}
+.green{stroke:#15803d} .green-soft{fill:#e9f8ef} .green-mid{fill:#c6ecd3} .green-fill{fill:#15803d} .green-line{stroke:#15803d;marker-end:url(#to-green)}
+.purple{stroke:#7c3aed} .purple-soft{fill:#f3edff} .purple-mid{fill:#e0d3ff} .purple-fill{fill:#7c3aed} .purple-line{stroke:#7c3aed;marker-end:url(#to-purple)}
+.orange{stroke:#c2410c} .orange-soft{fill:#fff1e8} .orange-mid{fill:#ffd9c2} .orange-fill{fill:#c2410c} .orange-line{stroke:#c2410c;marker-end:url(#to-orange)}
+.amber{stroke:#b7791f} .amber-soft{fill:#fff8e8} .amber-mid{fill:#fde9b8} .amber-fill{fill:#b7791f} .amber-line{stroke:#b7791f;marker-end:url(#to-amber)}
+.gray{stroke:#64748b} .gray-soft{fill:#f1f5f9} .gray-mid{fill:#dbe3ec} .gray-fill{fill:#64748b} .gray-line{stroke:#64748b;marker-end:url(#to-gray)}
+.red{stroke:#dc2626} .red-soft{fill:#fdecec} .red-mid{fill:#f9c8c8} .red-fill{fill:#dc2626} .red-line{stroke:#dc2626;marker-end:url(#to-red)}
+</style>
+<rect width="1120" height="600" fill="#fff"/>
+<text x="24" y="44" class="title">查一个订单，去哪找</text>
+<text x="24" y="72" class="sub">例子：页面要看订单 1042。哪里先找到，就用哪里的。</text>
+<rect x="400" y="96" width="320" height="54" rx="8" class="card blue"/>
+<text x="560" y="128" class="name mid">“给我看订单 1042”</text>
+<path d="M560 190L770 238L560 286L350 238Z" class="card blue"/>
+<text x="560" y="235" class="item mid">5 分钟内有人看过？</text>
+<text x="560" y="255" class="note mid">网页服务器会留着最近看过的</text>
+<path d="M560 320L770 368L560 416L350 368Z" class="card blue"/>
+<text x="560" y="365" class="item mid">下单不到 3 个月？</text>
+<text x="560" y="385" class="note mid">看订单号就知道日期</text>
+<path d="M560 150V186" class="line blue-line"/>
+<path d="M560 286V316" class="line blue-line"/>
+<path d="M560 416V446" class="line blue-line"/>
+<text x="572" y="306" class="item">否</text>
+<text x="572" y="436" class="item">否</text>
+<path d="M770 238H846" class="line green-line"/>
+<path d="M770 368H846" class="line amber-line"/>
+<text x="800" y="228" class="item mid">是</text>
+<text x="800" y="358" class="item mid">是</text>
+<rect x="850" y="200" width="246" height="76" rx="10" class="green-soft green"/>
+<use href="#i-cache" class="icon green" transform="translate(867.2 222) scale(1.4)"/>
+<text x="916" y="233" class="name">内存</text>
+<text x="916" y="254" class="note">在网页服务器里</text>
+<text x="1082" y="233" class="item end green-fill">0.1 毫秒</text>
+<rect x="850" y="330" width="246" height="76" rx="10" class="amber-soft amber"/>
+<use href="#i-database" class="icon amber" transform="translate(867.2 352) scale(1.4)"/>
+<text x="916" y="363" class="name">orders 表</text>
+<text x="916" y="384" class="note">在数据库里</text>
+<text x="1082" y="363" class="item end amber-fill">5 毫秒</text>
+<rect x="400" y="450" width="320" height="76" rx="10" class="amber-soft amber"/>
+<use href="#i-folder" class="icon amber" transform="translate(417.2 472) scale(1.4)"/>
+<text x="466" y="483" class="name">归档</text>
+<text x="466" y="504" class="note">每个月一个文件</text>
+<text x="706" y="483" class="item end amber-fill">2 秒</text>
+<text x="24" y="200" class="name">各占多少</text>
+<text x="24" y="239" class="item">内存</text>
+<text x="270" y="239" class="note end">100 次里 70 次</text>
+<rect x="24" y="246" width="246" height="10" rx="5" class="gray-mid"/>
+<rect x="24" y="246" width="172.2" height="10" rx="5" class="green-fill"/>
+<text x="24" y="291" class="item">orders 表</text>
+<text x="270" y="291" class="note end">100 次里 29 次</text>
+<rect x="24" y="298" width="246" height="10" rx="5" class="gray-mid"/>
+<rect x="24" y="298" width="71.34" height="10" rx="5" class="amber-fill"/>
+<text x="24" y="343" class="item">归档</text>
+<text x="270" y="343" class="note end">100 次里 1 次</text>
+<rect x="24" y="350" width="246" height="10" rx="5" class="gray-mid"/>
+<rect x="24" y="350" width="6" height="10" rx="5" class="amber-fill"/>
+<rect x="24" y="556" width="1072" height="34" rx="8" class="gray-soft"/>
+<text x="560" y="578" class="item mid">不管在哪找到，都会顺手放进内存，下次直接从内存拿。</text>
+</svg>

@@ -1,6 +1,6 @@
 ---
 name: system-blueprint
-description: Write illustrated documentation that explains how a software system works, or design one - from the whole picture down to each flow, with its data, threads, entry points, dependencies, and settings. Use when taking over or onboarding to an existing system, documenting its architecture, tracing how one request or job works end to end, writing a design for a new system, or planning a change, migration, or refactoring of one, including when the document should contain diagrams (接手老系统, 系统设计, 设计方案, 改造方案, 梳理流程). For a picture without a document, use explain-with-diagrams.
+description: Write illustrated documentation that explains how a software system works, or design one - from the whole picture down to each flow, with its data, threads, entry points, dependencies, and settings. Use when taking over or onboarding to an existing system, documenting its architecture, tracing how one request or job works end to end, writing a design for a new system, or planning a change, migration, or refactoring of one, including when the document should contain diagrams (接手老系统, 系统设计, 设计方案, 改造方案, 梳理流程). Draws its pictures with the explain-with-diagrams skill. For a picture without a document, use that one directly.
 license: MIT
 ---
 
@@ -24,8 +24,8 @@ The same documents serve an existing and a new system. Size decides how many fil
 
 | | A small system: one or two flows | A larger one |
 |---|---|---|
-| Files | `README.md` holds everything | `README.md` is the front page; the parts below get a file each |
-| Pictures | An overview and one per flow | An overview and one or two per main flow, plus inside, tables, lifecycle, and threads where they apply |
+| Files | `README.md` holds all the text, `images/` the pictures | `README.md` is the front page; the parts below get a file each |
+| Pictures | An overview and one per main flow | An overview and one or two per main flow, plus inside, tables, lifecycle, and threads where they apply |
 
 A question about one flow gets that flow in full, with just enough overview to place it. Ask only when the answer would change the scope and the material cannot tell you.
 
@@ -69,7 +69,9 @@ Draw first, then write what the picture cannot show. A reader who only looks at 
 | Threads | A thread map. A swimlane if several work at once |
 | Short flow | A small Mermaid sequence, or none |
 
-Use the `explain-with-diagrams` skill for all of them if it is available, and follow it fully: SVG from its templates for main flows, Mermaid for the rest. Keep the same example, names, and flow colors in the whole set. Without that skill, or when the user wants a single file, use Mermaid.
+**The `explain-with-diagrams` skill draws all of them.** Load it before the first picture, without being asked: by name, or by reading `../explain-with-diagrams/SKILL.md` beside this skill's folder. Follow it fully: SVG from its templates for main flows, Mermaid for the rest. The table above has already chosen the types, so do not ask the user about them. Keep the same example, names, and flow colors in the whole set.
+
+If it is not installed, say so once, and offer to install it with `npx skills add lakernote/easy-skills --skill explain-with-diagrams`. Until then, use Mermaid. Use it too when the user asks for everything in one file. A small system whose text fits in one `README.md` still gets its SVG pictures, in `images/` beside it.
 
 ## Write it to be read
 

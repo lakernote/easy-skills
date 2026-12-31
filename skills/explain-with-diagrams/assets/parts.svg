@@ -255,11 +255,11 @@ text{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaH
 <text x="386" y="760" class="head mid purple-fill">Panel</text>
 <rect x="470" y="750" width="150" height="56" rx="14" class="open ink"/>
 <rect x="490" y="735" width="110" height="30" rx="15" class="ink-fill"/>
-<text x="545" y="755.5" class="name mid white">One service</text>
+<text x="545" y="755.5" class="name mid white">The system</text>
 <text x="99" y="826" class="note mid">card</text>
 <text x="250" y="826" class="note mid">who or where</text>
-<text x="386" y="826" class="note mid">one flow inside</text>
-<text x="545" y="826" class="note mid">the service itself</text>
+<text x="386" y="826" class="note mid">one flow or service</text>
+<text x="545" y="826" class="note mid">the border of the system</text>
 <text x="660" y="720" class="head">Lines</text>
 <path d="M660 746H750" class="line blue-line"/>
 <text x="764" y="751" class="note">asks, or hands over</text>
@@ -285,8 +285,8 @@ text{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaH
 <text x="950" y="817" class="num">1</text>
 <circle cx="984" cy="812" r="13" class="badge purple-fill"/>
 <text x="984" y="817" class="num">2</text>
-<text x="1034" y="762" class="note">start at 1</text>
-<text x="1034" y="800" class="note">in each flow</text>
+<text x="1034" y="762" class="note">start at 1,</text>
+<text x="1034" y="800" class="note">per flow</text>
 <text x="24" y="864" class="head">A table with real rows</text>
 <rect x="24" y="878" width="330" height="122" rx="7" class="card amber"/>
 <rect x="24" y="878" width="330" height="32" rx="7" class="amber-mid amber"/>

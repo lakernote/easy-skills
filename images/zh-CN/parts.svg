@@ -1,0 +1,345 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1190" width="1120" height="1190" role="img" xml:lang="zh-CN">
+<title>可以直接复制的零件</title><desc>画图零件总表：使用者、入口、服务、中间件、存储、出口、外部系统、图标、队列、topic、表、时间格子、方框、线、编号和工作条。</desc>
+<defs>
+<marker id="to-ink" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f2937"/></marker>
+<marker id="to-blue" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker>
+<marker id="to-green" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker>
+<marker id="to-purple" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7c3aed"/></marker>
+<g id="i-person"><circle cx="12" cy="7" r="4.5"/><path d="M3 22c0-6 4-8.5 9-8.5s9 2.5 9 8.5z"/></g>
+<g id="i-service"><path d="M3 3h18v8H3zM3 13h18v8H3zM7 7h1M7 17h1M12 7h5M12 17h5"/></g>
+<g id="i-database"><path d="M3 5v14c0 4 18 4 18 0V5"/><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 12c0 4 18 4 18 0"/></g>
+<g id="i-card"><path d="M2 5h20v14H2zM2 10h20M6 15h5"/></g>
+<g id="i-web"><path d="M2 4h20v16H2zM2 9h20M5 6.5h1M8 6.5h1"/></g>
+<g id="i-phone"><path d="M6 1h12v22H6zM10 19.5h4"/></g>
+<g id="i-chat"><path d="M2 4h20v13H11l-5 5v-5H2z"/><path d="M7 9h10M7 13h6"/></g>
+<g id="i-mail"><path d="M2 5h20v14H2zM2 6l10 7 10-7"/></g>
+<g id="i-call"><path d="M6 2l4 5-2 3c1 3 3 5 6 6l3-2 5 4c-1 3-3 4-5 4C9 21 3 14 2 7c0-2 1-4 4-5z"/></g>
+<g id="i-video"><path d="M2 6h14v12H2zM16 10l6-3v10l-6-3z"/></g>
+<g id="i-cart"><path d="M1 3h4l3 12h11l3-9H6"/><circle cx="9" cy="20" r="1.8"/><circle cx="18" cy="20" r="1.8"/></g>
+<g id="i-parcel"><path d="M2 7l10-5 10 5v10l-10 5-10-5zM2 7l10 5 10-5M12 12v10M7 4.5l10 5"/></g>
+<g id="i-worker"><circle cx="12" cy="12" r="3.5"/><circle cx="12" cy="12" r="7"/><path d="M12 1.5V5M12 19v3.5M1.5 12H5M19 12h3.5M4.6 4.6L7 7M17 17l2.4 2.4M4.6 19.4L7 17M17 7l2.4-2.4"/></g>
+<g id="i-queue"><path d="M1 6h22v12H1zM8.3 6v12M15.7 6v12"/></g>
+<g id="i-cache"><path d="M13 1L4 14h7l-1 9 10-13h-7z"/></g>
+<g id="i-search"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></g>
+<g id="i-file"><path d="M4 2h11l5 5v15H4zM15 2v5h5M8 12h8M8 16h8"/></g>
+<g id="i-folder"><path d="M2 5h7l2 3h11v12H2z"/></g>
+<g id="i-chart"><path d="M3 2v20h19M7 18v-5M12 18V7M17 18v-8"/></g>
+<g id="i-clock"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 3"/></g>
+<g id="i-bell"><path d="M5 17c2-2 1-5 2-8 1-6 9-6 10 0 1 3 0 6 2 8zM10 20.5h4"/></g>
+<g id="i-lock"><path d="M4 11h16v11H4zM8 11V7c0-6 8-6 8 0v4M12 15v3"/></g>
+<g id="i-bin"><path d="M4 6h16M9 6V3h6v3M6 6l1 16h10l1-16M10 10v8M14 10v8"/></g>
+<g id="i-robot"><path d="M4 8h16v12H4zM12 8V4M1 12v4M23 12v4M9 16.5h6"/><circle cx="12" cy="3" r="1.3"/><circle cx="9" cy="12.5" r="1.3"/><circle cx="15" cy="12.5" r="1.3"/></g>
+<g id="i-cloud"><path d="M7 19a5 5 0 0 1-.5-10A6.5 6.5 0 0 1 19 10.5 4.3 4.3 0 0 1 18.5 19z"/></g>
+<g id="i-globe"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c-7 6-7 14 0 20M12 2c7 6 7 14 0 20"/></g>
+</defs>
+<style>
+text{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:13px;fill:#1f2937}
+.title{font-size:25px;font-weight:700} .sub{font-size:15px;fill:#4b5563} .head{font-size:17px;font-weight:700} .name{font-size:15px;font-weight:600}
+.item{font-size:13.5px;font-weight:600} .note{fill:#4b5563} .code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;fill:#4b5563} .big{font-size:27px;font-weight:700}
+.white{fill:#fff} .mid{text-anchor:middle} .end{text-anchor:end} .num{font-size:14px;font-weight:700;fill:#fff;text-anchor:middle}
+.card{fill:#fff;stroke-width:1.5} .open{fill:none;stroke-width:2} .wait{fill:#fff;stroke-width:1.5;stroke-dasharray:5 4} .line{fill:none;stroke-width:2.5} .thin{stroke-width:1.6} .later{stroke-dasharray:6 5}
+.icon{fill:#fff;stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round} .badge{stroke:#fff;stroke-width:2} .grid{stroke:#cbd5e1;stroke-width:1.5;fill:none}
+.ink{stroke:#1f2937} .ink-fill{fill:#1f2937} .ink-line{stroke:#1f2937;marker-end:url(#to-ink)}
+.blue{stroke:#2563eb} .blue-soft{fill:#eaf2ff} .blue-mid{fill:#cfe0ff} .blue-fill{fill:#2563eb} .blue-line{stroke:#2563eb;marker-end:url(#to-blue)}
+.green{stroke:#15803d} .green-soft{fill:#e9f8ef} .green-mid{fill:#c6ecd3} .green-fill{fill:#15803d} .green-line{stroke:#15803d;marker-end:url(#to-green)}
+.purple{stroke:#7c3aed} .purple-soft{fill:#f3edff} .purple-mid{fill:#e0d3ff} .purple-fill{fill:#7c3aed} .purple-line{stroke:#7c3aed;marker-end:url(#to-purple)}
+.orange{stroke:#c2410c} .orange-soft{fill:#fff1e8} .orange-mid{fill:#ffd9c2} .orange-fill{fill:#c2410c} .orange-line{stroke:#c2410c;marker-end:url(#to-orange)}
+.amber{stroke:#b7791f} .amber-soft{fill:#fff8e8} .amber-mid{fill:#fde9b8} .amber-fill{fill:#b7791f} .amber-line{stroke:#b7791f;marker-end:url(#to-amber)}
+.gray{stroke:#64748b} .gray-soft{fill:#f1f5f9} .gray-mid{fill:#dbe3ec} .gray-fill{fill:#64748b} .gray-line{stroke:#64748b;marker-end:url(#to-gray)}
+.red{stroke:#dc2626} .red-soft{fill:#fdecec} .red-mid{fill:#f9c8c8} .red-fill{fill:#dc2626} .red-line{stroke:#dc2626;marker-end:url(#to-red)}
+</style>
+<rect width="1120" height="1190" fill="#fff"/>
+<text x="24" y="44" class="title">可以直接复制的零件</text>
+<text x="24" y="72" class="sub">复制一个，挪到位置上，改掉文字。</text>
+<text x="24" y="112" class="head">颜色：一条流程一种，或一类东西一种</text>
+<rect x="24" y="126" width="144" height="54" rx="10" class="blue-soft blue"/>
+<text x="96" y="149" class="item mid blue-fill">蓝 blue</text>
+<text x="96" y="168" class="note mid">第一条流程</text>
+<rect x="178" y="126" width="144" height="54" rx="10" class="green-soft green"/>
+<text x="250" y="149" class="item mid green-fill">绿 green</text>
+<text x="250" y="168" class="note mid">第二条流程</text>
+<rect x="332" y="126" width="144" height="54" rx="10" class="purple-soft purple"/>
+<text x="404" y="149" class="item mid purple-fill">紫 purple</text>
+<text x="404" y="168" class="note mid">第三条流程</text>
+<rect x="486" y="126" width="144" height="54" rx="10" class="orange-soft orange"/>
+<text x="558" y="149" class="item mid orange-fill">橙 orange</text>
+<text x="558" y="168" class="note mid">第四条流程</text>
+<rect x="640" y="126" width="144" height="54" rx="10" class="amber-soft amber"/>
+<text x="712" y="149" class="item mid amber-fill">琥珀 amber</text>
+<text x="712" y="168" class="note mid">存数据的</text>
+<rect x="794" y="126" width="144" height="54" rx="10" class="gray-soft gray"/>
+<text x="866" y="149" class="item mid gray-fill">灰 gray</text>
+<text x="866" y="168" class="note mid">外部系统</text>
+<rect x="948" y="126" width="144" height="54" rx="10" class="red-soft red"/>
+<text x="1020" y="149" class="item mid red-fill">红 red</text>
+<text x="1020" y="168" class="note mid">只用来画失败</text>
+<text x="24" y="220" class="head">部件种类：形状说明它是什么，颜色说明哪条流程在用</text>
+<rect x="24" y="234" width="140" height="84" rx="12" class="blue-soft"/>
+<use href="#i-person" class="icon blue" transform="translate(77.2 245) scale(1.4)"/>
+<text x="94" y="304" class="name mid">买家</text>
+<text x="94" y="338" class="name mid">谁在用</text>
+<text x="94" y="357" class="note mid">顶部的色块</text>
+<path d="M179 284H319" class="open ink"/>
+<rect x="192.5" y="270" width="113" height="28" rx="5" class="blue-fill"/>
+<text x="249" y="288.5" class="code mid white">POST /orders</text>
+<text x="249" y="338" class="name mid">入口</text>
+<text x="249" y="357" class="note mid">实心，压在边框上</text>
+<rect x="334" y="234" width="140" height="84" rx="10" class="blue-soft blue"/>
+<use href="#i-service" class="icon blue" transform="translate(351.2 245) scale(0.9)"/>
+<text x="380" y="262" class="head blue-fill">买</text>
+<text x="460" y="261" class="code end"></text>
+<rect x="346" y="274" width="116" height="32" rx="6" class="card blue"/>
+<text x="404" y="295" class="code mid">order-service</text>
+<text x="404" y="338" class="name mid">服务</text>
+<text x="404" y="357" class="note mid">面板，里面是步骤</text>
+<rect x="489" y="234" width="140" height="84" rx="8" class="card ink"/>
+<text x="559" y="257" class="item mid">待打包订单</text>
+<rect x="511" y="266" width="16" height="18" rx="2.5" class="blue blue-mid"/>
+<rect x="531" y="266" width="16" height="18" rx="2.5" class="blue blue-mid"/>
+<rect x="551" y="266" width="16" height="18" rx="2.5" class="blue blue-mid"/>
+<rect x="571" y="266" width="16" height="18" rx="2.5" class="blue blue-mid"/>
+<rect x="591" y="266" width="16" height="18" rx="2.5" class="blue blue-fill"/>
+<text x="559" y="306" class="note mid">队列</text>
+<text x="559" y="338" class="name mid">中间件</text>
+<text x="559" y="357" class="note mid">深色边框</text>
+<rect x="644" y="234" width="140" height="84" rx="10" class="amber-soft amber"/>
+<use href="#i-database" class="icon amber" transform="translate(653.2 258) scale(1.4)"/>
+<text x="694" y="273" class="item">网店数据</text>
+<text x="694" y="292" class="note">SQL</text>
+<text x="714" y="338" class="name mid">存储</text>
+<text x="714" y="357" class="note mid">琥珀 amber</text>
+<path d="M799 284H939" class="open ink"/>
+<rect x="809" y="270" width="120" height="28" rx="5" class="card blue"/>
+<text x="869" y="288.5" class="code mid blue-fill">POST /charges</text>
+<text x="869" y="338" class="name mid">出口</text>
+<text x="869" y="357" class="note mid">白色，压在边框上</text>
+<rect x="954" y="234" width="140" height="84" rx="10" class="gray-soft gray"/>
+<use href="#i-card" class="icon gray" transform="translate(963.2 258) scale(1.4)"/>
+<text x="1004" y="272" class="item">支付</text>
+<text x="1004" y="290" class="item">公司</text>
+<text x="1024" y="338" class="name mid">外部系统</text>
+<text x="1024" y="357" class="note mid">灰 gray</text>
+<text x="24" y="400" class="head">图标：&lt;use href="#i-name" class="icon blue" transform="translate(x y) scale(1.6)"/&gt;</text>
+<use href="#i-person" class="icon ink" transform="translate(46.8 418) scale(1.6)"/>
+<text x="66" y="476" class="note mid">person</text>
+<use href="#i-web" class="icon ink" transform="translate(128.8 418) scale(1.6)"/>
+<text x="148" y="476" class="note mid">web</text>
+<use href="#i-phone" class="icon ink" transform="translate(210.8 418) scale(1.6)"/>
+<text x="230" y="476" class="note mid">phone</text>
+<use href="#i-chat" class="icon ink" transform="translate(292.8 418) scale(1.6)"/>
+<text x="312" y="476" class="note mid">chat</text>
+<use href="#i-mail" class="icon ink" transform="translate(374.8 418) scale(1.6)"/>
+<text x="394" y="476" class="note mid">mail</text>
+<use href="#i-call" class="icon ink" transform="translate(456.8 418) scale(1.6)"/>
+<text x="476" y="476" class="note mid">call</text>
+<use href="#i-video" class="icon ink" transform="translate(538.8 418) scale(1.6)"/>
+<text x="558" y="476" class="note mid">video</text>
+<use href="#i-card" class="icon ink" transform="translate(620.8 418) scale(1.6)"/>
+<text x="640" y="476" class="note mid">card</text>
+<use href="#i-cart" class="icon ink" transform="translate(702.8 418) scale(1.6)"/>
+<text x="722" y="476" class="note mid">cart</text>
+<use href="#i-parcel" class="icon ink" transform="translate(784.8 418) scale(1.6)"/>
+<text x="804" y="476" class="note mid">parcel</text>
+<use href="#i-service" class="icon ink" transform="translate(866.8 418) scale(1.6)"/>
+<text x="886" y="476" class="note mid">service</text>
+<use href="#i-worker" class="icon ink" transform="translate(948.8 418) scale(1.6)"/>
+<text x="968" y="476" class="note mid">worker</text>
+<use href="#i-queue" class="icon ink" transform="translate(1030.8 418) scale(1.6)"/>
+<text x="1050" y="476" class="note mid">queue</text>
+<use href="#i-database" class="icon ink" transform="translate(46.8 496) scale(1.6)"/>
+<text x="66" y="554" class="note mid">database</text>
+<use href="#i-cache" class="icon ink" transform="translate(128.8 496) scale(1.6)"/>
+<text x="148" y="554" class="note mid">cache</text>
+<use href="#i-search" class="icon ink" transform="translate(210.8 496) scale(1.6)"/>
+<text x="230" y="554" class="note mid">search</text>
+<use href="#i-file" class="icon ink" transform="translate(292.8 496) scale(1.6)"/>
+<text x="312" y="554" class="note mid">file</text>
+<use href="#i-folder" class="icon ink" transform="translate(374.8 496) scale(1.6)"/>
+<text x="394" y="554" class="note mid">folder</text>
+<use href="#i-chart" class="icon ink" transform="translate(456.8 496) scale(1.6)"/>
+<text x="476" y="554" class="note mid">chart</text>
+<use href="#i-clock" class="icon ink" transform="translate(538.8 496) scale(1.6)"/>
+<text x="558" y="554" class="note mid">clock</text>
+<use href="#i-bell" class="icon ink" transform="translate(620.8 496) scale(1.6)"/>
+<text x="640" y="554" class="note mid">bell</text>
+<use href="#i-lock" class="icon ink" transform="translate(702.8 496) scale(1.6)"/>
+<text x="722" y="554" class="note mid">lock</text>
+<use href="#i-bin" class="icon ink" transform="translate(784.8 496) scale(1.6)"/>
+<text x="804" y="554" class="note mid">bin</text>
+<use href="#i-robot" class="icon ink" transform="translate(866.8 496) scale(1.6)"/>
+<text x="886" y="554" class="note mid">robot</text>
+<use href="#i-cloud" class="icon ink" transform="translate(948.8 496) scale(1.6)"/>
+<text x="968" y="554" class="note mid">cloud</text>
+<use href="#i-globe" class="icon ink" transform="translate(1030.8 496) scale(1.6)"/>
+<text x="1050" y="554" class="note mid">globe</text>
+<text x="24" y="594" class="head">队列</text>
+<rect x="24" y="608" width="150" height="44" rx="8" class="card ink"/>
+<rect x="36" y="621" width="17" height="18" rx="2.5" class="blue blue-mid"/>
+<rect x="57" y="621" width="17" height="18" rx="2.5" class="blue blue-mid"/>
+<rect x="78" y="621" width="17" height="18" rx="2.5" class="blue blue-mid"/>
+<rect x="99" y="621" width="17" height="18" rx="2.5" class="blue blue-mid"/>
+<rect x="120" y="621" width="17" height="18" rx="2.5" class="blue blue-mid"/>
+<rect x="141" y="621" width="17" height="18" rx="2.5" class="blue blue-fill"/>
+<text x="214" y="594" class="head">带分区的 topic</text>
+<text x="214" y="622" class="code">p0</text>
+<rect x="238" y="609" width="20" height="18" rx="2.5" class="green green-mid"/>
+<rect x="261" y="609" width="20" height="18" rx="2.5" class="green green-mid"/>
+<rect x="284" y="609" width="20" height="18" rx="2.5" class="green green-mid"/>
+<rect x="307" y="609" width="20" height="18" rx="2.5" class="green green-mid"/>
+<rect x="330" y="609" width="20" height="18" rx="2.5" class="green green-mid"/>
+<rect x="353" y="609" width="20" height="18" rx="2.5" class="green green-mid"/>
+<rect x="376" y="609" width="20" height="18" rx="2.5" class="green green-mid"/>
+<rect x="399" y="609" width="20" height="18" rx="2.5" class="green green-fill"/>
+<text x="214" y="646" class="code">p1</text>
+<rect x="238" y="633" width="20" height="18" rx="2.5" class="green green-mid"/>
+<rect x="261" y="633" width="20" height="18" rx="2.5" class="green green-mid"/>
+<rect x="284" y="633" width="20" height="18" rx="2.5" class="green green-mid"/>
+<rect x="307" y="633" width="20" height="18" rx="2.5" class="green green-mid"/>
+<rect x="330" y="633" width="20" height="18" rx="2.5" class="green green-fill"/>
+<rect x="353" y="633" width="20" height="18" rx="2.5" class="green green-mid"/>
+<rect x="376" y="633" width="20" height="18" rx="2.5" class="green green-mid"/>
+<rect x="399" y="633" width="20" height="18" rx="2.5" class="green green-mid"/>
+<text x="214" y="670" class="code">p2</text>
+<rect x="238" y="657" width="20" height="18" rx="2.5" class="green green-mid"/>
+<rect x="261" y="657" width="20" height="18" rx="2.5" class="green green-mid"/>
+<rect x="284" y="657" width="20" height="18" rx="2.5" class="green green-mid"/>
+<rect x="307" y="657" width="20" height="18" rx="2.5" class="green green-mid"/>
+<rect x="330" y="657" width="20" height="18" rx="2.5" class="green green-mid"/>
+<rect x="353" y="657" width="20" height="18" rx="2.5" class="green green-mid"/>
+<rect x="376" y="657" width="20" height="18" rx="2.5" class="green green-fill"/>
+<rect x="399" y="657" width="20" height="18" rx="2.5" class="green green-mid"/>
+<text x="464" y="594" class="head">按分钟分的格子</text>
+<rect x="464" y="608" width="68" height="66" rx="7" class="amber-soft amber"/>
+<text x="498" y="626" class="item mid">10:00</text>
+<rect x="472" y="636" width="14" height="12" rx="2.5" class="amber amber-mid"/>
+<rect x="491" y="636" width="14" height="12" rx="2.5" class="amber amber-mid"/>
+<rect x="510" y="636" width="14" height="12" rx="2.5" class="amber amber-mid"/>
+<rect x="472" y="653" width="14" height="12" rx="2.5" class="amber amber-mid"/>
+<rect x="491" y="653" width="14" height="12" rx="2.5" class="amber amber-mid"/>
+<rect x="510" y="653" width="14" height="12" rx="2.5" class="amber amber-mid"/>
+<rect x="540" y="608" width="68" height="66" rx="7" class="amber-soft amber"/>
+<text x="574" y="626" class="item mid">10:01</text>
+<rect x="548" y="636" width="14" height="12" rx="2.5" class="amber amber-mid"/>
+<rect x="567" y="636" width="14" height="12" rx="2.5" class="amber amber-mid"/>
+<rect x="586" y="636" width="14" height="12" rx="2.5" class="amber amber-mid"/>
+<rect x="548" y="653" width="14" height="12" rx="2.5" class="amber amber-mid"/>
+<rect x="616" y="608" width="68" height="66" rx="7" class="amber-soft amber"/>
+<text x="650" y="626" class="item mid">10:02</text>
+<rect x="624" y="636" width="14" height="12" rx="2.5" class="amber amber-mid"/>
+<rect x="643" y="636" width="14" height="12" rx="2.5" class="amber amber-mid"/>
+<rect x="662" y="636" width="14" height="12" rx="2.5" class="amber amber-mid"/>
+<rect x="624" y="653" width="14" height="12" rx="2.5" class="amber amber-mid"/>
+<rect x="643" y="653" width="14" height="12" rx="2.5" class="amber amber-mid"/>
+<text x="730" y="594" class="head">多份副本</text>
+<rect x="730" y="608" width="54" height="48" rx="7" class="card purple"/>
+<use href="#i-service" class="icon purple" transform="translate(745 620) scale(1)"/>
+<rect x="792" y="608" width="54" height="48" rx="7" class="card purple"/>
+<use href="#i-service" class="icon purple" transform="translate(807 620) scale(1)"/>
+<rect x="854" y="608" width="54" height="48" rx="7" class="card purple"/>
+<use href="#i-service" class="icon purple" transform="translate(869 620) scale(1)"/>
+<text x="940" y="594" class="head">索引 → ID → 行</text>
+<rect x="940" y="608" width="60" height="26" rx="5" class="card amber"/>
+<text x="970" y="626" class="item mid">台灯</text>
+<path d="M1002 621H1024" class="line thin ink-line"/>
+<rect x="1028" y="613" width="17" height="17" rx="2.5" class="amber amber-mid"/>
+<rect x="1049" y="613" width="17" height="17" rx="2.5" class="amber amber-mid"/>
+<rect x="1070" y="613" width="17" height="17" rx="2.5" class="amber amber-mid"/>
+<text x="24" y="720" class="head">方框</text>
+<rect x="24" y="734" width="150" height="72" rx="8" class="card blue"/>
+<text x="99" y="756" class="name mid">大白话名字</text>
+<text x="99" y="775" class="code mid">CodeName</text>
+<text x="99" y="794" class="note mid">做什么</text>
+<rect x="190" y="734" width="120" height="72" rx="12" class="green-soft"/>
+<text x="250" y="758" class="name mid green-fill">色块</text>
+<rect x="326" y="734" width="120" height="72" rx="10" class="purple-soft purple"/>
+<text x="386" y="760" class="head mid purple-fill">面板</text>
+<rect x="470" y="750" width="150" height="56" rx="14" class="open ink"/>
+<rect x="490" y="735" width="110" height="30" rx="15" class="ink-fill"/>
+<text x="545" y="755.5" class="name mid white">系统</text>
+<text x="99" y="826" class="note mid">卡片</text>
+<text x="250" y="826" class="note mid">谁，或在哪</text>
+<text x="386" y="826" class="note mid">一条流程或一个服务</text>
+<text x="545" y="826" class="note mid">系统的边界</text>
+<text x="660" y="720" class="head">线</text>
+<path d="M660 746H750" class="line blue-line"/>
+<text x="764" y="751" class="note">请求，或交出去</text>
+<path d="M660 768H750" class="line thin later blue-line"/>
+<text x="764" y="773" class="note">回答</text>
+<path d="M660 790H750" class="line later blue-line"/>
+<text x="764" y="795" class="note">稍后才发生</text>
+<path d="M660 812H750" class="line thin ink-line"/>
+<text x="764" y="817" class="note">使用</text>
+<text x="930" y="720" class="head">编号</text>
+<path d="M930 752H1026" class="line blue-line"/>
+<circle cx="950" cy="752" r="13" class="badge blue-fill"/>
+<text x="950" y="757" class="num">1</text>
+<circle cx="984" cy="752" r="13" class="badge blue-fill"/>
+<text x="984" y="757" class="num">2</text>
+<path d="M930 782H1026" class="line green-line"/>
+<circle cx="950" cy="782" r="13" class="badge green-fill"/>
+<text x="950" y="787" class="num">1</text>
+<circle cx="984" cy="782" r="13" class="badge green-fill"/>
+<text x="984" y="787" class="num">2</text>
+<path d="M930 812H1026" class="line purple-line"/>
+<circle cx="950" cy="812" r="13" class="badge purple-fill"/>
+<text x="950" y="817" class="num">1</text>
+<circle cx="984" cy="812" r="13" class="badge purple-fill"/>
+<text x="984" y="817" class="num">2</text>
+<text x="1034" y="762" class="note">每条流程</text>
+<text x="1034" y="800" class="note">都从 1 开始</text>
+<text x="24" y="864" class="head">放真实数据的表</text>
+<rect x="24" y="878" width="330" height="122" rx="7" class="card amber"/>
+<rect x="24" y="878" width="330" height="32" rx="7" class="amber-mid amber"/>
+<text x="36" y="899" class="item">orders</text>
+<text x="342" y="899" class="note end">一个订单一行</text>
+<text x="40" y="928" class="note">id</text>
+<text x="144" y="928" class="note">买家</text>
+<text x="244" y="928" class="note">状态</text>
+<path d="M32 936H346" class="grid"/>
+<text x="40" y="955" class="item">1041</text>
+<text x="144" y="955" class="item">3</text>
+<text x="244" y="955" class="item">SENT</text>
+<path d="M32 964H346" class="grid"/>
+<rect x="34" y="968" width="58" height="21" rx="5" class="blue-mid"/>
+<text x="40" y="983" class="item">1042</text>
+<text x="144" y="983" class="item">7</text>
+<text x="244" y="983" class="item">PAID</text>
+<text x="400" y="864" class="head">时序图里的时间</text>
+<path d="M416 882V1000" class="grid"/>
+<rect x="408" y="888" width="16" height="32" rx="4" class="blue-fill"/>
+<rect x="408" y="924" width="16" height="38" rx="4" class="wait blue"/>
+<rect x="408" y="966" width="16" height="28" rx="4" class="blue-fill"/>
+<text x="436" y="909" class="note">在干活</text>
+<text x="436" y="948" class="note">在等</text>
+<text x="436" y="985" class="note">又在干活</text>
+<text x="600" y="864" class="head">泳道图里的时间</text>
+<rect x="600" y="888" width="130" height="40" rx="6" class="blue-mid blue"/>
+<text x="665" y="913" class="item mid">在干活</text>
+<rect x="734" y="888" width="110" height="40" rx="6" class="wait blue"/>
+<text x="789" y="913" class="note mid">在等</text>
+<text x="890" y="864" class="head">占比</text>
+<text x="890" y="898" class="item">内存</text>
+<text x="1096" y="898" class="note end">100 次里 70 次</text>
+<rect x="890" y="906" width="206" height="10" rx="5" class="gray-mid"/>
+<rect x="890" y="906" width="144.2" height="10" rx="5" class="green-fill"/>
+<text x="600" y="964" class="head">流程图例</text>
+<rect x="600" y="982" width="26" height="8" rx="4" class="blue-fill"/>
+<text x="634" y="992" class="name blue-fill">买</text>
+<rect x="691.7" y="982" width="26" height="8" rx="4" class="green-fill"/>
+<text x="725.7" y="992" class="name green-fill">找</text>
+<text x="890" y="964" class="head">工作条图例</text>
+<rect x="890" y="978" width="22" height="16" rx="4" class="blue-fill"/>
+<text x="918" y="991" class="item">在干活</text>
+<rect x="990" y="978" width="22" height="16" rx="4" class="wait blue"/>
+<text x="1018" y="991" class="item">在等</text>
+<text x="24" y="1050" class="head">文字，从大到小</text>
+<text x="24" y="1088" class="title">标题 25</text>
+<text x="170" y="1088" class="head">分块 17</text>
+<text x="270" y="1088" class="name">名字 15</text>
+<text x="370" y="1088" class="item">条目 13.5</text>
+<text x="470" y="1088" class="note">说明 13</text>
+<text x="560" y="1088" class="code">code_name 12</text>
+<text x="690" y="1088" class="big blue-fill">900</text>
+<text x="24" y="1132" class="head">按这个顺序画</text>
+<text x="24" y="1156" class="note">先色块和边框，再面板、卡片，然后是线，最后是编号。方框画在线后面，会把线盖住。</text>
+</svg>

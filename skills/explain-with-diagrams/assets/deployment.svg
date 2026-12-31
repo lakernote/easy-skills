@@ -88,6 +88,7 @@ text{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaH
 <path d="M620 174V218H702V294" class="line blue-line"/>
 <path d="M528 506H588" class="line amber-line"/>
 <path d="M680 416V440H510V464" class="line later blue-line"/>
+<text x="626" y="434" class="item mid">writes</text>
 <circle cx="350" cy="146" r="13" class="badge blue-fill"/>
 <text x="350" y="151" class="num">1</text>
 <circle cx="154" cy="250" r="13" class="badge blue-fill"/>

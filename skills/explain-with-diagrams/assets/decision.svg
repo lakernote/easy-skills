@@ -54,11 +54,11 @@ text{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaH
 <text x="916" y="363" class="name">orders table</text>
 <text x="916" y="384" class="note">in the database</text>
 <text x="1082" y="363" class="item end amber-fill">5 ms</text>
-<rect x="400" y="450" width="320" height="76" rx="10" class="gray-soft gray"/>
-<use href="#i-folder" class="icon gray" transform="translate(417.2 472) scale(1.4)"/>
+<rect x="400" y="450" width="320" height="76" rx="10" class="amber-soft amber"/>
+<use href="#i-folder" class="icon amber" transform="translate(417.2 472) scale(1.4)"/>
 <text x="466" y="483" class="name">Archive</text>
 <text x="466" y="504" class="note">one file for each month</text>
-<text x="706" y="483" class="item end gray-fill">2 seconds</text>
+<text x="706" y="483" class="item end amber-fill">2 seconds</text>
 <text x="24" y="200" class="name">How often it happens</text>
 <text x="24" y="239" class="item">Memory</text>
 <text x="270" y="239" class="note end">70 of 100</text>
@@ -71,7 +71,7 @@ text{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaH
 <text x="24" y="343" class="item">Archive</text>
 <text x="270" y="343" class="note end">1 of 100</text>
 <rect x="24" y="350" width="246" height="10" rx="5" class="gray-mid"/>
-<rect x="24" y="350" width="6" height="10" rx="5" class="gray-fill"/>
+<rect x="24" y="350" width="6" height="10" rx="5" class="amber-fill"/>
 <rect x="24" y="556" width="1072" height="34" rx="8" class="gray-soft"/>
 <text x="560" y="578" class="item mid">Every answer is put into memory on the way back, so the next page gets it from there.</text>
 </svg>

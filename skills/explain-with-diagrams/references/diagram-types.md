@@ -55,6 +55,8 @@ Start from `assets/sequence.svg` for a main flow:
 4. **What happens inside one participant** gets a small card or a grid of cells on its line, for example the 8 rows that are written.
 5. **When the answer goes out** is easy to see, and so is what continues after it.
 
+Draw the head of each participant as its kind: a queue with a dark border, storage in amber, an outside system in gray, our own parts in the color of the flow.
+
 Use 4 to 6 participants and up to about 12 messages. When it runs longer, split it where work is handed over, such as at a queue.
 
 For a side flow, use Mermaid:

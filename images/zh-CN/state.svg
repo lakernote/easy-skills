@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 460" width="1120" height="460" role="img" xml:lang="zh-CN">
+<title>订单有哪些状态</title><desc>订单状态图：蓝色是正常路径，灰色是岔路。</desc>
+<defs>
+<marker id="to-blue" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker>
+<marker id="to-gray" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker>
+</defs>
+<style>
+text{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:13px;fill:#1f2937}
+.title{font-size:25px;font-weight:700} .sub{font-size:15px;fill:#4b5563} .head{font-size:17px;font-weight:700} .name{font-size:15px;font-weight:600}
+.item{font-size:13.5px;font-weight:600} .note{fill:#4b5563} .code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;fill:#4b5563} .big{font-size:27px;font-weight:700}
+.white{fill:#fff} .mid{text-anchor:middle} .end{text-anchor:end} .num{font-size:14px;font-weight:700;fill:#fff;text-anchor:middle}
+.card{fill:#fff;stroke-width:1.5} .open{fill:none;stroke-width:2} .wait{fill:#fff;stroke-width:1.5;stroke-dasharray:5 4} .line{fill:none;stroke-width:2.5} .thin{stroke-width:1.6} .later{stroke-dasharray:6 5}
+.icon{fill:#fff;stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round} .badge{stroke:#fff;stroke-width:2} .grid{stroke:#cbd5e1;stroke-width:1.5;fill:none}
+.ink{stroke:#1f2937} .ink-fill{fill:#1f2937} .ink-line{stroke:#1f2937;marker-end:url(#to-ink)}
+.blue{stroke:#2563eb} .blue-soft{fill:#eaf2ff} .blue-mid{fill:#cfe0ff} .blue-fill{fill:#2563eb} .blue-line{stroke:#2563eb;marker-end:url(#to-blue)}
+.green{stroke:#15803d} .green-soft{fill:#e9f8ef} .green-mid{fill:#c6ecd3} .green-fill{fill:#15803d} .green-line{stroke:#15803d;marker-end:url(#to-green)}
+.purple{stroke:#7c3aed} .purple-soft{fill:#f3edff} .purple-mid{fill:#e0d3ff} .purple-fill{fill:#7c3aed} .purple-line{stroke:#7c3aed;marker-end:url(#to-purple)}
+.orange{stroke:#c2410c} .orange-soft{fill:#fff1e8} .orange-mid{fill:#ffd9c2} .orange-fill{fill:#c2410c} .orange-line{stroke:#c2410c;marker-end:url(#to-orange)}
+.amber{stroke:#b7791f} .amber-soft{fill:#fff8e8} .amber-mid{fill:#fde9b8} .amber-fill{fill:#b7791f} .amber-line{stroke:#b7791f;marker-end:url(#to-amber)}
+.gray{stroke:#64748b} .gray-soft{fill:#f1f5f9} .gray-mid{fill:#dbe3ec} .gray-fill{fill:#64748b} .gray-line{stroke:#64748b;marker-end:url(#to-gray)}
+.red{stroke:#dc2626} .red-soft{fill:#fdecec} .red-mid{fill:#f9c8c8} .red-fill{fill:#dc2626} .red-line{stroke:#dc2626;marker-end:url(#to-red)}
+</style>
+<rect width="1120" height="460" fill="#fff"/>
+<text x="24" y="44" class="title">订单有哪些状态</text>
+<text x="24" y="72" class="sub">正常订单沿着粗线走。线上的字说明为什么会变。</text>
+<circle cx="40" cy="176" r="9" class="ink-fill"/>
+<rect x="110" y="140" width="160" height="72" rx="36" class="card blue"/>
+<text x="190" y="173" class="name mid">NEW</text>
+<text x="190" y="193" class="note mid">购物车存好了</text>
+<rect x="380" y="140" width="160" height="72" rx="36" class="card blue"/>
+<text x="460" y="173" class="name mid">PAID</text>
+<text x="460" y="193" class="note mid">钱到了</text>
+<rect x="650" y="140" width="160" height="72" rx="36" class="card blue"/>
+<text x="730" y="173" class="name mid">SENT</text>
+<text x="730" y="193" class="note mid">快递拿走了</text>
+<rect x="916" y="140" width="160" height="72" rx="36" class="green-mid green"/>
+<text x="996" y="173" class="name mid">DONE</text>
+<text x="996" y="193" class="note mid">到此结束</text>
+<path d="M52 176H106" class="line blue-line" style="stroke-width:4"/>
+<path d="M270 176H376" class="line blue-line" style="stroke-width:4"/>
+<path d="M540 176H646" class="line blue-line" style="stroke-width:4"/>
+<path d="M810 176H912" class="line blue-line" style="stroke-width:4"/>
+<text x="323" y="162" class="item mid">付款</text>
+<text x="593" y="162" class="item mid">打包好</text>
+<text x="861" y="162" class="item mid">送到</text>
+<rect x="110" y="316" width="160" height="72" rx="36" class="gray-mid gray"/>
+<text x="190" y="349" class="name mid">EXPIRED</text>
+<text x="190" y="369" class="note mid">到此结束</text>
+<rect x="380" y="316" width="160" height="72" rx="36" class="card gray"/>
+<text x="460" y="349" class="name mid">CANCELED</text>
+<text x="460" y="369" class="note mid">正在退钱</text>
+<rect x="650" y="316" width="160" height="72" rx="36" class="card gray"/>
+<text x="730" y="349" class="name mid">RETURNED</text>
+<text x="730" y="369" class="note mid">灯正寄回来</text>
+<rect x="916" y="316" width="160" height="72" rx="36" class="gray-mid gray"/>
+<text x="996" y="349" class="name mid">REFUNDED</text>
+<text x="996" y="369" class="note mid">到此结束</text>
+<path d="M190 212V312" class="line thin gray-line"/>
+<path d="M460 212V312" class="line thin gray-line"/>
+<path d="M730 212V312" class="line thin gray-line"/>
+<text x="202" y="268" class="note">30 分钟没付款</text>
+<text x="472" y="268" class="note">买家取消</text>
+<text x="742" y="268" class="note">30 天内退货</text>
+<path d="M810 352H912" class="line thin gray-line"/>
+<text x="861" y="340" class="note mid">验货通过</text>
+<path d="M460 388V424H996V392" class="line thin gray-line"/>
+<text x="728" y="416" class="note mid">钱已退</text>
+</svg>

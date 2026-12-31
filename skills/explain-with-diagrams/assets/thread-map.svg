@@ -67,7 +67,7 @@ text{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaH
 <rect x="772" y="234" width="112" height="56" rx="8" class="card purple"/>
 <text x="828" y="257.5" class="name mid">Web thread</text>
 <text x="828" y="276.5" class="note mid">1 of 200</text>
-<rect x="912" y="240" width="66" height="44" rx="7" class="card purple"/>
+<rect x="912" y="240" width="66" height="44" rx="7" class="card ink"/>
 <rect x="920" y="254" width="14" height="16" rx="2.5" class="purple purple-mid"/>
 <rect x="938" y="254" width="14" height="16" rx="2.5" class="purple purple-mid"/>
 <rect x="956" y="254" width="14" height="16" rx="2.5" class="purple purple-mid"/>

@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 640" width="1120" height="640" role="img" xml:lang="zh-CN">
+<title>网店跑在哪</title><desc>示例网店的部署图：两个机房，有负载均衡、网页服务器、后台程序和数据库。</desc>
+<defs>
+<marker id="to-blue" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker>
+<marker id="to-purple" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7c3aed"/></marker>
+<marker id="to-amber" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b7791f"/></marker>
+<g id="i-person"><circle cx="12" cy="7" r="4.5"/><path d="M3 22c0-6 4-8.5 9-8.5s9 2.5 9 8.5z"/></g>
+<g id="i-service"><path d="M3 3h18v8H3zM3 13h18v8H3zM7 7h1M7 17h1M12 7h5M12 17h5"/></g>
+<g id="i-worker"><circle cx="12" cy="12" r="3.5"/><circle cx="12" cy="12" r="7"/><path d="M12 1.5V5M12 19v3.5M1.5 12H5M19 12h3.5M4.6 4.6L7 7M17 17l2.4 2.4M4.6 19.4L7 17M17 7l2.4-2.4"/></g>
+<g id="i-database"><path d="M3 5v14c0 4 18 4 18 0V5"/><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 12c0 4 18 4 18 0"/></g>
+</defs>
+<style>
+text{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:13px;fill:#1f2937}
+.title{font-size:25px;font-weight:700} .sub{font-size:15px;fill:#4b5563} .head{font-size:17px;font-weight:700} .name{font-size:15px;font-weight:600}
+.item{font-size:13.5px;font-weight:600} .note{fill:#4b5563} .code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;fill:#4b5563} .big{font-size:27px;font-weight:700}
+.white{fill:#fff} .mid{text-anchor:middle} .end{text-anchor:end} .num{font-size:14px;font-weight:700;fill:#fff;text-anchor:middle}
+.card{fill:#fff;stroke-width:1.5} .open{fill:none;stroke-width:2} .wait{fill:#fff;stroke-width:1.5;stroke-dasharray:5 4} .line{fill:none;stroke-width:2.5} .thin{stroke-width:1.6} .later{stroke-dasharray:6 5}
+.icon{fill:#fff;stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round} .badge{stroke:#fff;stroke-width:2} .grid{stroke:#cbd5e1;stroke-width:1.5;fill:none}
+.ink{stroke:#1f2937} .ink-fill{fill:#1f2937} .ink-line{stroke:#1f2937;marker-end:url(#to-ink)}
+.blue{stroke:#2563eb} .blue-soft{fill:#eaf2ff} .blue-mid{fill:#cfe0ff} .blue-fill{fill:#2563eb} .blue-line{stroke:#2563eb;marker-end:url(#to-blue)}
+.green{stroke:#15803d} .green-soft{fill:#e9f8ef} .green-mid{fill:#c6ecd3} .green-fill{fill:#15803d} .green-line{stroke:#15803d;marker-end:url(#to-green)}
+.purple{stroke:#7c3aed} .purple-soft{fill:#f3edff} .purple-mid{fill:#e0d3ff} .purple-fill{fill:#7c3aed} .purple-line{stroke:#7c3aed;marker-end:url(#to-purple)}
+.orange{stroke:#c2410c} .orange-soft{fill:#fff1e8} .orange-mid{fill:#ffd9c2} .orange-fill{fill:#c2410c} .orange-line{stroke:#c2410c;marker-end:url(#to-orange)}
+.amber{stroke:#b7791f} .amber-soft{fill:#fff8e8} .amber-mid{fill:#fde9b8} .amber-fill{fill:#b7791f} .amber-line{stroke:#b7791f;marker-end:url(#to-amber)}
+.gray{stroke:#64748b} .gray-soft{fill:#f1f5f9} .gray-mid{fill:#dbe3ec} .gray-fill{fill:#64748b} .gray-line{stroke:#64748b;marker-end:url(#to-gray)}
+.red{stroke:#dc2626} .red-soft{fill:#fdecec} .red-mid{fill:#f9c8c8} .red-fill{fill:#dc2626} .red-line{stroke:#dc2626;marker-end:url(#to-red)}
+</style>
+<rect width="1120" height="640" fill="#fff"/>
+<text x="24" y="44" class="title">网店跑在哪</text>
+<text x="24" y="72" class="sub">两个机房。跟着编号看一个请求怎么走。</text>
+<use href="#i-person" class="icon ink" transform="translate(225.6 120) scale(1.7)"/>
+<text x="246" y="180" class="name mid">买家</text>
+<rect x="440" y="118" width="240" height="56" rx="8" class="card ink"/>
+<text x="560" y="141.5" class="name mid">负载均衡</text>
+<text x="560" y="160.5" class="note mid">把你送到最近的机房</text>
+<path d="M276 146H436" class="line blue-line"/>
+<rect x="24" y="262" width="524" height="306" rx="14" class="open ink"/>
+<rect x="201" y="247" width="170" height="30" rx="15" class="ink-fill"/>
+<text x="286" y="267.5" class="name mid white">达拉斯</text>
+<rect x="44" y="298" width="220" height="118" rx="10" class="blue-soft blue"/>
+<text x="154" y="322" class="name mid blue-fill">网页服务器</text>
+<rect x="60" y="334" width="56" height="42" rx="6" class="card blue"/>
+<use href="#i-service" class="icon blue" transform="translate(76 343) scale(1)"/>
+<rect x="126" y="334" width="56" height="42" rx="6" class="card blue"/>
+<use href="#i-service" class="icon blue" transform="translate(142 343) scale(1)"/>
+<rect x="192" y="334" width="56" height="42" rx="6" class="card blue"/>
+<use href="#i-service" class="icon blue" transform="translate(208 343) scale(1)"/>
+<text x="154" y="400" class="note mid">3 份，每份 2 核</text>
+<rect x="308" y="298" width="220" height="118" rx="10" class="purple-soft purple"/>
+<text x="418" y="322" class="name mid purple-fill">后台程序</text>
+<rect x="360" y="334" width="56" height="42" rx="6" class="card purple"/>
+<use href="#i-worker" class="icon purple" transform="translate(376 343) scale(1)"/>
+<rect x="426" y="334" width="56" height="42" rx="6" class="card purple"/>
+<use href="#i-worker" class="icon purple" transform="translate(442 343) scale(1)"/>
+<text x="418" y="400" class="note mid">2 份，发邮件、出报表</text>
+<rect x="44" y="468" width="484" height="76" rx="10" class="amber-soft amber"/>
+<use href="#i-database" class="icon amber" transform="translate(64.8 486) scale(1.6)"/>
+<text x="124" y="502" class="name">数据库，主库</text>
+<text x="124" y="523" class="note">能读也能写</text>
+<path d="M154 416V464" class="line blue-line"/>
+<path d="M418 416V464" class="line purple-line"/>
+<rect x="572" y="262" width="524" height="306" rx="14" class="open ink"/>
+<rect x="749" y="247" width="170" height="30" rx="15" class="ink-fill"/>
+<text x="834" y="267.5" class="name mid white">阿姆斯特丹</text>
+<rect x="592" y="298" width="220" height="118" rx="10" class="blue-soft blue"/>
+<text x="702" y="322" class="name mid blue-fill">网页服务器</text>
+<rect x="608" y="334" width="56" height="42" rx="6" class="card blue"/>
+<use href="#i-service" class="icon blue" transform="translate(624 343) scale(1)"/>
+<rect x="674" y="334" width="56" height="42" rx="6" class="card blue"/>
+<use href="#i-service" class="icon blue" transform="translate(690 343) scale(1)"/>
+<rect x="740" y="334" width="56" height="42" rx="6" class="card blue"/>
+<use href="#i-service" class="icon blue" transform="translate(756 343) scale(1)"/>
+<text x="702" y="400" class="note mid">3 份，每份 2 核</text>
+<rect x="856" y="298" width="220" height="118" rx="10" class="purple-soft purple"/>
+<text x="966" y="322" class="name mid purple-fill">后台程序</text>
+<rect x="908" y="334" width="56" height="42" rx="6" class="card purple"/>
+<use href="#i-worker" class="icon purple" transform="translate(924 343) scale(1)"/>
+<rect x="974" y="334" width="56" height="42" rx="6" class="card purple"/>
+<use href="#i-worker" class="icon purple" transform="translate(990 343) scale(1)"/>
+<text x="966" y="400" class="note mid">2 份，发邮件、出报表</text>
+<rect x="592" y="468" width="484" height="76" rx="10" class="amber-soft amber"/>
+<use href="#i-database" class="icon amber" transform="translate(612.8 486) scale(1.6)"/>
+<text x="672" y="502" class="name">数据库，从库</text>
+<text x="672" y="523" class="note">只能读，比主库晚 1 秒</text>
+<path d="M702 416V464" class="line blue-line"/>
+<path d="M966 416V464" class="line purple-line"/>
+<path d="M500 174V218H154V294" class="line blue-line"/>
+<path d="M620 174V218H702V294" class="line blue-line"/>
+<path d="M528 506H588" class="line amber-line"/>
+<path d="M680 416V440H510V464" class="line later blue-line"/>
+<text x="626" y="434" class="item mid">写入</text>
+<circle cx="350" cy="146" r="13" class="badge blue-fill"/>
+<text x="350" y="151" class="num">1</text>
+<circle cx="154" cy="250" r="13" class="badge blue-fill"/>
+<text x="154" y="255" class="num">2</text>
+<circle cx="154" cy="434" r="13" class="badge blue-fill"/>
+<text x="154" y="439" class="num">3</text>
+<text x="560" y="594" class="note mid">每次改动都复制过去</text>
+<path d="M560 578V506" class="amber"/>
+<text x="24" y="624" class="note">虚线：阿姆斯特丹的写入送到达拉斯的主库。两边程序相同：网页服务器和后台程序都用同一个镜像 shop:2.14。</text>
+</svg>

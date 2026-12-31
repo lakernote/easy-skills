@@ -36,10 +36,10 @@ text{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaH
 <rect x="916" y="140" width="160" height="72" rx="36" class="green-mid green"/>
 <text x="996" y="173" class="name mid">DONE</text>
 <text x="996" y="193" class="note mid">the end</text>
-<path d="M52 176H106" class="line blue-line"/>
-<path d="M270 176H376" class="line blue-line"/>
-<path d="M540 176H646" class="line blue-line"/>
-<path d="M810 176H912" class="line blue-line"/>
+<path d="M52 176H106" class="line blue-line" style="stroke-width:4"/>
+<path d="M270 176H376" class="line blue-line" style="stroke-width:4"/>
+<path d="M540 176H646" class="line blue-line" style="stroke-width:4"/>
+<path d="M810 176H912" class="line blue-line" style="stroke-width:4"/>
 <text x="323" y="162" class="item mid">paid</text>
 <text x="593" y="162" class="item mid">packed</text>
 <text x="861" y="162" class="item mid">arrived</text>
@@ -55,14 +55,14 @@ text{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaH
 <rect x="916" y="316" width="160" height="72" rx="36" class="gray-mid gray"/>
 <text x="996" y="349" class="name mid">REFUNDED</text>
 <text x="996" y="369" class="note mid">the end</text>
-<path d="M190 212V312" class="line gray-line"/>
-<path d="M460 212V312" class="line gray-line"/>
-<path d="M730 212V312" class="line gray-line"/>
+<path d="M190 212V312" class="line thin gray-line"/>
+<path d="M460 212V312" class="line thin gray-line"/>
+<path d="M730 212V312" class="line thin gray-line"/>
 <text x="202" y="268" class="note">30 minutes, no payment</text>
 <text x="472" y="268" class="note">buyer cancels</text>
 <text x="742" y="268" class="note">sent back in 30 days</text>
-<path d="M810 352H912" class="line gray-line"/>
+<path d="M810 352H912" class="line thin gray-line"/>
 <text x="861" y="340" class="note mid">checked</text>
-<path d="M460 388V424H996V392" class="line gray-line"/>
+<path d="M460 388V424H996V392" class="line thin gray-line"/>
 <text x="728" y="416" class="note mid">paid back</text>
 </svg>

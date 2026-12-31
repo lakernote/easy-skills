@@ -1,0 +1,241 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 690" width="1120" height="690" role="img" xml:lang="zh-CN">
+<title>找订单 1042 的两种办法</title><desc>全表扫描和走索引的对比图，下面是差别表。</desc>
+<defs>
+<marker id="to-blue" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker>
+<marker id="to-purple" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7c3aed"/></marker>
+</defs>
+<style>
+text{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:13px;fill:#1f2937}
+.title{font-size:25px;font-weight:700} .sub{font-size:15px;fill:#4b5563} .head{font-size:17px;font-weight:700} .name{font-size:15px;font-weight:600}
+.item{font-size:13.5px;font-weight:600} .note{fill:#4b5563} .code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;fill:#4b5563} .big{font-size:27px;font-weight:700}
+.white{fill:#fff} .mid{text-anchor:middle} .end{text-anchor:end} .num{font-size:14px;font-weight:700;fill:#fff;text-anchor:middle}
+.card{fill:#fff;stroke-width:1.5} .open{fill:none;stroke-width:2} .wait{fill:#fff;stroke-width:1.5;stroke-dasharray:5 4} .line{fill:none;stroke-width:2.5} .thin{stroke-width:1.6} .later{stroke-dasharray:6 5}
+.icon{fill:#fff;stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round} .badge{stroke:#fff;stroke-width:2} .grid{stroke:#cbd5e1;stroke-width:1.5;fill:none}
+.ink{stroke:#1f2937} .ink-fill{fill:#1f2937} .ink-line{stroke:#1f2937;marker-end:url(#to-ink)}
+.blue{stroke:#2563eb} .blue-soft{fill:#eaf2ff} .blue-mid{fill:#cfe0ff} .blue-fill{fill:#2563eb} .blue-line{stroke:#2563eb;marker-end:url(#to-blue)}
+.green{stroke:#15803d} .green-soft{fill:#e9f8ef} .green-mid{fill:#c6ecd3} .green-fill{fill:#15803d} .green-line{stroke:#15803d;marker-end:url(#to-green)}
+.purple{stroke:#7c3aed} .purple-soft{fill:#f3edff} .purple-mid{fill:#e0d3ff} .purple-fill{fill:#7c3aed} .purple-line{stroke:#7c3aed;marker-end:url(#to-purple)}
+.orange{stroke:#c2410c} .orange-soft{fill:#fff1e8} .orange-mid{fill:#ffd9c2} .orange-fill{fill:#c2410c} .orange-line{stroke:#c2410c;marker-end:url(#to-orange)}
+.amber{stroke:#b7791f} .amber-soft{fill:#fff8e8} .amber-mid{fill:#fde9b8} .amber-fill{fill:#b7791f} .amber-line{stroke:#b7791f;marker-end:url(#to-amber)}
+.gray{stroke:#64748b} .gray-soft{fill:#f1f5f9} .gray-mid{fill:#dbe3ec} .gray-fill{fill:#64748b} .gray-line{stroke:#64748b;marker-end:url(#to-gray)}
+.red{stroke:#dc2626} .red-soft{fill:#fdecec} .red-mid{fill:#f9c8c8} .red-fill{fill:#dc2626} .red-line{stroke:#dc2626;marker-end:url(#to-red)}
+</style>
+<rect width="1120" height="690" fill="#fff"/>
+<text x="24" y="44" class="title">找订单 1042 的两种办法</text>
+<text x="24" y="72" class="sub">表里有 100 万个订单。上了色的格子是读过的。</text>
+<rect x="24" y="96" width="524" height="300" rx="12" class="purple-soft"/>
+<text x="48" y="128" class="head purple-fill">一行一行读</text>
+<text x="48" y="150" class="note">不用准备，从头读到尾。</text>
+<rect x="572" y="96" width="524" height="300" rx="12" class="blue-soft"/>
+<text x="596" y="128" class="head blue-fill">走索引</text>
+<text x="596" y="150" class="note">一份排好序的号码，写着每个订单在哪。</text>
+<rect x="48" y="176" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="76" y="176" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="104" y="176" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="132" y="176" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="160" y="176" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="188" y="176" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="216" y="176" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="244" y="176" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="272" y="176" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="300" y="176" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="328" y="176" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="356" y="176" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="384" y="176" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="412" y="176" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="440" y="176" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="468" y="176" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="496" y="176" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="48" y="204" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="76" y="204" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="104" y="204" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="132" y="204" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="160" y="204" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="188" y="204" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="216" y="204" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="244" y="204" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="272" y="204" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="300" y="204" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="328" y="204" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="356" y="204" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="384" y="204" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="412" y="204" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="440" y="204" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="468" y="204" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="496" y="204" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="48" y="232" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="76" y="232" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="104" y="232" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="132" y="232" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="160" y="232" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="188" y="232" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="216" y="232" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="244" y="232" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="272" y="232" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="300" y="232" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="328" y="232" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="356" y="232" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="384" y="232" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="412" y="232" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="440" y="232" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="468" y="232" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="496" y="232" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="48" y="260" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="76" y="260" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="104" y="260" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="132" y="260" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="160" y="260" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="188" y="260" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="216" y="260" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="244" y="260" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="272" y="260" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="300" y="260" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="328" y="260" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="356" y="260" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="384" y="260" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="412" y="260" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="440" y="260" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="468" y="260" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="496" y="260" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="48" y="288" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="76" y="288" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="104" y="288" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="132" y="288" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="160" y="288" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="188" y="288" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="216" y="288" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="244" y="288" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="272" y="288" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="300" y="288" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="328" y="288" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="356" y="288" width="22" height="20" rx="3" class="purple purple-fill"/>
+<rect x="384" y="288" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="412" y="288" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="440" y="288" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="468" y="288" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="496" y="288" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="48" y="316" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="76" y="316" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="104" y="316" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="132" y="316" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="160" y="316" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="188" y="316" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="216" y="316" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="244" y="316" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="272" y="316" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="300" y="316" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="328" y="316" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="356" y="316" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="384" y="316" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="412" y="316" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="440" y="316" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="468" y="316" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="496" y="316" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="48" y="344" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="76" y="344" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="104" y="344" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="132" y="344" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="160" y="344" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="188" y="344" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="216" y="344" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="244" y="344" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="272" y="344" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="300" y="344" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="328" y="344" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="356" y="344" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="384" y="344" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="412" y="344" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="440" y="344" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="468" y="344" width="22" height="20" rx="3" class="purple purple-mid"/>
+<rect x="496" y="344" width="22" height="20" rx="3" class="purple purple-mid"/>
+<path d="M48 382H520" class="line thin purple-line"/>
+<rect x="596" y="176" width="132" height="36" rx="8" class="card blue"/>
+<text x="662" y="199" class="name mid">500,000</text>
+<rect x="596" y="244" width="132" height="36" rx="8" class="card blue"/>
+<text x="662" y="267" class="name mid">1,000</text>
+<rect x="596" y="312" width="132" height="36" rx="8" class="card blue"/>
+<text x="662" y="335" class="name mid">1042</text>
+<path d="M662 212V240" class="line blue-line"/>
+<path d="M662 280V308" class="line blue-line"/>
+<text x="740" y="199" class="note">比它小，往左</text>
+<text x="740" y="267" class="note">比它大，往右</text>
+<rect x="868" y="176" width="20" height="20" rx="3" class="card gray"/>
+<rect x="894" y="176" width="20" height="20" rx="3" class="card gray"/>
+<rect x="920" y="176" width="20" height="20" rx="3" class="card gray"/>
+<rect x="946" y="176" width="20" height="20" rx="3" class="card gray"/>
+<rect x="972" y="176" width="20" height="20" rx="3" class="card gray"/>
+<rect x="998" y="176" width="20" height="20" rx="3" class="card gray"/>
+<rect x="1024" y="176" width="20" height="20" rx="3" class="card gray"/>
+<rect x="1050" y="176" width="20" height="20" rx="3" class="card gray"/>
+<rect x="868" y="204" width="20" height="20" rx="3" class="card gray"/>
+<rect x="894" y="204" width="20" height="20" rx="3" class="card gray"/>
+<rect x="920" y="204" width="20" height="20" rx="3" class="card gray"/>
+<rect x="946" y="204" width="20" height="20" rx="3" class="card gray"/>
+<rect x="972" y="204" width="20" height="20" rx="3" class="card gray"/>
+<rect x="998" y="204" width="20" height="20" rx="3" class="card gray"/>
+<rect x="1024" y="204" width="20" height="20" rx="3" class="card gray"/>
+<rect x="1050" y="204" width="20" height="20" rx="3" class="card gray"/>
+<rect x="868" y="232" width="20" height="20" rx="3" class="card gray"/>
+<rect x="894" y="232" width="20" height="20" rx="3" class="card gray"/>
+<rect x="920" y="232" width="20" height="20" rx="3" class="card gray"/>
+<rect x="946" y="232" width="20" height="20" rx="3" class="card gray"/>
+<rect x="972" y="232" width="20" height="20" rx="3" class="card gray"/>
+<rect x="998" y="232" width="20" height="20" rx="3" class="card gray"/>
+<rect x="1024" y="232" width="20" height="20" rx="3" class="card gray"/>
+<rect x="1050" y="232" width="20" height="20" rx="3" class="card gray"/>
+<rect x="868" y="260" width="20" height="20" rx="3" class="card gray"/>
+<rect x="894" y="260" width="20" height="20" rx="3" class="card gray"/>
+<rect x="920" y="260" width="20" height="20" rx="3" class="card gray"/>
+<rect x="946" y="260" width="20" height="20" rx="3" class="card gray"/>
+<rect x="972" y="260" width="20" height="20" rx="3" class="card gray"/>
+<rect x="998" y="260" width="20" height="20" rx="3" class="card gray"/>
+<rect x="1024" y="260" width="20" height="20" rx="3" class="card gray"/>
+<rect x="1050" y="260" width="20" height="20" rx="3" class="card gray"/>
+<rect x="868" y="288" width="20" height="20" rx="3" class="card gray"/>
+<rect x="894" y="288" width="20" height="20" rx="3" class="card gray"/>
+<rect x="920" y="288" width="20" height="20" rx="3" class="card gray"/>
+<rect x="946" y="288" width="20" height="20" rx="3" class="card gray"/>
+<rect x="972" y="288" width="20" height="20" rx="3" class="card gray"/>
+<rect x="998" y="288" width="20" height="20" rx="3" class="card gray"/>
+<rect x="1024" y="288" width="20" height="20" rx="3" class="card gray"/>
+<rect x="1050" y="288" width="20" height="20" rx="3" class="card gray"/>
+<rect x="868" y="316" width="20" height="20" rx="3" class="blue-fill blue"/>
+<rect x="894" y="316" width="20" height="20" rx="3" class="card gray"/>
+<rect x="920" y="316" width="20" height="20" rx="3" class="card gray"/>
+<rect x="946" y="316" width="20" height="20" rx="3" class="card gray"/>
+<rect x="972" y="316" width="20" height="20" rx="3" class="card gray"/>
+<rect x="998" y="316" width="20" height="20" rx="3" class="card gray"/>
+<rect x="1024" y="316" width="20" height="20" rx="3" class="card gray"/>
+<rect x="1050" y="316" width="20" height="20" rx="3" class="card gray"/>
+<rect x="868" y="344" width="20" height="20" rx="3" class="card gray"/>
+<rect x="894" y="344" width="20" height="20" rx="3" class="card gray"/>
+<rect x="920" y="344" width="20" height="20" rx="3" class="card gray"/>
+<rect x="946" y="344" width="20" height="20" rx="3" class="card gray"/>
+<rect x="972" y="344" width="20" height="20" rx="3" class="card gray"/>
+<rect x="998" y="344" width="20" height="20" rx="3" class="card gray"/>
+<rect x="1024" y="344" width="20" height="20" rx="3" class="card gray"/>
+<rect x="1050" y="344" width="20" height="20" rx="3" class="card gray"/>
+<path d="M728 330H864" class="line blue-line"/>
+<circle cx="596" cy="176" r="13" class="badge blue-fill"/>
+<text x="596" y="181" class="num">1</text>
+<circle cx="596" cy="244" r="13" class="badge blue-fill"/>
+<text x="596" y="249" class="num">2</text>
+<circle cx="596" cy="312" r="13" class="badge blue-fill"/>
+<text x="596" y="317" class="num">3</text>
+<rect x="24" y="416" width="1072" height="52" rx="8" class="gray-soft"/>
+<text x="44" y="448" class="name">读几行</text>
+<text x="240" y="448" class="name purple-fill">1,000,000</text>
+<text x="596" y="448" class="name blue-fill">索引里走 3 步，再读 1 行</text>
+<rect x="24" y="478" width="1072" height="52" rx="8" class="gray-soft"/>
+<text x="44" y="510" class="name">多久</text>
+<text x="240" y="510" class="name purple-fill">约 1 秒</text>
+<text x="596" y="510" class="name blue-fill">约 1 毫秒</text>
+<rect x="24" y="540" width="1072" height="52" rx="8" class="gray-soft"/>
+<text x="44" y="572" class="name">存订单时</text>
+<text x="240" y="572" class="name purple-fill">只写这一行</text>
+<text x="596" y="572" class="name blue-fill">写这一行，还要写索引</text>
+<rect x="24" y="602" width="1072" height="52" rx="8" class="gray-soft"/>
+<text x="44" y="634" class="name">适合</text>
+<text x="240" y="634" class="name purple-fill">统计全部订单</text>
+<text x="596" y="634" class="name blue-fill">找一个订单，或某一天的订单</text>
+</svg>
