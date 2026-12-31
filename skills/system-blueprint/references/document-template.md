@@ -13,7 +13,9 @@ If the project already has a place and style for documents, use them.
 > others are marked *inferred*, *unknown*, or *undecided*.
 
 ## In one minute
-<what it does, how it works in three or four sentences, the one thing to be careful about>
+<what it does, and how it works in three or four sentences>
+
+**Watch out:** <the worst thing that can go wrong, what someone would lose, and a link to the details>
 
 ## 1. Purpose
 ## 2. Overview
@@ -23,7 +25,7 @@ If the project already has a place and style for documents, use them.
 | Output | Goes to | |
 
 ## 3. Flows
-| Flow | Trigger | Result | Importance | Covered |
+| Flow | Trigger | Result | Importance | Covered / short / not covered |
 
 ## 4. <one section per covered flow, laid out as in flow-questions.md>
 

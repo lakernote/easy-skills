@@ -32,6 +32,19 @@ flowchart LR
     end
     A -->|"2 charge card, 3 s limit"| P[Payment provider]
     W -.->|"6 send"| E[Email provider]
+    W -.->|"after 5 tries"| F[(Failed emails)]
+    classDef entry fill:#d6ecff,stroke:#1f2937,color:#1f2937
+    classDef work fill:#e4dafc,stroke:#1f2937,color:#1f2937
+    classDef store fill:#fff0b8,stroke:#1f2937,color:#1f2937
+    classDef outside fill:#d5f2df,stroke:#1f2937,color:#1f2937
+    classDef failure fill:#ffdcc7,stroke:#1f2937,color:#1f2937
+    class B entry
+    class A,W work
+    class D,Q store
+    class P,E outside
+    class F failure
+    classDef zone fill:#f6f8fb,stroke:#9aa5b4,color:#1f2937
+    class ours zone
 ```
 
 ## Sequence
@@ -42,7 +55,7 @@ flowchart LR
 
 **Common mistake:** only the success path, or arrows named after functions with no hint of what they carry.
 
-Keep to about 7 participants. Use `alt` for outcomes, `loop` for retries with the limit written in, and `Note over` for waiting.
+Keep to about 7 participants and 15 messages. When it runs longer, split it where the work is handed over, such as at a queue or a saved record. Use `alt` for outcomes, `loop` for retries with the limit written in, and `Note over` for waiting.
 
 ```mermaid
 sequenceDiagram
@@ -69,7 +82,9 @@ sequenceDiagram
 
 **Must show:** what creates the data, each place it is copied to, what changes it, and what removes it from each place. Mark which copy is the authority.
 
-**Common mistake:** stopping at "saved". Expiry, deletion, and leftover copies are the reason to draw this one.
+**Common mistakes:** stopping at "saved", when expiry, deletion, and leftover copies are the reason to draw this one. Or putting every kind of record in one picture, with all lines meeting at a single "delete" box.
+
+Draw the one record that matters most. If several matter, give each its own row, read from created to removed, with its own ending. Put the rest in a table.
 
 ```mermaid
 flowchart LR
@@ -79,6 +94,10 @@ flowchart LR
     X["Account deletion"] -->|"erases buyer fields"| D
     X -->|"removes entry"| S
     X -. "not covered" .-> W
+    classDef entry fill:#d6ecff,stroke:#1f2937,color:#1f2937
+    classDef store fill:#fff0b8,stroke:#1f2937,color:#1f2937
+    class C,X entry
+    class D,S,W store
 ```
 
 ## Flowchart
@@ -94,6 +113,12 @@ flowchart TD
     T -- yes --> N{"Fewer than 5 tries?"}
     N -- yes --> R["Queue again after 1, 2, 4, 8 min"]
     N -- no --> P["Move to failed emails, alert"]
+    classDef entry fill:#d6ecff,stroke:#1f2937,color:#1f2937
+    classDef work fill:#e4dafc,stroke:#1f2937,color:#1f2937
+    classDef failure fill:#ffdcc7,stroke:#1f2937,color:#1f2937
+    class F entry
+    class T,N,R work
+    class G,P failure
 ```
 
 ## State machine
@@ -106,9 +131,8 @@ Check each state for a way out. A non-final state that only leaves on an event t
 
 ```mermaid
 stateDiagram-v2
-    [*] --> NEW: order created
-    NEW --> PAID: charge confirmed
-    NEW --> PAYMENT_UNKNOWN: no answer in 3 s
+    [*] --> PAID: charge confirmed
+    [*] --> PAYMENT_UNKNOWN: no answer in 3 s
     PAYMENT_UNKNOWN --> PAID: provider says charged
     PAYMENT_UNKNOWN --> CANCELLED: provider says not charged
     PAID --> SHIPPED: parcel handed over
@@ -172,6 +196,14 @@ flowchart LR
     A1 --> DP
     B1 --> DP
     DP -. "replication, up to 2 s behind" .-> DS
+    classDef entry fill:#d6ecff,stroke:#1f2937,color:#1f2937
+    classDef work fill:#e4dafc,stroke:#1f2937,color:#1f2937
+    classDef store fill:#fff0b8,stroke:#1f2937,color:#1f2937
+    classDef zone fill:#f6f8fb,stroke:#9aa5b4,color:#1f2937
+    class L entry
+    class A1,B1 work
+    class DP,DS store
+    class za,zb zone
 ```
 
 ## Before/after

@@ -44,6 +44,8 @@ Ask in your own words:
 - "We want to split this table. What breaks, and in what order do we release it?"
 - "Draw who is waiting for whom when the queue is full."
 
+The agent normally picks the right skill by itself. If it does not, name it, for example `$system-blueprint explain this repository` in Codex.
+
 You can ask for a **quick** one-page view, a **standard** document, or a **deep** look at one flow.
 
 ## Safety

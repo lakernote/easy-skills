@@ -18,7 +18,21 @@ These break rendering or change the meaning:
 - Give nodes short ASCII ids and put any other language in the label.
 - Not every viewer supports every diagram type. `flowchart`, `sequenceDiagram`, `stateDiagram-v2`, and `erDiagram` are the safe ones.
 
-When the layout comes out tangled, first change direction (`LR` or `TD`), then reorder the lines, then split the diagram. Leave out styling unless a color carries meaning.
+When the layout comes out tangled, first change direction (`LR` or `TD`), then reorder the lines, then split the diagram.
+
+Color flowchart boxes by role, with the same meanings as the SVG table below. Add the classes you use, then assign them, for example `class A,W work`. Give every subgraph the `zone` class, because its default yellow looks like stored data:
+
+```text
+classDef entry fill:#d6ecff,stroke:#1f2937,color:#1f2937
+classDef work fill:#e4dafc,stroke:#1f2937,color:#1f2937
+classDef store fill:#fff0b8,stroke:#1f2937,color:#1f2937
+classDef outside fill:#d5f2df,stroke:#1f2937,color:#1f2937
+classDef failure fill:#ffdcc7,stroke:#1f2937,color:#1f2937
+classDef zone fill:#f6f8fb,stroke:#9aa5b4,color:#1f2937
+classDef waiting fill:#ffffff,stroke:#1f2937,stroke-dasharray:5 4,color:#1f2937
+```
+
+Sequence diagrams have no classes; leave their colors to the viewer.
 
 ## SVG
 
@@ -66,4 +80,24 @@ chrome --headless=new --disable-gpu --hide-scrollbars \
 
 The browser may be called `chromium`, `google-chrome`, or `msedge`. On macOS it is `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome`. `rsvg-convert diagram.svg -o out.png` and `magick diagram.svg out.png` also work.
 
-If nothing can render, at least check that the SVG is valid XML: `python3 -c "import sys,xml.dom.minidom as m; m.parse(sys.argv[1])" diagram.svg`.
+**If the browser crashes at once inside an agent's sandbox** (exit code 133 or 134, or "Permission denied" about a port or service), do not keep trying the normal browser. Look for a `chrome-headless-shell` in `~/.cache/puppeteer` or the Playwright cache (`~/.cache/ms-playwright`, on macOS `~/Library/Caches/ms-playwright`), and run it as one process:
+
+```bash
+chrome-headless-shell --single-process --no-zygote --no-sandbox --disable-gpu \
+  --hide-scrollbars --user-data-dir="$(mktemp -d)" \
+  --window-size=1120,520 --screenshot=out.png "file:///absolute/path/diagram.svg"
+```
+
+For `mmdc`, pass the same through `-p puppeteer.json`:
+
+```json
+{
+  "executablePath": "/path/to/chrome-headless-shell",
+  "pipe": true,
+  "args": ["--single-process", "--no-zygote", "--no-sandbox", "--disable-gpu"]
+}
+```
+
+`--no-sandbox` turns off the browser's own protection, so open only files you wrote.
+
+If two more attempts fail, stop and say the diagram was not visually checked. If nothing can render, at least check that the SVG is valid XML: `python3 -c "import sys,xml.dom.minidom as m; m.parse(sys.argv[1])" diagram.svg`.

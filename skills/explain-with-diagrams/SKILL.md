@@ -50,17 +50,17 @@ Pick one instance, such as order 1042 or a batch of three jobs, and use it every
 
 ## 5. Draw
 
-Use what the user or the document already uses. Otherwise:
+Use what the user or the document already uses. Otherwise the type decides, inside a Markdown document too:
 
-- **Mermaid** for Markdown documents that people will maintain. It suits sequences, flowcharts, state machines, and table relationships.
-- **SVG** when position carries meaning: overviews with zones, swimlanes with blocked time, before/after. Start from [assets/overview.svg](assets/overview.svg) or [assets/swimlane.svg](assets/swimlane.svg).
+- **SVG** for overviews, swimlanes, and before/after, where position carries meaning. Start from [assets/overview.svg](assets/overview.svg) or [assets/swimlane.svg](assets/swimlane.svg), save it beside the document, and embed it as an image. The SVG is its own editable source.
+- **Mermaid** for sequences, flowcharts, state machines, table relationships, and data lifecycles. Color the boxes by role with the classes in [references/drawing.md](references/drawing.md); a page of identical gray boxes hides what matters.
 
 Whatever the format:
 
 - A line says what moves along it: an action, a message, or data. "Uses" and "calls" say nothing.
 - Show waiting, time limits, retries, and the failure exit where they happen. They are usually why the diagram was needed.
 - Keep one reading direction, and one meaning for each color and line style. Never rely on color alone.
-- Past about 12 boxes, split it into an overview and a detail.
+- Past about 12 boxes, or once lines cross, split it into an overview and a detail.
 
 Read [references/drawing.md](references/drawing.md) before writing Mermaid or SVG. It covers syntax traps, layout sizes, and how to render.
 
@@ -69,7 +69,7 @@ Read [references/drawing.md](references/drawing.md) before writing Mermaid or SV
 Render to an image and view it at the size readers will see. If you cannot render or view images, check the source against the list below and tell the user it was not visually checked.
 
 - Text is readable and stays inside its box.
-- No line passes through a box or a label it does not belong to.
+- No line passes through a box or a label it does not belong to, and no two lines cross where a different order or a split would avoid it.
 - Following the example from start to end works, including the failure exit.
 - Someone who has not read the surrounding text can say what the title says and why.
 - Removing the diagram would cost the reader something. If not, remove it.

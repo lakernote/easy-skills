@@ -32,6 +32,16 @@ A question about one flow gets Deep. "Help me understand this system" gets Stand
 - **Leave the system as it was.** Reading is fine, and so are throwaway experiments in a scratch folder with local, made-up data. Touching a live environment, or changing files other than the document, needs the user's agreement.
 - **Use the user's language** for prose, and the code's names for things.
 
+## Write it to be read
+
+A reader who stops after the first screen should know what the system does and what can hurt them. The rest is there to look things up.
+
+- **The worst risk goes in the summary**, in terms of what someone would lose: "if the process stops after claiming an alert, that alert is never sent". A risk that first appears in a table on page four has not been reported.
+- **Cut before you compress.** Keep a detail only if it changes what the reader would do or believe. Do not list every option, field, or special case because you found it; link to the source instead.
+- **Tables are for scanning.** Keep a cell under about 20 words, or 50 Chinese characters, not counting links. When it needs more, give the row its own short heading and list below the table.
+- **One idea to a paragraph**, about four lines at most. Use numbered steps for anything that happens in order.
+- **Collect citations** at the end of the paragraph or row, two or three at most.
+
 ## Work through the sections
 
 Drop a section that does not apply instead of leaving it empty. [references/document-template.md](references/document-template.md) has the layout.
@@ -77,7 +87,7 @@ Why it is built this way and what was given up. Then the risks and any bugs you 
 
 ## Diagrams
 
-Draw an overview, one sequence for each flow you walk through, and a data lifecycle when data outlives a request. When threads, workers, or processes wait on each other, add a swimlane showing who is blocked.
+Draw an overview, one sequence for each flow you walk through, and a data lifecycle when data outlives a request. When threads, workers, or processes wait on each other, add a swimlane showing who is blocked. A pool with a fixed size counts, and a pool of one always does: show what a slow item does to the ones behind it.
 
 If the `explain-with-diagrams` skill is available, use it for all of them. Otherwise use Mermaid, title each diagram with the point it makes, label every line with what moves along it, and show the failure exit.
 
@@ -86,9 +96,11 @@ If the `explain-with-diagrams` skill is available, use it for all of them. Other
 1. Pick one real input and follow it through the document alone. Every gap you have to fill from memory is a gap in the document.
 2. Reopen the sources of the claims that would hurt most if wrong.
 3. Compare names, numbers, and limits across text, tables, and diagrams.
-4. Put a summary a reader can absorb in a minute at the top.
-5. Record the version, commit, or date described, so a later update can start from what changed.
+4. Look at the finished document for its longest table cells and paragraphs. Split or cut every one over the limits above; the first draft always has some.
+5. Check that the flow list is a table of its own, separate from the ways in, and that every flow carries its mark.
+6. Read only the summary. It must say what the system does, how, and the worst thing that can go wrong.
+7. Record the version, commit, or date described, so a later update can start from what changed.
 
-Then tell the user the main points, what is not covered, and what is inferred.
+Then tell the user the main points, the worst risk or bug you found, what is not covered, and what is inferred.
 
 **Updating an earlier document:** compare the recorded version with the current one, recheck only what the difference touches, keep other people's edits, and move the recorded version forward.
