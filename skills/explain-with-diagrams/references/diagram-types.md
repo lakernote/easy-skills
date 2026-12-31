@@ -16,16 +16,31 @@ Read the sections for the types you are drawing. The skeletons use a made-up ord
 
 **Must show:** the system boundary, who calls in, what it depends on, where state is kept, and one real request numbered from start to end.
 
-**Boxes are** things that run or store data. Do not mix in classes, teams, or features. **Zones are** ownership: callers, ours, external.
+**Boxes are** people, things that run, and things that store data. Do not mix in classes, teams, or features.
 
-**Common mistake:** every component joined to every other one. Draw the numbered path strongly and leave out links that do not help explain it. Another is a request line and a reply line between the same two boxes: their labels collide. Draw one line, and add the reply only when it is the point.
+**Lay it out as a grid before drawing anything.** The grid is what makes the picture easy to follow:
 
-**Draw it as an SVG.** Open `assets/overview.svg`, copy it beside the document, and replace its boxes, lines, and text. Keep its parts:
+1. **Rows are channels**, two to four of them: the different ways work comes in. Name each by who starts it, and add the one thing that sets it apart, such as *read only*, *after approval*, or *later*.
+2. **Columns are places**, from left to right: people, the channel or front door, our program, what it runs or stores, external systems. A dashed frame marks what we own.
+3. **Put each box in a cell.** The same kind of thing goes in the same column in every row.
+4. **Make a box that several rows pass through tall**, so it spans them. This is usually the main program or a shared store. Every line to it is then short and straight.
+5. **Number one example through the rows**, five to ten steps. It should cross from one row to the next. When something waits for a person, the numbers go to that person and come back. The last number brings the result to whoever asked, in the row where the example began.
 
-- a title that makes a point, and one line naming the example
-- the numbered path, dark
-- the worst failure in orange, where it happens
-- two or three lines below the drawing that say what follows from it
+```text
+              people    | channel      | our program | runs or stores | external
+asked         colleague | chat         |             | helper (reads) | logs
+approved      owner     | private room | (same box)  | helper (acts)  | ticket system
+called        colleague | phone        | web page    | voice helper   | voice model
+```
+
+**Common mistakes:**
+
+- *Squeezed.* Merging the people, rooms, or tools that differ into one box, or pushing the approval into a corner, to have fewer boxes. Ten to fifteen boxes in a clear grid read faster than six with everything folded in.
+- *Tangled.* Lines that bend around boxes. Move the boxes, or make one tall, until nearly every line is straight.
+- *Everything joined to everything.* Leave out links that belong to no row.
+- *Boxes full of text.* A name and at most two short lines, also in each part of a tall box. What a box does in detail belongs in the document.
+
+**Draw it as an SVG.** Copy `assets/overview.svg` beside the document. Keep its row labels, column heads, icons, and number style, and replace the rest. It also shows a title that makes a point, a line naming the example, the worst failure where it happens, and two or three lines below that say what follows from it. If a common case takes a shorter path than the example, say so there.
 
 **When the user wants a single file**, use Mermaid and keep the same emphasis: `==>` for the numbered path, `-->` for side links, and an orange branch for the worst failure. `linkStyle` counts links from 0 in the order they are written, so check that it colors the right one. Keep at most 5 boxes in a row from left to right: a longer row shrinks until nobody can read it. Leave out replies and links that run backward.
 

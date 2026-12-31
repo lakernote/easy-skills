@@ -1,59 +1,120 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 520" width="1120" height="520" role="img">
-<title>Checkout returns before the email is sent</title><desc>Overview of an example order system. Order 1042 is saved, queued, and emailed later.</desc>
-<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f2937"/></marker><marker id="arrow-fail" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b03a06"/></marker></defs>
-<style>text{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;fill:#1f2937}.title{font-size:22px;font-weight:700}.head{font-size:15px;font-weight:700}.name{font-size:15px;font-weight:600}.note{font-size:13px;fill:#4b5563}.warn{font-size:13px;font-weight:600;fill:#b03a06}.line{fill:none;stroke:#1f2937;stroke-width:1.8;marker-end:url(#arrow)}.dash{stroke-dasharray:6 4}.fail{stroke:#b03a06;marker-end:url(#arrow-fail)}</style>
-<rect width="1120" height="520" fill="#ffffff"/>
-<text x="24" y="38" class="title" text-anchor="start">Checkout returns before the email is sent</text>
-<text x="24" y="62" class="note" text-anchor="start">Example: order 1042. Solid line: caller waits. Dashed line: happens later.</text>
-<rect x="24" y="84" width="180" height="330" rx="10" fill="#f6f8fb" stroke="#9aa5b4" stroke-dasharray="6 4"/>
-<text x="40" y="110" class="head" text-anchor="start">Callers</text>
-<rect x="228" y="84" width="620" height="330" rx="10" fill="#f6f8fb" stroke="#9aa5b4" stroke-dasharray="6 4"/>
-<text x="244" y="110" class="head" text-anchor="start">Order system (ours)</text>
-<rect x="872" y="84" width="224" height="330" rx="10" fill="#f6f8fb" stroke="#9aa5b4" stroke-dasharray="6 4"/>
-<text x="888" y="110" class="head" text-anchor="start">External</text>
-<rect x="44" y="140" width="140" height="64" rx="7" fill="#d6ecff" stroke="#1f2937" stroke-width="1.6"/>
-<text x="114.0" y="169.0" class="name" text-anchor="middle">Browser</text>
-<text x="114.0" y="188.0" class="note" text-anchor="middle">buyer</text>
-<rect x="268" y="140" width="150" height="64" rx="7" fill="#d6ecff" stroke="#1f2937" stroke-width="1.6"/>
-<text x="343.0" y="169.0" class="name" text-anchor="middle">Order API</text>
-<text x="343.0" y="188.0" class="note" text-anchor="middle">3 instances</text>
-<rect x="268" y="316" width="150" height="64" rx="7" fill="#fff0b8" stroke="#1f2937" stroke-width="1.6"/>
-<text x="343.0" y="345.0" class="name" text-anchor="middle">Order database</text>
-<text x="343.0" y="364.0" class="note" text-anchor="middle">order 1042 = PAID</text>
-<rect x="500" y="316" width="130" height="64" rx="7" fill="#fff0b8" stroke="#1f2937" stroke-width="1.6"/>
-<text x="565.0" y="345.0" class="name" text-anchor="middle">Email queue</text>
-<text x="565.0" y="364.0" class="note" text-anchor="middle">{orderId: 1042}</text>
-<rect x="700" y="316" width="128" height="64" rx="7" fill="#e4dafc" stroke="#1f2937" stroke-width="1.6"/>
-<text x="764.0" y="345.0" class="name" text-anchor="middle">Email worker</text>
-<text x="764.0" y="364.0" class="note" text-anchor="middle">2 instances</text>
-<rect x="700" y="140" width="128" height="64" rx="7" fill="#ffdcc7" stroke="#1f2937" stroke-width="1.6"/>
-<text x="764.0" y="169.0" class="name" text-anchor="middle">Failed emails</text>
-<text x="764.0" y="188.0" class="note" text-anchor="middle">after 5 tries</text>
-<rect x="892" y="140" width="184" height="64" rx="7" fill="#d5f2df" stroke="#1f2937" stroke-width="1.6"/>
-<text x="984.0" y="169.0" class="name" text-anchor="middle">Payment provider</text>
-<text x="984.0" y="188.0" class="note" text-anchor="middle">timeout 3 s</text>
-<rect x="892" y="316" width="184" height="64" rx="7" fill="#d5f2df" stroke="#1f2937" stroke-width="1.6"/>
-<text x="984.0" y="353.0" class="name" text-anchor="middle">Email provider</text>
-<path d="M184 172H262" class="line "/>
-<circle cx="223" cy="154" r="11" fill="#1f2937"/><text x="223" y="159" text-anchor="middle" style="fill:#fff;font-size:13px;font-weight:700">1</text>
-<path d="M418 160H660V122H984V134" class="line "/>
-<text x="438" y="150" class="note" text-anchor="start">charge card</text>
-<circle cx="540" cy="142" r="11" fill="#1f2937"/><text x="540" y="147" text-anchor="middle" style="fill:#fff;font-size:13px;font-weight:700">2</text>
-<path d="M343 204V310" class="line "/>
-<circle cx="343" cy="228" r="10" fill="#b03a06"/><path d="M339 224L347 232M347 224L339 232" stroke="#fff" stroke-width="2"/>
-<text x="360" y="233" class="warn" text-anchor="start">crash here: charged, no order</text>
-<text x="353" y="276" class="note" text-anchor="start">save order</text>
-<circle cx="325" cy="271" r="11" fill="#1f2937"/><text x="325" y="276" text-anchor="middle" style="fill:#fff;font-size:13px;font-weight:700">3</text>
-<path d="M418 186H565V310" class="line "/>
-<text x="575" y="276" class="note" text-anchor="start">enqueue</text>
-<circle cx="547" cy="271" r="11" fill="#1f2937"/><text x="547" y="276" text-anchor="middle" style="fill:#fff;font-size:13px;font-weight:700">4</text>
-<path d="M630 348H694" class="line dash"/>
-<circle cx="662" cy="330" r="11" fill="#1f2937"/><text x="662" y="335" text-anchor="middle" style="fill:#fff;font-size:13px;font-weight:700">5</text>
-<path d="M828 348H886" class="line dash"/>
-<circle cx="857" cy="330" r="11" fill="#1f2937"/><text x="857" y="335" text-anchor="middle" style="fill:#fff;font-size:13px;font-weight:700">6</text>
-<path d="M764 316V210" class="line dash fail"/>
-<text x="774" y="264" class="warn" text-anchor="start">gives up</text>
-<text x="24" y="446" class="note" text-anchor="start">1 to 4 happen inside the request, so a slow payment provider slows checkout.</text>
-<text x="24" y="470" class="note" text-anchor="start">5 and 6 happen after the buyer has an answer, so a slow email provider does not.</text>
-<text x="24" y="494" class="warn" text-anchor="start">If the process dies between 2 and 3, the card is charged but no order exists. Between 3 and 4, the email is never queued.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 700" width="1120" height="700" role="img">
+<title>The buyer gets an answer before the email is sent</title><desc>Overview of an example order system. Order 1042 is charged, saved, and answered. The email is sent later from a queue.</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f2937"/></marker>
+<marker id="arrow-side" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker>
+<g id="i-person"><circle cx="12" cy="7" r="4.5"/><path d="M3 22c0-6 4-8.5 9-8.5s9 2.5 9 8.5z"/></g>
+<g id="i-chat"><path d="M2 4h20v13H11l-5 5v-5H2z"/><path d="M7 9h10M7 13h6"/></g>
+<g id="i-phone"><path d="M6 2l4 5-2 3c1 3 3 5 6 6l3-2 5 4c-1 3-3 4-5 4C9 21 3 14 2 7c0-2 1-4 4-5z"/></g>
+<g id="i-web"><path d="M2 4h20v16H2zM2 9h20M5 6.5h1M8 6.5h1"/></g>
+<g id="i-service"><path d="M3 3h18v8H3zM3 13h18v8H3zM7 7h1M7 17h1M12 7h5M12 17h5"/></g>
+<g id="i-worker"><circle cx="12" cy="12" r="3.5"/><circle cx="12" cy="12" r="7"/><path d="M12 1.5V5M12 19v3.5M1.5 12H5M19 12h3.5M4.6 4.6L7 7M17 17l2.4 2.4M4.6 19.4L7 17M17 7l2.4-2.4"/></g>
+<g id="i-queue"><path d="M1 6h22v12H1zM8.3 6v12M15.7 6v12"/></g>
+<g id="i-clock"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 3"/></g>
+<g id="i-external"><path d="M7 19a5 5 0 0 1-.5-10A6.5 6.5 0 0 1 19 10.5 4.3 4.3 0 0 1 18.5 19z"/></g>
+<g id="i-card"><path d="M2 5h20v14H2zM2 10h20M6 15h5"/></g>
+</defs>
+<style>
+text{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;fill:#1f2937}
+.title{font-size:24px;font-weight:700} .head{font-size:15px;font-weight:700} .name{font-size:15px;font-weight:600} .note{font-size:13px;fill:#4b5563}
+.warn{font-size:13px;font-weight:600;fill:#b03a06} .lane{font-size:16px;font-weight:700;fill:#fff} .lane-note{font-size:13px;fill:#fff} .num{font-size:13px;font-weight:700;fill:#fff}
+.line{fill:none;stroke:#1f2937;stroke-width:2;marker-end:url(#arrow)} .side{stroke:#64748b;stroke-width:1.5;marker-end:url(#arrow-side)}
+.icon{fill:#fff;stroke:#1f2937;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+</style>
+<rect width="1120" height="700" fill="#ffffff"/>
+<text x="24" y="40" class="title">The buyer gets an answer before the email is sent</text>
+<text x="24" y="66" class="note">Example: order 1042. Follow the numbers 1 to 7. Thin gray lines are other uses.</text>
+<!-- Rows: one per channel, named by who starts it and what is special about it. -->
+<rect x="24" y="116" width="1072" height="180" rx="10" fill="#f3f6fa"/>
+<rect x="24" y="116" width="88" height="180" rx="10" fill="#334155"/>
+<text x="68" y="203" class="lane" text-anchor="middle">Checkout</text>
+<text x="68" y="224" class="lane-note" text-anchor="middle">buyer waits</text>
+<rect x="24" y="306" width="1072" height="150" rx="10" fill="#f3f6fa"/>
+<rect x="24" y="306" width="88" height="150" rx="10" fill="#334155"/>
+<text x="68" y="378" class="lane" text-anchor="middle">Email</text>
+<text x="68" y="399" class="lane-note" text-anchor="middle">later</text>
+<rect x="24" y="466" width="1072" height="110" rx="10" fill="#f3f6fa"/>
+<rect x="24" y="466" width="88" height="110" rx="10" fill="#334155"/>
+<text x="68" y="518" class="lane" text-anchor="middle">Support</text>
+<text x="68" y="539" class="lane-note" text-anchor="middle">read only</text>
+<!-- Columns: where things run. The dashed frame is what we own. -->
+<rect x="288" y="84" width="592" height="504" rx="10" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="174" y="104" class="head" text-anchor="middle">People</text>
+<text x="584" y="104" class="head" text-anchor="middle">Order system (ours)</text>
+<text x="1018" y="104" class="head" text-anchor="middle">External</text>
+<!-- Lines: straight wherever possible. -->
+<path d="M224 160H298" class="line"/>
+<path d="M424 160H946" class="line"/>
+<path d="M424 238H542" class="line"/>
+<path d="M304 238H230" class="line"/>
+<path d="M424 384H542" class="line"/>
+<path d="M676 384H738" class="line"/>
+<path d="M864 384H946" class="line"/>
+<path d="M224 521H298" class="line side"/>
+<path d="M804 434V480" class="line side"/>
+<!-- Boxes. Order API is tall because all three rows go through it. -->
+<rect x="124" y="144" width="100" height="110" rx="8" fill="#d6ecff" stroke="#1f2937" stroke-width="1.6"/>
+<use href="#i-person" x="162" y="167.5" class="icon"/>
+<text x="174" y="209.5" class="name" text-anchor="middle">Buyer</text>
+<text x="174" y="227.5" class="note" text-anchor="middle">browser</text>
+<rect x="124" y="478" width="100" height="86" rx="8" fill="#d6ecff" stroke="#1f2937" stroke-width="1.6"/>
+<use href="#i-person" x="162" y="489.5" class="icon"/>
+<text x="174" y="531.5" class="name" text-anchor="middle">Staff</text>
+<text x="174" y="549.5" class="note" text-anchor="middle">help desk</text>
+<rect x="304" y="134" width="120" height="430" rx="8" fill="#e4dafc" stroke="#1f2937" stroke-width="1.6"/>
+<use href="#i-service" x="352" y="317.5" class="icon"/>
+<text x="364" y="359.5" class="name" text-anchor="middle">Order API</text>
+<text x="364" y="377.5" class="note" text-anchor="middle">3 instances</text>
+<rect x="548" y="207" width="128" height="66" fill="#fff0b8"/>
+<path d="M548 207v66a64 9 0 0 0 128 0v-66" fill="#fff0b8" stroke="#1f2937" stroke-width="1.6"/>
+<ellipse cx="612" cy="207" rx="64" ry="9" fill="#ffe07a" stroke="#1f2937" stroke-width="1.6"/>
+<text x="612" y="249" class="name" text-anchor="middle">Orders</text>
+<text x="612" y="267" class="note" text-anchor="middle">1042 = PAID</text>
+<rect x="548" y="334" width="128" height="100" rx="8" fill="#fff0b8" stroke="#1f2937" stroke-width="1.6"/>
+<use href="#i-queue" x="600" y="352.5" class="icon"/>
+<text x="612" y="394.5" class="name" text-anchor="middle">Email queue</text>
+<text x="612" y="412.5" class="note" text-anchor="middle">order 1042</text>
+<rect x="744" y="334" width="120" height="100" rx="8" fill="#e4dafc" stroke="#1f2937" stroke-width="1.6"/>
+<use href="#i-worker" x="792" y="352.5" class="icon"/>
+<text x="804" y="394.5" class="name" text-anchor="middle">Email worker</text>
+<text x="804" y="412.5" class="note" text-anchor="middle">2 instances</text>
+<rect x="744" y="486" width="120" height="70" rx="8" fill="#ffdcc7" stroke="#1f2937" stroke-width="1.6"/>
+<text x="804" y="517.5" class="name" text-anchor="middle">Failed emails</text>
+<text x="804" y="535.5" class="note" text-anchor="middle">after 5 tries</text>
+<rect x="952" y="130" width="132" height="100" rx="8" fill="#d5f2df" stroke="#1f2937" stroke-width="1.6"/>
+<use href="#i-external" x="1006" y="148.5" class="icon"/>
+<text x="1018" y="190.5" class="name" text-anchor="middle">Card provider</text>
+<text x="1018" y="208.5" class="note" text-anchor="middle">3 s limit</text>
+<rect x="952" y="334" width="132" height="100" rx="8" fill="#d5f2df" stroke="#1f2937" stroke-width="1.6"/>
+<use href="#i-external" x="1006" y="361" class="icon"/>
+<text x="1018" y="403" class="name" text-anchor="middle">Email provider</text>
+<!-- Numbers sit on their line, words above or below it. -->
+<circle cx="256" cy="160" r="12" fill="#1f2937" stroke="#fff" stroke-width="2"/>
+<text x="256" y="165" class="num" text-anchor="middle">1</text>
+<text x="256" y="142" class="note" text-anchor="middle">pay</text>
+<circle cx="486.0" cy="160" r="12" fill="#1f2937" stroke="#fff" stroke-width="2"/>
+<text x="486" y="165" class="num" text-anchor="middle">2</text>
+<text x="506" y="148" class="note">charge the card</text>
+<circle cx="464.0" cy="238" r="12" fill="#1f2937" stroke="#fff" stroke-width="2"/>
+<text x="464" y="243" class="num" text-anchor="middle">3</text>
+<circle cx="500.0" cy="238" r="11" fill="#b03a06" stroke="#fff" stroke-width="2"/><path d="M496.0 234l8 8M504.0 234l-8 8" stroke="#fff" stroke-width="2.2"/>
+<text x="486" y="220" class="note" text-anchor="middle">save order</text>
+<text x="486" y="264" class="warn" text-anchor="middle">crash: charged,</text>
+<text x="486" y="281" class="warn" text-anchor="middle">no order</text>
+<circle cx="486.0" cy="384" r="12" fill="#1f2937" stroke="#fff" stroke-width="2"/>
+<text x="486" y="389" class="num" text-anchor="middle">4</text>
+<text x="486" y="366" class="note" text-anchor="middle">add email</text>
+<circle cx="256" cy="238" r="12" fill="#1f2937" stroke="#fff" stroke-width="2"/>
+<text x="256" y="243" class="num" text-anchor="middle">5</text>
+<text x="256" y="220" class="note" text-anchor="middle">“paid”</text>
+<circle cx="710.0" cy="384" r="12" fill="#1f2937" stroke="#fff" stroke-width="2"/>
+<text x="710" y="389" class="num" text-anchor="middle">6</text>
+<text x="710" y="366" class="note" text-anchor="middle">take it</text>
+<circle cx="908" cy="384" r="12" fill="#1f2937" stroke="#fff" stroke-width="2"/>
+<text x="908" y="389" class="num" text-anchor="middle">7</text>
+<text x="916" y="366" class="note" text-anchor="middle">send</text>
+<text x="256" y="509" class="note" text-anchor="middle">look up</text>
+<text x="24" y="626" class="note">1 to 5 happen while the buyer waits, so a slow card provider slows checkout.</text>
+<text x="24" y="650" class="note">6 and 7 happen after the buyer has an answer, so a slow email provider does not.</text>
+<text x="24" y="674" class="warn">Watch 3: if the API dies after 2 and before 3, the card is charged and no order exists. Nothing repairs it.</text>
 </svg>

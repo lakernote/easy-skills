@@ -26,7 +26,7 @@ Decide the format and place in this order:
 2. The place the project has for exactly this kind of document, if it has one. Having a `docs/` folder with other files in it does not count.
 3. Otherwise `docs/blueprint/` in the project: `README.md`, with `overview.svg` beside it. For a single flow or a change, use `docs/<short-topic>/` in the same way.
 
-The overview is an SVG because it is what people remember, and automatic layout does not draw it as well. Copy `assets/overview.svg` from the `explain-with-diagrams` skill and redraw it for this system. A user who names a file, such as "write it to design.md", still gets the picture beside it. When the user wants a single file, or that skill is not installed, a Mermaid overview is the right answer.
+The overview is an SVG because it is what people remember, and automatic layout does not draw it as well. Follow the *Overview* section of `references/diagram-types.md` in the `explain-with-diagrams` skill: one row for each channel, one column for each place, starting from its `assets/overview.svg`. A user who names a file, such as "write it to design.md", still gets the picture beside it. When the user wants a single file, or that skill is not installed, a Mermaid overview is the right answer.
 
 ## Rules that always apply
 
@@ -102,6 +102,8 @@ Add another only when it answers a question those leave open:
 - **Where does it run, and what is shared?** A deployment diagram, when that changes what fails together.
 
 If the `explain-with-diagrams` skill is available, use it for all of them; it has the SVG template for the overview. Otherwise use Mermaid, title each diagram with the point it makes, label every line with what moves along it, and show the failure exit.
+
+**Let the overview tell the whole story.** Its example should pass through what is special about this system, such as an approval, a change of permission, or a hand-over to a later job, and end in a result. The people, ways in, and outside systems listed in section 2 should be findable in the picture.
 
 **Draw the worst risk.** The failure named in the summary must appear in a diagram, at the step where it happens. A picture that shows only a milder failure tells the reader the wrong thing to worry about.
 

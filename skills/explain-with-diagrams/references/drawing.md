@@ -48,17 +48,26 @@ end
 
 Copy the closest file in `assets/` and change it. The sizes below are what makes those two readable.
 
-Plan on a grid before writing coordinates. Give each zone one or two columns and each box a cell. Put the main path in one row, left to right, and what it stores or hands off in the row below. Then most lines are straight, and the rest need one bend.
+Plan on a grid before writing coordinates: write down the x of every column and the y of every row, then place boxes in cells. For an overview, [diagram-types.md](diagram-types.md#overview) says what the rows and columns are. Line up the boxes of a column, and make a box tall when several rows pass through it. Then nearly every line is straight.
 
 - 1120 wide, height as needed, white background so it also works on dark pages.
-- Titles 22 px, names 15 px, notes 13 px. Nothing smaller.
+- Titles 22 to 24 px, names 15 px, notes 13 px. Nothing smaller.
 - A box needs about 9 px of width per Latin character of its 15 px name and 16 px per Chinese, Japanese, or Korean character, plus 24 px of padding.
-- Leave at least 24 px between boxes and 40 px where a labelled line runs.
+- Leave at least 24 px between boxes, and 80 to 120 px where a labelled line runs between two columns. Five columns fit like this, with the row names in x 24 to 104:
+
+  | Column | 1 | 2 | 3 | 4 | 5 |
+  |---|---|---|---|---|---|
+  | x | 116 | 294 | 498 | 742 | 976 |
+  | Width | 90 | 110 | 150 | 134 | 108 |
+
+- The frame around what is ours runs in the gap, about 16 px outside the boxes. The words of a line that crosses it go on the wider side.
+- For a request and its reply between the same two boxes, draw two lines at least 60 px apart, with the words above the upper one and below the lower one.
 - Route lines with horizontal and vertical segments through the gaps. End each one 6 px before the box edge so the arrowhead shows.
 - Keep the template's arrow markers, line classes, and numbered circles. The checker reads the arrows from the markers.
-- Draw zones and lanes first, then lines, then boxes, then labels.
-- Put labels beside a line, not on it, and within one zone. On a line between two zones, only the number fits in the gap; put the words inside the zone it leaves, or in the box as a note.
-- Main path lines are 2 px and dark `#1f2937`, side links 1.4 px and gray `#7b8794`, failure lines orange `#b03a06`.
+- Draw rows and zones first, then lines, then boxes, then labels.
+- Numbers sit on their line, near its middle and at least 20 px from the arrowhead. Words go above or below the line, two to four of them, and do not touch the frame of a zone.
+- Give each box the template icon for what it is, above its name: person, chat, phone, web page, service, worker, queue, clock, card, external. Draw stored data as a cylinder. If none fits, leave the icon out. Do not copy product logos.
+- Main path lines are 2 px and dark `#1f2937`, other paths 1.5 px and gray `#64748b`, failure lines and marks orange `#b03a06`.
 - Escape `&`, `<`, and `>` in text. Include a `<title>` and a `<desc>` for screen readers.
 - Use only inline shapes and system fonts. Keep out scripts, external images, and web fonts, because many viewers block them.
 

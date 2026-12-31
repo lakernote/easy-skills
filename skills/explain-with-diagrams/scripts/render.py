@@ -52,8 +52,6 @@ def matches(patterns):
 
 def find_browser():
     """A headless shell is preferred: it also starts inside most agent sandboxes."""
-    if os.environ.get("BROWSER_PATH"):
-        return os.environ["BROWSER_PATH"]
     for path in matches(SHELLS):
         return path
     for name in ("chromium", "chromium-browser", "google-chrome", "chrome", "msedge"):
@@ -124,7 +122,8 @@ def main():
         return 2
     out = Path(sys.argv[1]).resolve()
     out.mkdir(parents=True, exist_ok=True)
-    browser, mmdc = find_browser(), find_mmdc()
+    chosen, mmdc = os.environ.get("BROWSER_PATH"), find_mmdc()
+    browser = chosen or find_browser()
     if not browser:
         print("No Chromium browser found. Set BROWSER_PATH, or say the diagrams were not visually checked.")
         return 1
@@ -154,16 +153,23 @@ def main():
                 name = f"{source.stem}_{count}"
             used.add(name)
             target = out / f"{name}.png"
-            if source.suffix == ".svg":
-                problem = render_svg(source, target, browser, scratch)
-            elif mmdc:
-                problem = render_mermaid(source, target, browser, mmdc, scratch)
-            else:
-                problem = "mmdc not found; ask before installing @mermaid-js/mermaid-cli"
+            def draw():
+                if source.suffix == ".svg":
+                    return render_svg(source, target, browser, scratch)
+                if mmdc:
+                    return render_mermaid(source, target, browser, mmdc, scratch)
+                return "mmdc not found; ask before installing @mermaid-js/mermaid-cli"
+
+            try:
+                problem = draw()
+            except OSError as error:
+                problem = str(error)
+            if problem and browser == chosen and find_browser() and (mmdc or source.suffix == ".svg"):
+                browser = find_browser()
+                print(f"BROWSER_PATH did not work ({problem}); using {browser}, which is started without network")
+                problem = draw()
             print(f"{origin} -> {target}" if not problem else f"{origin} NOT RENDERED: {problem}")
             failed += bool(problem)
-    if failed and os.environ.get("BROWSER_PATH"):
-        print("BROWSER_PATH is set. Unset it and run again: the browser found by default is already offline.")
     return 1 if failed else 0
 
 

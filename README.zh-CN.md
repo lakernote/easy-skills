@@ -11,7 +11,7 @@
 
 两个都装时，`system-blueprint` 会用 `explain-with-diagrams` 画图；只装一个也能用。
 
-![示例全景图：邮件还没发，下单已经返回](skills/explain-with-diagrams/assets/overview.svg)
+![示例全景图：邮件还没发，买家已经收到结果](skills/explain-with-diagrams/assets/overview.svg)
 
 ![示例泳道图：一个慢任务拖住整批](skills/explain-with-diagrams/assets/swimlane.svg)
 

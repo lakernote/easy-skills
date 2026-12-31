@@ -48,7 +48,11 @@ Done when each item has a source or a mark.
 
 ## 4. Run one concrete example through it
 
-Pick one instance, such as order 1042 or a batch of three jobs, and use it everywhere: in the messages, the stored records, and the final state. Name each part by what it does, in words the reader already knows. Add the code's name on a second line only when the reader will go looking for it. Keep names the same across all diagrams in a set.
+Pick one instance, such as order 1042 or a batch of three jobs, and use it everywhere: in the messages, the stored records, and the final state.
+
+For an overview, choose the example that travels furthest: through a person's decision or a change of permission if the system has one, through what is stored, to a finished result. The shortest question and answer is easy to draw and leaves out what makes the system worth explaining.
+
+Name each part by what it does, in words the reader already knows. Add the code's name on a second line only when the reader will go looking for it. Keep names the same across all diagrams in a set.
 
 ## 5. Draw
 
@@ -60,11 +64,12 @@ Use the format the user asked for, or else what the document or project already 
 Whatever the format:
 
 - A line says what moves along it: an action, a message, or data. "Uses" and "calls" say nothing.
-- Make the main path the first thing seen: numbered and dark. In a Mermaid sequence, the numbers come from `autonumber` on the first line. Keep side links thin and gray.
+- Make the main path the first thing seen: numbered and dark. In a Mermaid sequence, the numbers come from `autonumber` on the first line. Keep other paths thinner and gray, but keep them: each still ends at a box with a name.
 - Mark the worst failure in orange at the place it happens, with a few words on what is lost.
 - Show waiting, time limits, retries, and the failure exit where they happen. They are usually why the diagram was needed.
+- Give every person, way in, and outside system the reader would ask about a box of its own. A decision made by a person shows that person.
 - Keep one reading direction, and one meaning for each color and line style. Say what a dashed line means, then check every line against it. Never rely on color alone.
-- Past about 12 boxes, or once lines cross, split it into an overview and a detail.
+- Once lines cross, or past about 15 boxes, first rearrange the grid, then split it into an overview and a detail. Do not merge things that differ to save space.
 
 Read [references/drawing.md](references/drawing.md) before writing Mermaid or SVG. It covers syntax traps, layout sizes, and how to render.
 
@@ -79,9 +84,13 @@ python3 <this skill>/scripts/render.py <scratch folder> overview.svg document.md
 
 Run both, even if you know another tool. Fix what the first one reports, then open every image from the second at the size readers will see. The script cannot tell whether a picture is clear; that is what looking is for. If you cannot render or view images, check the source against the list below and tell the user it was not visually checked.
 
-- At a glance, before reading any label, the main path and the worst failure stand out.
+- At a glance, before reading any label, the structure, the main path, and the worst failure stand out.
+- Told aloud from the numbers alone, the example is a complete story: who wanted what, who decided, what came out.
+- The worst failure has its orange mark on the step that fails, not on the one before it, with a few words beside it. A sentence below the drawing alone does not count.
+- An overview has a name on every row, a heading on every column, and a frame around what is ours.
 - An SVG has its takeaway lines under the drawing, the worst failure last and in orange.
-- Text is readable and stays inside its box.
+- The title makes a point. "X hands work to Y" fits any system; say what is special about this one.
+- Text is readable and stays inside its box: a name and at most two short lines.
 - No label sits on another label, on a zone border, or on a line it does not describe.
 - No line passes through a box or a label it does not belong to, and no two lines cross where a different order or a split would avoid it.
 - Following the example from start to end works, including the failure exit.

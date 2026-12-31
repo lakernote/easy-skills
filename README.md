@@ -11,7 +11,7 @@ Agent skills for understanding, designing, and explaining software systems. They
 
 `system-blueprint` uses `explain-with-diagrams` when both are installed. Each also works alone.
 
-![Example overview: checkout returns before the email is sent](skills/explain-with-diagrams/assets/overview.svg)
+![Example overview: the buyer gets an answer before the email is sent](skills/explain-with-diagrams/assets/overview.svg)
 
 ![Example swimlane: one slow job holds up the whole batch](skills/explain-with-diagrams/assets/swimlane.svg)
 

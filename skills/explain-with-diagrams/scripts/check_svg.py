@@ -4,7 +4,8 @@
 Usage: python3 check_svg.py diagram.svg [more.svg ...]
 
 Reports text that leaves its box or sits on a border, a line, or other text;
-arrows that run through boxes, cross, or end nowhere; and text that is too small.
+arrows that run through boxes, cross, end nowhere, or are too short to see;
+numbered circles that are off their line or cover text or an arrowhead; and text that is too small.
 Lines without an arrowhead, such as a time grid, are left out.
 Text widths are estimates, so look at the picture before changing it.
 Uses only the standard library. Exits with 1 when it found something.
@@ -16,7 +17,8 @@ import xml.etree.ElementTree as ET
 
 MIN_FONT = 12.5
 SKIP = {"defs", "marker", "style", "title", "desc", "symbol", "clipPath", "mask", "pattern"}
-INHERITED = ("font-size", "font-weight", "text-anchor", "stroke", "fill", "marker-end", "marker-start")
+INHERITED = ("font-size", "font-weight", "text-anchor", "stroke", "fill", "marker-end", "marker-start",
+             "stroke-dasharray")
 NARROW = set("iljtfrI.,:;'|!()[]{} /·-")
 WIDE = set("mwMW@%—")
 
@@ -114,7 +116,7 @@ def path_points(data):
 
 class Drawing:
     def __init__(self, filename):
-        self.rects, self.texts, self.lines, self.circles, self.notes = [], [], [], [], []
+        self.rects, self.texts, self.lines, self.circles, self.frames, self.notes = [], [], [], [], [], []
         root = ET.parse(filename).getroot()
         box = [number(part) for part in re.split(r"[\s,]+", (root.get("viewBox") or "").strip()) if part]
         if len(box) == 4:
@@ -159,6 +161,8 @@ class Drawing:
                 points = [(x + dx, y + dy) for x, y in run]
                 if arrow and len(points) > 1:
                     self.lines.append(points)
+                elif len(points) > 4 and points[0] == points[-1] and number(style.get("stroke-dasharray")):
+                    self.frames.append(points)
         for child in element:
             self.walk(child, style, dx, dy)
 
@@ -250,12 +254,20 @@ def check(filename):
                 names.setdefault(rect, content)
     name = lambda rect: f'box "{names[rect]}"' if rect in names else f"box at {rect[0]:.0f},{rect[1]:.0f}"
 
+    badges = [(x, y, r) for x, y, r in drawing.circles if 7 <= r <= 16]
+    badge_texts = {box for _, box, _ in drawing.texts for x, y, r in badges
+                   if abs((box[0] + box[2]) / 2 - x) < 4 and abs((box[1] + box[3]) / 2 - y) < 4}
+
     for content, box, size in drawing.texts:
         label = f'"{content[:40]}"'
         if size < MIN_FONT:
             found.append(f"{label} is {size:g} px; use 13 or more")
         if not inside(box, canvas, 1):
             found.append(f"{label} runs off the canvas")
+        if box in badge_texts:
+            continue
+        if any(distance((x, y), shrink(box, 1)) < r - 1 for x, y, r in badges):
+            found.append(f"{label} is partly covered by a circle")
         center = ((box[0] + box[2]) / 2, (box[1] + box[3]) / 2)
         homes = [r for r in boxes if distance(center, r) == 0]
         if homes:
@@ -267,12 +279,14 @@ def check(filename):
             continue
         for rect in boxes:
             across, down = overlap(box, rect)
-            if across > 3 and down > 1.5:
-                found.append(f"{label} overlaps {name(rect)}")
+            if across > 3 and down > -1.5:
+                found.append(f"{label} overlaps or touches {name(rect)}")
         for zone in zones:
             across, down = overlap(box, zone)
-            if across > 3 and down > 3 and not inside(box, zone, 3):
-                found.append(f"{label} sits on a zone border")
+            if across > -2 and down > 3 and not inside(box, zone, -2):
+                found.append(f"{label} touches the frame of a zone; move it or widen the gap")
+        if any(hits(p, q, shrink(box, -2)) > 3 for points in drawing.frames for p, q in zip(points, points[1:])):
+            found.append(f"{label} touches a dashed frame; move it or widen the gap")
         for points in drawing.lines:
             core = (box[0] + 1, box[1] + 2.5, box[2] - 1, box[3] - 2.5)
             if any(hits(p, q, core) > 4 for p, q in zip(points, points[1:])):
@@ -282,13 +296,22 @@ def check(filename):
     for i, (first, a, _) in enumerate(drawing.texts):
         for second, b, _ in drawing.texts[i + 1:]:
             across, down = overlap(a, b)
-            if across > 3 and down > 3.5:
-                found.append(f'"{first[:30]}" and "{second[:30]}" overlap')
+            if across > 3 and down > -1.5:
+                found.append(f'"{first[:30]}" and "{second[:30]}" overlap or touch')
             elif -8 < across <= 3 and down > 3.5 and not any(inside(a, r) or inside(b, r) for r in boxes):
                 found.append(f'"{first[:30]}" and "{second[:30]}" run together; move them apart')
 
     if len(boxes) > 2 and not drawing.lines:
         found.append("no line has an arrow marker, so no arrow was checked; draw arrows as in the templates")
+
+    segments = [pair for points in drawing.lines for pair in zip(points, points[1:])]
+    for content, box, _ in drawing.texts:
+        if box in badge_texts and content.isdigit() and segments:
+            middle = ((box[0] + box[2]) / 2, (box[1] + box[3]) / 2)
+            spot = shrink((*middle, *middle), -20)
+            on_edge = any(distance(middle, r) < 14 and not inside((*middle, *middle), r, -14) for r in boxes)
+            if not on_edge and not any(hits(p, q, spot) for p, q in segments):
+                found.append(f"number {content} is far from every line; put it on the line it belongs to")
 
     for points in drawing.lines:
         start, end = points[0], points[-1]
@@ -300,6 +323,12 @@ def check(filename):
             elif any(hits(p, q, shrink(rect, -3)) > 20 and hits(p, q, shrink(rect, 3)) == 0
                      for p, q in zip(points, points[1:])):
                 found.append(f"{where} runs along the edge of {name(rect)}; leave a gap")
+        length = sum(abs(q[0] - p[0]) + abs(q[1] - p[1]) for p, q in zip(points, points[1:]))
+        if length < 22:
+            found.append(f"{where} is only {length:.0f} px long; widen the gap between the boxes")
+        for x, y, r in badges:
+            if distance(end, (x, y, x, y)) < r + 9 and not distance(end, (x, y, x, y)) < r:
+                found.append(f"{where} has its arrowhead hidden by the circle at {x:.0f},{y:.0f}")
         targets = [distance(end, r) for r in rects] + [
             max(0.0, distance(end, (x, y, x, y)) - r) for x, y, r in drawing.circles] + [
             distance(end, box) for _, box, _ in drawing.texts]
