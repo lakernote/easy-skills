@@ -1,6 +1,6 @@
 # Document layout
 
-One file is enough for Quick, Deep, and most Standard documents. Past roughly 5,000 words, or 8,000 Chinese characters, split it: a `README.md` holding the summary, overview, and flow list, then one file per flow.
+One Markdown file, with `overview.svg` beside it, is enough for Quick, Deep, and most Standard documents. Past roughly 5,000 words, or 8,000 Chinese characters, split it: a `README.md` holding the summary, overview, and flow list, then one file per flow.
 
 If the project already has a place and style for documents, use them. When good documents already exist, link to them for reference detail such as API lists, and write only what they lack: the whole picture, the flows, and the failures. Check any statement you repeat from them against the source, and report the ones that are out of date.
 
@@ -19,7 +19,7 @@ If the project already has a place and style for documents, use them. When good 
 
 ## 1. Purpose
 ## 2. Overview
-<overview diagram>
+![<the point the overview makes>](overview.svg)
 | Way in | Triggered by | Flow |
 | Dependency | Used for | If slow or down |
 | Output | Goes to | |

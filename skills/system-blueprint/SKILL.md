@@ -22,7 +22,11 @@ Describe a system so that someone new can explain it, change it, and predict wha
 - **Standard**: every section below, with the important flows walked through.
 - **Deep**: one flow, walked through completely, with just enough overview to place it.
 
-A question about one flow gets Deep. "Help me understand this system" gets Standard. A request for both gets Standard, with that flow walked through completely. A small project, or a user in a hurry, gets Quick. Tell the user which you chose and carry on. Ask only when the answer would change the scope and the material cannot tell you.
+A question about one flow gets Deep. "Help me understand this system" gets Standard. A request for both gets Standard, with that flow walked through completely. A new system gets Standard, because the flows are where a design goes wrong. A small existing project, or a user in a hurry, gets Quick. Tell the user which you chose and carry on. Ask only when the answer would change the scope and the material cannot tell you.
+
+At every depth the result is two files: the Markdown document, and `overview.svg` beside it. "Write it to design.md" names the document; the picture it embeds comes with it, as an image would in any report. The overview is what people remember, and automatic layout does not draw it as well.
+
+Before writing the document, copy `assets/overview.svg` from the `explain-with-diagrams` skill to where the document will go, then redraw it for this system. Use a Mermaid overview only when the user says there must be no second file, or that skill is not installed.
 
 ## Rules that always apply
 
@@ -39,7 +43,8 @@ A reader who stops after the first screen should know what the system does and w
 - **The worst risk goes in the summary**, in terms of what someone would lose: "if the process stops after claiming an alert, that alert is never sent". A risk that first appears in a table on page four has not been reported.
 - **Cut before you compress.** Keep a detail only if it changes what the reader would do or believe. Do not list every option, field, or special case because you found it; link to the source instead.
 - **Tables are for scanning.** Keep a cell under about 20 words, or 50 Chinese characters, not counting links. When it needs more, give the row its own short heading and list below the table.
-- **One idea to a paragraph**, about four lines at most. Use numbered steps for anything that happens in order.
+- **One idea to a paragraph**, about four lines at most. Write each paragraph and each step on one source line, without wrapping it by hand, so the length check below can see it.
+- **One action to a step.** Use numbered steps for anything that happens in order, each with who does what and which data changes, in one or two sentences. Limits, special cases, and failures do not belong in a step; they go in the tables beside it. A step with five sentences is a page nobody reads.
 - **Collect citations** at the end of the paragraph or row, two or three at most. Keep the ones a reader would open to check a surprising claim; drop those that only show you looked.
 
 ## Work through the sections
@@ -70,7 +75,7 @@ One row per flow: what triggers it, what it achieves, how much it matters, and w
 *Done when* every way in from section 2 leads to a flow, and every flow is marked *covered*, *short* (a few lines: trigger, result, what happens if it stops halfway), or *not covered*.
 
 ### 4. Each important flow
-Answer the eight questions in [references/flow-questions.md](references/flow-questions.md): trigger, steps, data, waiting, success, failure, repeats and ordering, and diagnosis. Follow one concrete example from start to end.
+Answer the eight questions in [references/flow-questions.md](references/flow-questions.md): trigger, steps, data, waiting, success, failure, repeats and ordering, and diagnosis. Follow one concrete example from start to end. That file also has a worked example; match how short it is.
 
 A flow is important if losing, repeating, or delaying it would hurt someone, if it carries most of the traffic, or if the user asked about it.
 
@@ -89,7 +94,7 @@ Why it is built this way and what was given up. Then the risks and any bugs you 
 
 Draw an overview, one main diagram for each flow you walk through, and a data lifecycle when data outlives a request. A flow's diagram is usually a sequence. Use a flowchart when the hard part is which condition leads where, such as routing, permission checks, or parsing rules. When threads, workers, or processes wait on each other, add a swimlane showing who is blocked. A pool with a fixed size counts, and a pool of one always does: show what a slow item does to the ones behind it.
 
-If the `explain-with-diagrams` skill is available, use it for all of them. Otherwise use Mermaid, title each diagram with the point it makes, label every line with what moves along it, and show the failure exit.
+If the `explain-with-diagrams` skill is available, use it for all of them; it has the SVG template for the overview. Otherwise use Mermaid, title each diagram with the point it makes, label every line with what moves along it, and show the failure exit.
 
 **Draw the worst risk.** The failure named in the summary must appear in a diagram, at the step where it happens. A picture that shows only a milder failure tells the reader the wrong thing to worry about.
 
@@ -98,10 +103,16 @@ If the `explain-with-diagrams` skill is available, use it for all of them. Other
 1. Pick one real input and follow it through the document alone. Every gap you have to fill from memory is a gap in the document.
 2. Reopen the sources of the claims that would hurt most if wrong.
 3. Compare names, numbers, and limits across text, tables, and diagrams, and compare the overview with every flow diagram: the same connection must have the same ends in both.
-4. Look at the finished document for its longest table cells and paragraphs. Split or cut every one over the limits above; the first draft always has some.
-5. Check that the flow list is a table of its own, separate from the ways in, and that every flow carries its mark.
-6. Read only the summary. It must say what the system does, how, and the worst thing that can go wrong. Then find that same failure in a diagram.
-7. Record the version, commit, or date described, so a later update can start from what changed.
+4. Find the text that is too long with a command, not by eye. This lists every line over 120 characters in Chinese, Japanese, or Korean, or over 320 in other languages, leaving out links. Split or cut each one, then run it again until only table rows with short cells remain:
+
+   ```bash
+   python3 -c "import re,sys;[print(n,len(t),t[:60]) for n,l in enumerate(open(sys.argv[1],encoding='utf8'),1) for t in [re.sub(r'\[[^\]]*\]\([^)]*\)','',l).strip()] if len(t)>(120 if re.search('[\u3040-\u9fff\uac00-\ud7af]',t) else 320)]" document.md
+   ```
+
+5. Check that `overview.svg` sits beside the document and is embedded in the overview section. If the overview is Mermaid and the user did not rule out a second file, it is not finished.
+6. Check that the flow list is a table of its own, separate from the ways in, and that every flow carries its mark.
+7. Read only the summary. It must say what the system does, how, and the worst thing that can go wrong. Then find that same failure in a diagram.
+8. Record the version, commit, or date described, so a later update can start from what changed.
 
 Then tell the user the main points, the worst risk or bug you found, what is not covered, and what is inferred.
 

@@ -13,7 +13,7 @@ These break rendering or change the meaning:
 - Avoid `end` as a bare word in flowchart labels. Write `End` or quote it.
 - Break lines with `<br/>`. In sequence messages, keep to one short line.
 - In a top-down flowchart, lines entering a subgraph run through its title. Use `LR` when boxes sit in zones.
-- Notes do not wrap. Keep each line under about 40 characters and break with `<br/>`.
+- Notes do not wrap. A line over one participant holds about 22 characters, or 11 Chinese ones; over two neighbors, about 40 or 20. Break with `<br/>`.
 - Put the diagram's title in bold on the line above the code block, because not every viewer shows a title set inside it.
 - Give nodes short ASCII ids and put any other language in the label.
 - Not every viewer supports every diagram type. `flowchart`, `sequenceDiagram`, `stateDiagram-v2`, and `erDiagram` are the safe ones.
@@ -48,13 +48,17 @@ end
 
 Copy the closest file in `assets/` and change it. The sizes below are what makes those two readable.
 
+Plan on a grid before writing coordinates. Give each zone one or two columns and each box a cell. Put the main path in one row, left to right, and what it stores or hands off in the row below. Then most lines are straight, and the rest need one bend.
+
+
 - 1120 wide, height as needed, white background so it also works on dark pages.
 - Titles 22 px, names 15 px, notes 13 px. Nothing smaller.
 - A box needs about 9 px of width per Latin character of its 15 px name and 16 px per Chinese, Japanese, or Korean character, plus 24 px of padding.
 - Leave at least 24 px between boxes and 40 px where a labelled line runs.
 - Route lines with horizontal and vertical segments through the gaps. End each one 6 px before the box edge so the arrowhead shows.
 - Draw zones and lanes first, then lines, then boxes, then labels.
-- Put labels beside a line, not on it.
+- Put labels beside a line, not on it, and within one zone. On a line between two zones, only the number fits in the gap; put the words inside the zone it leaves, or in the box as a note.
+- Main path lines are 2 px and dark `#1f2937`, side links 1.4 px and gray `#7b8794`, failure lines orange `#b03a06`.
 - Escape `&`, `<`, and `>` in text. Include a `<title>` and a `<desc>` for screen readers.
 - Use only inline shapes and system fonts. Keep out scripts, external images, and web fonts, because many viewers block them.
 

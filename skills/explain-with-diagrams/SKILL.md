@@ -52,12 +52,14 @@ Pick one instance, such as order 1042 or a batch of three jobs, and use it every
 
 Use what the user or the document already uses. Otherwise the type decides, inside a Markdown document too:
 
-- **SVG** for overviews, swimlanes, and before/after, where position carries meaning. Start from [assets/overview.svg](assets/overview.svg) or [assets/swimlane.svg](assets/swimlane.svg), save it beside the document, and embed it as an image. The SVG is its own editable source.
+- **SVG** for overviews, swimlanes, and before/after, where position carries meaning. Start from [assets/overview.svg](assets/overview.svg) or [assets/swimlane.svg](assets/swimlane.svg), save it beside the document, and embed it as an image. The SVG is its own editable source. "Write it to notes.md" is no reason to switch: the picture goes next to it. Use Mermaid for these only when the user rules out a second file, with thick lines for the main path and an orange branch for the failure.
 - **Mermaid** for sequences, flowcharts, state machines, table relationships, and data lifecycles. Color the boxes by role with the classes in [references/drawing.md](references/drawing.md); a page of identical gray boxes hides what matters.
 
 Whatever the format:
 
 - A line says what moves along it: an action, a message, or data. "Uses" and "calls" say nothing.
+- Make the main path the first thing seen: numbered and dark. In a Mermaid sequence, the numbers come from `autonumber` on the first line. Keep side links thin and gray.
+- Mark the worst failure in orange at the place it happens, with a few words on what is lost.
 - Show waiting, time limits, retries, and the failure exit where they happen. They are usually why the diagram was needed.
 - Keep one reading direction, and one meaning for each color and line style. Never rely on color alone.
 - Past about 12 boxes, or once lines cross, split it into an overview and a detail.
@@ -68,6 +70,8 @@ Read [references/drawing.md](references/drawing.md) before writing Mermaid or SV
 
 Render to an image and view it at the size readers will see. If you cannot render or view images, check the source against the list below and tell the user it was not visually checked.
 
+- At a glance, before reading any label, the main path and the worst failure stand out.
+- An SVG has its takeaway lines under the drawing, the worst failure last and in orange.
 - Text is readable and stays inside its box.
 - No label sits on another label, on a zone border, or on a line it does not describe.
 - No line passes through a box or a label it does not belong to, and no two lines cross where a different order or a split would avoid it.

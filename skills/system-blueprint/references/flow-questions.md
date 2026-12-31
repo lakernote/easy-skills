@@ -47,28 +47,50 @@ Read the row when the flow uses it.
 
 ## Layout for one flow
 
-```markdown
-## Flow: <name>
+Five parts, in this order. The diagram gives the order, the steps give the data, the first table gives the limits, and the second gives the endings. Say each thing in one of them.
 
-<sequence diagram, or a flowchart when conditions are the hard part, titled with the one thing to remember about this flow>
+A complete example, with a made-up order system. Match its length and its plainness:
+
+````markdown
+## Checkout
+
+The buyer gets an answer once the order is saved and its email is queued. The email itself comes later.
+
+**The card is charged before the order is saved, so a crash in between loses the order**
+
+<sequence diagram with numbered messages, or a flowchart when conditions are the hard part>
+
+### Following order 1042
+
+1. The browser sends cart 77 to the Order API.
+2. The API charges 30.00, using the cart number as the key.
+3. The API saves order 1042.
+
+   | | Before | After |
+   |---|---|---|
+   | `orders` 1042 | no row | `PAID`, 30.00 |
+
+4. The API puts `{orderId: 1042}` on the email queue.
+5. The API answers `201` with the order number.
+
+### Limits and rules
 
 | Question | Answer |
 |---|---|
-| Trigger | |
-| Waiting | |
-| Success | |
-| Failure | |
-| Repeats and ordering | |
-| Diagnosis | |
+| Who waits | The buyer, for all five steps. The card call gets 3 s at most. |
+| Safe when | Step 3 commits. The email is not safe until step 4. |
+| Same cart twice | One charge, because the key is the cart number. |
+| Where to look | `orders.status`, then the log line `charge` with the cart number |
 
-### Following <example>
-<numbered steps with the data at each step>
+### If it stops or fails
 
-### What can go wrong
-<only the bad endings: order of events, effect, how to confirm>
+| Where | What is left | Who fixes it | Buyer sees |
+|---|---|---|---|
+| **After 2, before 3** | Charged, no order | **Nobody** | An error, and money gone |
+| After 3, before 4 | Order, no email | Nobody | The order page, no email |
+| Card call times out | `PAYMENT_UNKNOWN` | A job, within 5 min | "Still checking" |
 
-### Where it lives
-<path:line for existing systems, owning component for new ones>
-```
+Code: `checkout.py:40`, `payments.py:88`
+````
 
-The table holds six of the eight questions. The other two, steps and data, are answered by the walkthrough. The diagram shows the order, the walkthrough shows the data at each step, and the table gives the limits and rules. Say each thing in one of them; if the walkthrough would only repeat the diagram, keep just the steps where data changes.
+Put the worst ending first and in bold. A bad ending that depends on a longer chain of events gets a short numbered list below the table. For a new system, replace the code line with the part that owns the flow.

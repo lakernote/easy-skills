@@ -20,31 +20,40 @@ Read the sections for the types you are drawing. The skeletons use a made-up ord
 
 **Common mistake:** every component joined to every other one. Draw the numbered path strongly and leave out links that do not help explain it. Another is a request line and a reply line between the same two boxes: their labels collide. Draw one line, and add the reply only when it is the point.
 
-Start from `assets/overview.svg`, or in Mermaid:
+**Draw it as an SVG.** Open `assets/overview.svg`, copy it beside the document, and replace its boxes, lines, and text. Keep its parts:
+
+- a title that makes a point, and one line naming the example
+- the numbered path, dark
+- the worst failure in orange, where it happens
+- two or three lines below the drawing that say what follows from it
+
+**When the user rules out a second file**, use Mermaid and keep the same emphasis: `==>` for the numbered path, `-->` for side links, and an orange branch for the worst failure. `linkStyle` counts links from 0 in the order they are written, so check that it colors the right one. Keep at most 5 boxes in a row from left to right: a longer row shrinks until nobody can read it. Leave out replies and links that run backward.
 
 ```mermaid
 flowchart LR
-    B[Browser] -->|"1 checkout"| A
+    B["Browser"] ==>|"1 checkout"| A
     subgraph ours["Order system"]
-        A[Order API] -->|"3 save order"| D[(Order database)]
-        A -.->|"4 enqueue email"| Q[[Email queue]]
-        Q -.->|"5 take job"| W[Email worker]
+        A["Order API"] ==>|"3 save order"| D[("Order database")]
+        A ==>|"4 enqueue email"| Q[("Email queue")]
+        A -.->|"stops after 2"| X["Card charged,<br/>no order"]
+        Q ==>|"5 take job"| W["Email worker"]
     end
-    A -->|"2 charge card, 3 s limit"| P[Payment provider]
-    W -.->|"6 send"| E[Email provider]
-    W -.->|"after 5 tries"| F[(Failed emails)]
+    A ==>|"2 charge card, 3 s limit"| P["Payment provider"]
+    W ==>|"6 send"| E["Email provider"]
+    H["Support staff"] -->|"look up order"| A
     classDef entry fill:#d6ecff,stroke:#1f2937,color:#1f2937
     classDef work fill:#e4dafc,stroke:#1f2937,color:#1f2937
     classDef store fill:#fff0b8,stroke:#1f2937,color:#1f2937
     classDef outside fill:#d5f2df,stroke:#1f2937,color:#1f2937
-    classDef failure fill:#ffdcc7,stroke:#1f2937,color:#1f2937
-    class B entry
+    classDef failure fill:#ffdcc7,stroke:#b03a06,stroke-width:2px,color:#1f2937
+    classDef zone fill:#f6f8fb,stroke:#9aa5b4,color:#1f2937
+    class B,H entry
     class A,W work
     class D,Q store
     class P,E outside
-    class F failure
-    classDef zone fill:#f6f8fb,stroke:#9aa5b4,color:#1f2937
+    class X failure
     class ours zone
+    linkStyle 3 stroke:#b03a06,stroke-width:3px
 ```
 
 ## Sequence
@@ -55,7 +64,21 @@ flowchart LR
 
 **Common mistake:** only the success path, or arrows named after functions with no hint of what they carry.
 
-Keep to about 7 participants and 15 messages. When it runs longer, split it where the work is handed over, such as at a queue or a saved record. Use `alt` for outcomes, `loop` for retries with the limit written in, and `Note over` for waiting.
+Keep to about 7 participants and 15 messages. When it runs longer, split it where the work is handed over, such as at a queue or a saved record. Use `alt` for outcomes, `loop` for retries with the limit written in, and `Note over` for waiting. Turn on `autonumber`, so the text can say "step 4". Shade the worst failure, even when its branch holds only a note.
+
+**Keep the normal path readable from top to bottom.** When a failure ends the flow halfway, use `break`. The steps after it then continue at the same level, instead of sinking into nested `alt` boxes:
+
+```text
+A->>D: mark the alert as taken
+break process stops here
+    rect rgba(255, 130, 60, 0.18)
+        Note over A,D: Taken but never sent.<br/>Nobody retries it
+    end
+end
+A->>P: send the alert
+```
+
+For something a participant does alone, use `Note over A`. A message to itself puts its text on top of the line and the number.
 
 ```mermaid
 sequenceDiagram
@@ -72,9 +95,11 @@ sequenceDiagram
         A->>D: insert order 1042, PAID
         A-->>B: 201 {order: 1042}
     else no answer within 3 s
-        A->>D: insert order 1042, PAYMENT_UNKNOWN
-        A-->>B: 202, still checking
-        Note over A,D: A job asks the provider later, using the same key
+        rect rgba(255, 130, 60, 0.18)
+            A->>D: insert order 1042, PAYMENT_UNKNOWN
+            A-->>B: 202, still checking
+            Note over A,D: A job asks the provider later, using the same key
+        end
     end
 ```
 
