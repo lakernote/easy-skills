@@ -55,7 +55,9 @@ def find_browser():
     """A headless shell is preferred: it also starts inside most agent sandboxes."""
     for path in matches(SHELLS):
         return path
-    for name in ("chromium", "chromium-browser", "google-chrome", "chrome", "msedge"):
+    # Chromium comes last: on Ubuntu, a copy without a system profile cannot start its sandbox.
+    for name in ("google-chrome", "google-chrome-stable", "microsoft-edge", "msedge", "chrome",
+                 "chromium", "chromium-browser"):
         if shutil.which(name):
             return shutil.which(name)
     return next(matches(BROWSERS), None)
