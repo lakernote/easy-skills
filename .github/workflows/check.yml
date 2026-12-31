@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   check:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # newer images have no Python 3.9, which macOS still brings
     steps:
       - uses: actions/checkout@v7
         with:
