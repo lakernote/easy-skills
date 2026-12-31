@@ -150,15 +150,17 @@ agent 不支持 skill 时，把两个文件夹都放进项目，然后说“先�
 
 完整成品可以看这个 40 行的队列消费者：[它的蓝图](skills/system-blueprint/examples/points-worker/docs/blueprint/README.md)和[一份改造方案](skills/system-blueprint/examples/points-worker/docs/points-history/README.md)（英文）。你用中文提问，文档和图就是中文的。
 
-## 图参考了谁
+## 参考了谁
 
 | 参考 | 学了什么 |
 |---|---|
 | [ByteByteGo](https://github.com/ByteByteGoHq/system-design-101) | 怎么讲明白：东西画成它本来的样子（队列是一排格子，表里放真实的行），步骤编号，一种颜色一条流程 |
 | [C4 model](https://c4model.com/diagrams/notation) | 怎么不含糊：标明每个部件是什么，画出系统边界，附上图例 |
 | [Azure 架构图指南](https://learn.microsoft.com/en-us/azure/well-architected/architect-role/design-diagrams) | 怎么区分部件：不只靠颜色，同一类东西画法处处一致，通用部件不用厂商 logo |
+| matklad 的 [ARCHITECTURE.md](https://matklad.github.io/2021/02/06/ARCHITECTURE.md.html) | 怎么介绍一个代码库：说清哪部分管什么，写下光看代码看不出来的规则 |
+| Sam Rose 的 [Queueing](https://samwho.dev/queueing/) | 怎么由浅入深：先讲最简单的情形，再一次加一样新东西 |
 
-只借鉴了思路。这里的模板和图标都是自己重新画的，和这三家没有关系。
+只借鉴了思路。这里的模板和图标都是自己重新画的，和这些来源没有关系。
 
 ## 安全
 

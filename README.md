@@ -157,8 +157,10 @@ For a finished result, see this 40-line queue consumer: [its blueprint](skills/s
 | [ByteByteGo](https://github.com/ByteByteGoHq/system-design-101) | How to explain: show things as what they are (a queue is a row of cells, a table has real rows), number the steps, one color for each flow |
 | [C4 model](https://c4model.com/diagrams/notation) | How to be unambiguous: say what each part is, draw the border of the system, add a key |
 | [Azure diagram guidance](https://learn.microsoft.com/en-us/azure/well-architected/architect-role/design-diagrams) | How to tell parts apart: not by color alone, the same kind drawn the same way everywhere, no vendor logos for generic parts |
+| [ARCHITECTURE.md](https://matklad.github.io/2021/02/06/ARCHITECTURE.md.html) by matklad | How to document a codebase: say which part does what, and write down the rules that reading the code does not show |
+| [Queueing](https://samwho.dev/queueing/) by Sam Rose | How to build up: the simplest case first, then one new thing at a time |
 
-Only the ideas are borrowed. All templates and icons here were drawn from scratch, and this project is not affiliated with any of the three.
+Only the ideas are borrowed. All templates and icons here were drawn from scratch, and this project is not affiliated with any of these sources.
 
 ## Safety
 

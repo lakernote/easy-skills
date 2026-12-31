@@ -46,7 +46,7 @@ If good documents already exist, read them as a source and as the level of detai
 | Part | The reader can say afterwards |
 |---|---|
 | **Front page** | What it does and for whom, in one minute. The overview. A list of every flow with a link. The words needed to read on |
-| **Architecture** | Who is before and after it, what is inside, which part of the code does what, where it runs |
+| **Architecture** | Who is before and after it, what is inside, which part of the code does what, which rules always hold, where it runs |
 | **Each main flow** | What starts it, how it works step by step with one example, which threads work and wait, what is read and written, when it counts as done |
 | **Data** | Which stores and tables exist, what a row looks like, which rows one action writes, how they are found again, how long they live |
 | **Threads** | Which threads and pools exist, how many, how work is divided, who waits for whom |
@@ -65,7 +65,7 @@ Draw first, then write what the picture cannot show. A reader who only looks at 
 | Front page | Overview, showing the users, ways in, services, middleware, storage, ways out, and outside systems |
 | Architecture | Inside. A deployment only if places matter |
 | Main flow | A sequence, or a decision or pipeline when routing or filtering is the heart of it. A second one for a mechanism that deserves it, such as tiered retry |
-| Data | Tables: what one action writes. A lifecycle: from creation to deletion |
+| Data | Tables: what one action writes. A lifecycle: from creation to deletion. A state machine instead when the states are the harder part |
 | Threads | A thread map. A swimlane if several work at once |
 | Short flow | A small Mermaid sequence, or none |
 
@@ -76,9 +76,9 @@ If it is not installed, say so once, and offer to install it with `npx skills ad
 ## Write it to be read
 
 - **Use plain words first, code names second.** Give each part a name by what it does, "the retry line", and the code's name in brackets once per page: "(`KafkaRetryPipeline`)". Explain a term the reader may not know in the same sentence.
-- **Follow one real example.** "One text message writes 8 rows" stays in memory; "persists entities to multiple column families" does not.
+- **Follow one real example.** "One text message writes 8 rows" stays in memory; "persists entities to multiple column families" does not. Tell the plain case first, then add one complication at a time.
 - **Say why.** After what a part does, add the reason in half a sentence: "same chat stays in line, so an edit never overtakes its message". Mark a reason you worked out yourself as *inferred*.
-- **Numbers belong in the text**: 30 threads, 220 at a time, 10 seconds. Use the ones from production.
+- **Numbers belong in the text**: 30 threads, 220 at a time, 10 seconds. Use the ones from production. A library has none: give the defaults and say that the program using it decides.
 - **Short paragraphs, one idea each.** Steps are numbered, one action to a step. Tables are for looking up; keep a cell under about 20 words, or 50 Chinese characters.
 - **Point to the code inside the text.** The code name in brackets is enough to find it. Add `path:line` only to a statement a reader will doubt, and put no list of code locations at the end of a page.
 - **Complete, not exhaustive.** Explain everything someone needs to follow a flow. List the special cases in a table instead of telling each one.
@@ -107,6 +107,6 @@ If it is not installed, say so once, and offer to install it with `npx skills ad
 6. Read the front page as someone who starts today. Every word is known or explained, and it says how the system works.
 7. Record the version, commit, or date described. Remove scratch files. Drafts belong outside the project, or in an ignored folder inside it if you cannot write elsewhere.
 
-Then tell the user where to start reading, what is covered, and what is inferred or unknown. If you came across a plain bug or a setting without effect, mention it in one line; the document stays an explanation. Ask here what only they can answer, each with the answer you recommend.
+Then tell the user where to start reading, what is covered, and what is inferred or unknown. If you came across a plain bug or a setting without effect, mention it in one line; the document stays an explanation. When the bug changes how a step works, the document says what really happens. Ask here what only they can answer, each with the answer you recommend.
 
 **Updating an earlier document:** compare the recorded version with the current one, recheck what the difference touches, keep other people's edits, and move the recorded version forward.

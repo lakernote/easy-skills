@@ -78,11 +78,11 @@ text{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaH
 <rect x="604" y="392" width="214" height="40" rx="6" class="wait gray"/>
 <text x="711" y="417" class="note mid">free</text>
 <rect x="420" y="470" width="90" height="40" rx="6" class="purple-mid purple"/>
-<text x="465" y="495" class="item mid">C1</text>
+<text x="465" y="495" class="item mid">C1, wrap</text>
 <rect x="514" y="470" width="130" height="40" rx="6" class="wait purple"/>
 <text x="579" y="495" class="note mid">printer busy</text>
 <rect x="648" y="470" width="100" height="40" rx="6" class="purple-mid purple"/>
-<text x="698" y="495" class="item mid">C1</text>
+<text x="698" y="495" class="item mid">C1, label</text>
 <rect x="752" y="470" width="66" height="40" rx="6" class="wait gray"/>
 <text x="785" y="495" class="note mid">free</text>
 <path d="M275 174V218" class="line ink-line"/>
@@ -96,6 +96,6 @@ text{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaH
 <text x="380" y="289" class="num">2</text>
 <circle cx="860" cy="304" r="13" class="badge ink-fill"/>
 <text x="860" y="309" class="num">3</text>
-<circle cx="910" cy="222" r="13" class="badge ink-fill"/>
-<text x="910" y="227" class="num">4</text>
+<circle cx="1000" cy="222" r="13" class="badge ink-fill"/>
+<text x="1000" y="227" class="num">4</text>
 </svg>

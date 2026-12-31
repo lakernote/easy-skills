@@ -22,8 +22,8 @@ Write the one question the reader has. The title answers it or names it in plain
 | What is inside this service? | Inside | [inside.svg](assets/inside.svg) |
 | Who does what, in which order? | Sequence | [sequence.svg](assets/sequence.svg) |
 | How does a lot become a little, or raw become finished? | Pipeline | [pipeline.svg](assets/pipeline.svg) |
-| Which threads or workers exist, and who waits for whom? | Thread map | [thread-map.svg](assets/thread-map.svg) |
-| What do several workers do at the same time? | Swimlane | [swimlane.svg](assets/swimlane.svg) |
+| Which threads or processes exist, and who waits for whom? | Thread map | [thread-map.svg](assets/thread-map.svg) |
+| Who is busy when, and who waits, as time goes by? | Swimlane | [swimlane.svg](assets/swimlane.svg) |
 | Which rows does one action write, and how are they found? | Tables | [tables.svg](assets/tables.svg) |
 | Where does this record live, from start to end? | Data lifecycle | [lifecycle.svg](assets/lifecycle.svg) |
 | Which states can this thing be in? | State machine | [state.svg](assets/state.svg) |
@@ -48,7 +48,7 @@ Read the chosen type's section in [references/diagram-types.md](references/diagr
 
 ## 3. Collect the facts
 
-Follow the real path in the code and note every part, message, number, and condition you will draw, with where it comes from: a file and line, a config value, a document, or the user. Take sizes and limits from the configuration that production uses, not from the default in the code.
+Follow the real path in the code and note every part, message, number, and condition you will draw, with where it comes from: a file and line, a config value, a document, or the user. Take sizes and limits from the configuration that production uses, not from the default in the code. When only defaults exist, as in a library, use them and say so.
 
 Mark what is inferred or undecided in the picture. Label an invented example as an example.
 
@@ -73,7 +73,7 @@ Use the format the user asked for, or else what the document or project already 
 cp <this skill>/assets/sequence.svg docs/images/pay-sequence.svg
 ```
 
-Read the whole copy and keep its `<style>` and `<defs>`: they hold the colors, the text sizes, and the arrowheads. Then change what is inside to fit *this* system. Templates show a manner, not a form to fill in: add panels, change widths, drop what you do not need. [parts.svg](assets/parts.svg) has every icon and part, such as queues, topics, tables, time buckets, and work bars, ready to copy.
+Read the whole copy and keep its `<style>` and `<defs>`: they hold the colors, the text sizes, and the arrowheads. Then change what is inside to fit *this* system. Templates show a manner, not a form to fill in: add panels, change widths, drop what you do not need. [parts.svg](assets/parts.svg) has every icon and part, such as queues, topics, tables, time buckets, and work bars, ready to copy. For a whole set, a small script that writes the pictures is quicker than editing each by hand; let it take the `<style>` and `<defs>` from the template, and look at every picture all the same.
 
 What makes these pictures explain something:
 
@@ -86,13 +86,13 @@ What makes these pictures explain something:
    | Way in: endpoint, topic, timer | A filled label with its real name, on the border of the system |
    | Service or module | A panel, its steps as cards inside |
    | Middleware: queue, cache, gateway | A dark border and its own shape, between the parts it connects |
-   | Storage | Amber, with an icon, its kind, and example rows |
+   | Storage | Amber, with an icon, its kind, and example rows. A store that also holds a queue, as Redis often does, stays amber, with the queue as cells inside |
    | Way out | A white label with its real name, on the border |
    | Outside system | Gray, beyond the border. Say whether we wait for its answer or only tell it |
 
-   Everything inside the border is ours. In an overview with more than three of these kinds, add the small key from the template. Red is only for a failure the user asked about.
-3. **Number the steps** on their lines, from 1 in each flow. Told aloud from the numbers alone, it is a complete story. Each picture counts for itself: an overview has fewer, larger steps than the sequence of one flow.
-4. **Open up the box that matters.** The service itself is a large frame, with a panel for each flow and the steps inside it. Neighbors stay small.
+   Everything inside the border is ours. In an overview with more than three of these kinds, add the small key from the template. Red is only for a failure: one the user asked about, or an ending in a decision. When one flow has several endings, color those: green for done, orange for trying again, red for giving up.
+3. **Number the steps** on their lines, from 1 in each flow. Told aloud from the numbers alone, it is a complete story. Where the way splits, keep the number and add a letter: 3a when in stock, 3b when sold out. Each picture counts for itself: an overview has fewer, larger steps than the sequence of one flow.
+4. **Open up the box that matters.** The service itself is a large frame, with a panel for each flow and the steps inside it. Neighbors stay small. When one cell or row holds the point, enlarge it beside the picture, joined by two dashed lines: a queue, and what one message in it contains.
 5. **Show the numbers that shape it**: 30 threads, 20 at a time, every 10 seconds, kept 1 day. Leave out numbers that explain nothing.
 6. **Put the reason next to the part**, in a few words: "same chat stays in line", "sorted by buyer".
 7. **Words on lines say what moves along them.** "Uses" and "calls" say nothing.
@@ -127,4 +127,4 @@ Fix and render again until it passes. Expect two or three rounds.
 
 ## 7. Deliver
 
-Embed each diagram beside the text it supports. Follow the project's own place and names for pictures. Otherwise save it in an `images/` folder beside the document, named after what it shows. If the documents are numbered, start with the number of the one that embeds it: `02-checkout.svg`. With no document yet, save only the picture, in the project's `docs/images/`, and explain it in a few sentences in the chat. Write a Markdown file only if the user wants one. Remove scratch files. Say what is inferred or was not checked.
+Embed each diagram beside the text it supports. If the project already has a place and names for pictures, use them. Otherwise save it in an `images/` folder beside the document, or in `docs/images/` when there is no document, named after what it shows. If the documents are numbered, start with the number of the one that embeds it: `02-checkout.svg`. With no document, explain the picture in a few sentences in the chat, and write a Markdown file only if the user wants one. Remove scratch files. Say what is inferred or was not checked.

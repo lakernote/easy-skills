@@ -35,7 +35,7 @@ Show it like this:
 |---|---|---|---|---|
 | `worker.count` | 4 | **4** | `deploy.yaml` sets `workers.count: 16` | Name does not match, so it has no effect |
 
-Without access to an environment's configuration, write *unknown* instead of assuming the default.
+Without access to an environment's configuration, write *unknown* instead of assuming the default. Only a library has no such configuration; give its defaults.
 
 ## Test what you doubt
 

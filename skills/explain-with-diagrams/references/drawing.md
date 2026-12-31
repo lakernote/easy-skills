@@ -14,6 +14,7 @@ These break rendering or change the meaning:
 - Break lines with `<br/>`. Other HTML, such as `&nbsp;`, appears as typed. In sequence messages, keep to one short line.
 - In a top-down flowchart, lines entering a subgraph run through its title. Use `LR` when boxes sit in zones.
 - Notes do not wrap. A line over one participant holds about 22 characters, or 11 Chinese ones; over two neighbors, about 40 or 20. Break with `<br/>`.
+- With `autonumber`, an arrow from a participant to itself has its number on top of its text. Use a `Note over` instead.
 - Put the diagram's title in bold on the line above the code block, because not every viewer shows a title set inside it.
 - Give nodes short ASCII ids and put any other language in the label.
 - Not every viewer supports every diagram type. `flowchart`, `sequenceDiagram`, `stateDiagram-v2`, and `erDiagram` are the safe ones.
@@ -96,7 +97,7 @@ Each arrow color needs its `<marker>` in `<defs>`. When you change a flow's colo
 python3 <this skill>/scripts/render.py <scratch folder> overview.svg document.md
 ```
 
-It prints one line per diagram with the image's path, or the reason it was not rendered. A syntax error in Mermaid shows up here too. Use a scratch folder outside the project, or an ignored one inside it, and delete it afterwards.
+It prints one line per diagram with the image's path, or the reason it was not rendered. A syntax error in Mermaid shows up here too. Use a scratch folder outside the project, or an ignored one inside it, and delete it afterwards. The script also uses the system's temporary folder; set `TMPDIR` if you may not write there.
 
 Run it before you try any other tool. It opens local files with the browser's network turned off, so it is safe in work that must stay offline. Do not wrap the browser in a sandbox of your own; it will not start.
 

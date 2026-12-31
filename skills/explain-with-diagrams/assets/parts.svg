@@ -50,7 +50,7 @@ text{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaH
 </style>
 <rect width="1120" height="1190" fill="#fff"/>
 <text x="24" y="44" class="title">Parts to copy</text>
-<text x="24" y="72" class="sub">Copy a part, move it, change the words.</text>
+<text x="24" y="72" class="sub">Copy, move, change the words.</text>
 <text x="24" y="112" class="head">Colors: one for each flow, or one for each kind of thing</text>
 <rect x="24" y="126" width="144" height="54" rx="10" class="blue-soft blue"/>
 <text x="96" y="149" class="item mid blue-fill">blue</text>
@@ -282,11 +282,12 @@ text{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaH
 <text x="984" y="787" class="num">2</text>
 <path d="M930 812H1026" class="line purple-line"/>
 <circle cx="950" cy="812" r="13" class="badge purple-fill"/>
-<text x="950" y="817" class="num">1</text>
+<text x="950" y="817" class="num">3a</text>
 <circle cx="984" cy="812" r="13" class="badge purple-fill"/>
-<text x="984" y="817" class="num">2</text>
-<text x="1034" y="762" class="note">start at 1,</text>
-<text x="1034" y="800" class="note">per flow</text>
+<text x="984" y="817" class="num">3b</text>
+<text x="1034" y="757" class="note">start at 1,</text>
+<text x="1034" y="787" class="note">per flow</text>
+<text x="1034" y="817" class="note">either way</text>
 <text x="24" y="864" class="head">A table with real rows</text>
 <rect x="24" y="878" width="330" height="122" rx="7" class="card amber"/>
 <rect x="24" y="878" width="330" height="32" rx="7" class="amber-mid amber"/>
@@ -340,6 +341,19 @@ text{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaH
 <text x="470" y="1088" class="note">Note 13</text>
 <text x="560" y="1088" class="code">code_name 12</text>
 <text x="690" y="1088" class="big blue-fill">900</text>
+<text x="780" y="1050" class="head">Look inside one</text>
+<rect x="780" y="1086" width="124" height="40" rx="7" class="card ink"/>
+<rect x="790" y="1097" width="17" height="18" rx="2.5" class="blue-mid blue"/>
+<rect x="812" y="1097" width="17" height="18" rx="2.5" class="blue-mid blue"/>
+<rect x="834" y="1097" width="17" height="18" rx="2.5" class="blue-mid blue"/>
+<rect x="856" y="1097" width="17" height="18" rx="2.5" class="blue-mid blue"/>
+<rect x="878" y="1097" width="17" height="18" rx="2.5" class="blue-fill blue"/>
+<path d="M896 1096L948 1066" class="line thin later gray"/>
+<path d="M896 1116L948 1146" class="line thin later gray"/>
+<rect x="948" y="1066" width="148" height="80" rx="7" class="card blue"/>
+<text x="1022" y="1088" class="item mid">one message</text>
+<text x="962" y="1111" class="code">order 1042</text>
+<text x="962" y="1131" class="code">buyer 7</text>
 <text x="24" y="1132" class="head">Draw in this order</text>
-<text x="24" y="1156" class="note">zones and frames, then panels, then cards, then lines, then numbers. A box drawn after a line hides the line.</text>
+<text x="24" y="1156" class="note">zones and frames, panels, cards, lines, numbers. A box drawn after a line hides it.</text>
 </svg>

@@ -36,17 +36,17 @@ text{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaH
 <text x="772" y="126" class="head purple-fill">交出去就走</text>
 <text x="772" y="150" class="note">一个线程留张条子，</text>
 <text x="772" y="169" class="note">另一个稍后来做。</text>
-<rect x="44" y="234" width="120" height="56" rx="8" class="card blue"/>
-<text x="104" y="257.5" class="name mid">网页线程</text>
-<text x="104" y="276.5" class="note mid">200 个之一</text>
-<rect x="248" y="190" width="100" height="40" rx="8" class="card blue"/>
-<text x="298" y="215" class="name mid">检查</text>
-<rect x="248" y="242" width="100" height="40" rx="8" class="card blue"/>
-<text x="298" y="267" class="name mid">保存</text>
-<rect x="248" y="294" width="100" height="40" rx="8" class="card blue"/>
-<text x="298" y="319" class="name mid">回答</text>
-<path d="M164 250H200V210H244" class="line blue-line"/>
-<path d="M298 230V242M298 282V294" class="blue"/>
+<rect x="44" y="190" width="304" height="100" rx="8" class="card blue"/>
+<text x="60" y="217" class="name">网页线程</text>
+<text x="332" y="217" class="note end">200 个之一</text>
+<rect x="60" y="234" width="72" height="42" rx="8" class="blue-mid blue"/>
+<text x="96" y="260" class="name mid">检查</text>
+<rect x="160" y="234" width="72" height="42" rx="8" class="blue-mid blue"/>
+<text x="196" y="260" class="name mid">保存</text>
+<rect x="260" y="234" width="72" height="42" rx="8" class="blue-mid blue"/>
+<text x="296" y="260" class="name mid">回答</text>
+<path d="M132 255H156" class="line blue-line"/>
+<path d="M232 255H256" class="line blue-line"/>
 <text x="44" y="316" class="note">一直占着，</text>
 <text x="44" y="335" class="note">直到回答完</text>
 <rect x="408" y="234" width="112" height="56" rx="8" class="card green"/>

@@ -230,12 +230,15 @@ text{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaH
 <path d="M120 598V650" class="line green-line"/>
 <circle cx="120" cy="624" r="13" class="badge green-fill"/>
 <text x="120" y="629" class="num">2</text>
+<text x="140" y="629" class="note">which ones?</text>
 <path d="M292 598V650" class="line green-line"/>
 <circle cx="292" cy="624" r="13" class="badge green-fill"/>
 <text x="292" y="629" class="num">3</text>
+<text x="312" y="629" class="note">names, prices</text>
 <path d="M620 598V650" class="line blue-line"/>
 <circle cx="620" cy="624" r="13" class="badge blue-fill"/>
 <text x="620" y="629" class="num">3</text>
+<text x="640" y="629" class="note">order 1042</text>
 <path d="M744 535H829V898" class="line blue"/>
 <path d="M829 926V956" class="line blue-line"/>
 <text x="786" y="526" class="item mid">charge</text>
@@ -244,10 +247,12 @@ text{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaH
 <path d="M980 598V650" class="line purple-line"/>
 <circle cx="980" cy="624" r="13" class="badge purple-fill"/>
 <text x="980" y="629" class="num">2</text>
+<text x="1000" y="629" class="note">the label</text>
 <path d="M1140 598V898" class="line purple"/>
 <path d="M1140 926V956" class="line purple-line"/>
 <circle cx="1140" cy="624" r="13" class="badge purple-fill"/>
 <text x="1140" y="629" class="num">3</text>
+<text x="1160" y="629" class="note">fetch it</text>
 <rect x="769" y="898" width="120" height="28" rx="5" class="card blue"/>
 <text x="829" y="916.5" class="code mid blue-fill">POST /charges</text>
 <rect x="1084" y="898" width="112" height="28" rx="5" class="card purple"/>

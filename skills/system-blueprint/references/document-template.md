@@ -17,9 +17,9 @@ docs/blueprint/
     04-lifecycle.svg
 ```
 
-**Names.** Two digits give the reading order: the flows in the order of the flow list, the main one first, then the pages for looking things up. Use lowercase English words joined by hyphens, even when the text is in another language. A document added later takes the next free number, so that existing links keep working.
+**Names.** Two digits give the reading order: the flows in the order of the flow list, the main one first, then the pages for looking things up. Use lowercase English words joined by hyphens, even when the text is in another language. A document added later takes the next free number, so that existing links keep working. Settle the list of files before you draw, because the pictures carry their numbers.
 
-A small system has only `README.md`, with these parts as sections, and its pictures in `images/`: an overview and one per main flow. They then need no numbers. Merge files that would be shorter than a screen.
+A small system has only `README.md`, with these parts as sections, and its pictures in `images/`: an overview and one per main flow. They then need no numbers. A single page written on its own starts with the version line and explains its own words. Merge files that would be shorter than a screen.
 
 If the project already has a place and a style for documents, use them.
 
@@ -57,6 +57,8 @@ If the project already has a place and a style for documents, use them.
 ## Inside
 ![](images/01-inside.svg)
 <what each layer does, and which class to open first>
+## What always holds
+<two to five rules the code keeps but does not say in one place, each with its reason: "Only the worker writes balances, so no lock is needed">
 ## Where it runs
 ```
 

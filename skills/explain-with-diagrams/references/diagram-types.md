@@ -29,6 +29,8 @@ From top to bottom, starting from `assets/overview.svg`:
 5. **Storage** in the lower part of the frame, with its kind and example rows.
 6. **The ways out**, as white labels on the border, and below them the outside systems, in gray. Say in each box whether we wait for its answer or only tell it something.
 
+**A library** has no users or endpoints of its own. The program that uses it stands at the top and calls its functions, the ways in. If the library calls back, that code stands below the border in gray, and the ways out are the functions it must provide.
+
 Give the panels widths that fit what is inside; they need not be equal. A fourth or fifth flow that matters less gets a narrow panel, or a line in the text. Leave out logs, metrics, and health checks unless the system is about them.
 
 **Too thin when** the frame of the service contains one box with its name. **Too full when** the panels show settings and rare branches; those go into the picture of that flow.
@@ -106,8 +108,9 @@ Start from `assets/thread-map.svg`. Most systems have only a few patterns, so dr
 - **Do it yourself**: one thread does everything.
 - **Split it and wait**: one thread hands out parts and waits for the results.
 - **Hand it over and go on**: one thread leaves a note in a queue; another picks it up.
+- **Start a helper and watch it**: a process starts another for one job, waits, and survives if it crashes. Draw the processes as frames with their threads inside.
 
-Name the flows that use each pattern. Below, a table lists each pool with its size, its queue, and what happens when the queue is full. Read those from the code and the production settings: a pool can have a queue without a limit, or let the caller do the work.
+Name the flows that use each pattern. Below, a table lists each pool with its size, its queue, and what happens when the queue is full. Without pools, list each thread or process instead: how many, what it waits for, and how long it lives. Read those from the code and the production settings: a pool can have a queue without a limit, or let the caller do the work.
 
 To show *when* they work, add a swimlane.
 
