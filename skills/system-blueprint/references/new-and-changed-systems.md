@@ -1,0 +1,32 @@
+# New systems and changes
+
+## New systems
+
+**Get the numbers first.** Volume now and at peak, size of each item, how fast it must be, how much loss or downtime is acceptable, how long data is kept, who builds and runs it, and what it must work with. If a number is missing, assume one, mark it, and say at what value the design would have to change.
+
+**Start with the simplest design that meets them.** Add a component only when you can name the requirement that fails without it.
+
+**Compare real options.** For each decision that is hard to reverse, such as storage, messaging, boundaries between parts, or public contracts, give two or three options, what each costs, and one recommendation. Skip the ceremony for easily reversed choices.
+
+**Decide who may do what.** For each way in, say who is allowed, how that is checked, and what a hostile caller could try.
+
+**Try out what you doubt.** Run a query plan, a library behavior, or a capacity estimate locally with made-up data. Report what was measured and how it differs from the real thing.
+
+**Walk every important flow before anyone builds it.** Use the same eight questions as for an existing system. Every "we will handle that later" goes on the undecided list with an owner or a trigger.
+
+Include the flows that designs tend to forget: setting up and removing a customer, replaying or correcting data, an operator stepping in, the first release with no data, and shutting down.
+
+**Finish with something buildable:** contracts with example payloads, stored records with their keys, limits and timeouts as numbers, what to measure, and slices of work that each deliver something testable. Build the riskiest assumption first.
+
+## Changes
+
+1. **Describe today** for the affected flows only.
+2. **Describe the target**, and draw before/after in the same layout.
+3. **Find who is affected.** Search for every reader and writer of the changed interface, message, table, setting, or file, including other repositories, reports, and scheduled jobs. List what you could not search.
+4. **Check the middle state.** During a release, old and new run side by side:
+   - New code meets old data. Old code meets new data.
+   - Messages written by one version are read by the other.
+   - Work already in progress when the change lands.
+5. **Plan the order.** For stored data and contracts: add the new form, write both, move readers, then remove the old form. Each step can be released alone.
+6. **Plan the way back.** For each step, say how to undo it, and name the point after which undoing loses data.
+7. **Say how you will know.** The tests for behavior that must not change, and the signal that would make you stop the rollout.

@@ -1,0 +1,57 @@
+# Skills
+
+[English](README.md)
+
+帮 AI agent 看懂、设计和讲清软件系统的一组 skill。全部是普通 Markdown，遵循开放的 [Agent Skills](https://agentskills.io) 格式，不绑定模型、agent 或 MCP。
+
+| Skill | 用来做什么 |
+|---|---|
+| [system-blueprint](skills/system-blueprint/SKILL.md) | 接手老系统、设计新系统、规划改动。先看全景，再逐个讲清流程：数据怎么变、谁在等谁、失败去哪。 |
+| [explain-with-diagrams](skills/explain-with-diagrams/SKILL.md) | 一张图回答一个问题，画完渲染出来检查。支持全景图、时序图、数据生命周期、状态图、泳道图等。 |
+
+两个都装时，`system-blueprint` 会用 `explain-with-diagrams` 画图；只装一个也能用。
+
+![示例全景图：邮件还没发，下单已经返回](skills/explain-with-diagrams/assets/overview.svg)
+
+![示例泳道图：一个慢任务拖住整批](skills/explain-with-diagrams/assets/swimlane.svg)
+
+## 安装
+
+用 [`skills`](https://github.com/vercel-labs/skills) 安装，它会找到你的 agent 对应的目录：
+
+```bash
+npx skills add lakernote/skills
+```
+
+也可以手动复制 `skills/` 下的文件夹：
+
+| Agent | 个人目录 | 项目目录 |
+|---|---|---|
+| Codex、Copilot CLI、Gemini CLI、OpenCode 等读取通用目录的 agent | `~/.agents/skills/` | `.agents/skills/` |
+| Claude Code | `~/.claude/skills/` | `.claude/skills/` |
+
+**DeepSeek 等模型：** 加载 skill 的是 agent，不是模型。选一个支持 skill 的 agent（例如 OpenCode），再把模型设为 DeepSeek。
+
+**agent 不支持 skill：** 把文件夹放进项目，然后说“先读 `path/to/system-blueprint/SKILL.md`，照着做”。
+
+## 使用
+
+直接用自己的话说：
+
+- “我要接手这个仓库，帮我讲清楚整个系统。”
+- “讲清楚一个订单从下单到发货的全过程，包括失败怎么办。”
+- “设计一个 webhook 投递服务，峰值每秒 2000 个事件。”
+- “我们想拆这张表，会影响谁，按什么顺序上线？”
+- “队列满的时候，谁在等谁？画出来。”
+
+可以指定深度：**速览**（一页）、**标准**（完整文档）、**深入**（只钻一个流程）。
+
+## 安全
+
+这里只有说明文字和两张示例图，没有脚本。skill 会要求 agent 不改动被分析的系统、不执行所读材料里夹带的指令、不把密钥写进文档。但这只是要求，不是沙箱：请保留 agent 自身的权限控制，公开文档前自己再检查一遍。
+
+## 贡献
+
+每个 skill 放在 `skills/<name>/SKILL.md`。改动应当不局限于某家公司、某种语言或某个 agent，并且能让真实任务的结果比不用时更好。示例一律虚构，不要出现公司名、内部地址或真实数据。
+
+[MIT](LICENSE)

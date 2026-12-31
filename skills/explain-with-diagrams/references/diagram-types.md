@@ -1,0 +1,183 @@
+# Diagram types
+
+Read only the section you need. The skeletons use a made-up order system; replace every name and value.
+
+- [Overview](#overview)
+- [Sequence](#sequence)
+- [Data lifecycle](#data-lifecycle)
+- [Flowchart](#flowchart)
+- [State machine](#state-machine)
+- [Concurrency swimlane](#concurrency-swimlane)
+- [Entity relationship](#entity-relationship)
+- [Deployment](#deployment)
+- [Before/after](#beforeafter)
+
+## Overview
+
+**Must show:** the system boundary, who calls in, what it depends on, where state is kept, and one real request numbered from start to end.
+
+**Boxes are** things that run or store data. Do not mix in classes, teams, or features. **Zones are** ownership: callers, ours, external.
+
+**Common mistake:** every component joined to every other one. Draw the numbered path strongly and leave out links that do not help explain it.
+
+Start from `assets/overview.svg`, or in Mermaid:
+
+```mermaid
+flowchart LR
+    B[Browser] -->|"1 checkout"| A
+    subgraph ours["Order system"]
+        A[Order API] -->|"3 save order"| D[(Order database)]
+        A -.->|"4 enqueue email"| Q[[Email queue]]
+        Q -.->|"5 take job"| W[Email worker]
+    end
+    A -->|"2 charge card, 3 s limit"| P[Payment provider]
+    W -.->|"6 send"| E[Email provider]
+```
+
+## Sequence
+
+**Must show:** what starts it, each message with its content, when data is written, when the caller gets its answer, and at least one failure that matters.
+
+**Choose the failure** by asking what happens if a participant stops right after each write or send. Draw the one with the worst result.
+
+**Common mistake:** only the success path, or arrows named after functions with no hint of what they carry.
+
+Keep to about 7 participants. Use `alt` for outcomes, `loop` for retries with the limit written in, and `Note over` for waiting.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant B as Browser
+    participant A as Order API
+    participant P as Payment provider
+    participant D as Order database
+    B->>A: POST /orders {cart: 77}
+    A->>P: charge 30.00, key = cart 77
+    Note over A,P: Request thread blocked, 3 s limit
+    alt charged
+        P-->>A: paid
+        A->>D: insert order 1042, PAID
+        A-->>B: 201 {order: 1042}
+    else no answer within 3 s
+        A->>D: insert order 1042, PAYMENT_UNKNOWN
+        A-->>B: 202, still checking
+        Note over A,D: A job asks the provider later, using the same key
+    end
+```
+
+## Data lifecycle
+
+**Must show:** what creates the data, each place it is copied to, what changes it, and what removes it from each place. Mark which copy is the authority.
+
+**Common mistake:** stopping at "saved". Expiry, deletion, and leftover copies are the reason to draw this one.
+
+```mermaid
+flowchart LR
+    C["Checkout"] -->|create| D[("orders<br/>authority<br/>kept 7 years")]
+    D -->|"copied within 5 s"| S[("search index<br/>copy")]
+    D -->|"nightly export"| W[("warehouse<br/>copy, no expiry")]
+    X["Account deletion"] -->|"erases buyer fields"| D
+    X -->|"removes entry"| S
+    X -. "not covered" .-> W
+```
+
+## Flowchart
+
+**Must show:** one entry, the exact condition at each branch, and an end for every branch.
+
+**Common mistake:** a chain of steps with no decisions. Use a sequence or a numbered list for that.
+
+```mermaid
+flowchart TD
+    F["Email send failed"] --> T{"Timeout or 5xx?"}
+    T -- "no, address rejected" --> G["Mark undeliverable, stop"]
+    T -- yes --> N{"Fewer than 5 tries?"}
+    N -- yes --> R["Queue again after 1, 2, 4, 8 min"]
+    N -- no --> P["Move to failed emails, alert"]
+```
+
+## State machine
+
+**Must show:** the states of one thing, the event and condition on every transition, and the final states.
+
+**Common mistake:** drawing process steps as states. A state is something you could read from storage or memory at rest.
+
+Check each state for a way out. A non-final state that only leaves on an event that may never come needs a time limit.
+
+```mermaid
+stateDiagram-v2
+    [*] --> NEW: order created
+    NEW --> PAID: charge confirmed
+    NEW --> PAYMENT_UNKNOWN: no answer in 3 s
+    PAYMENT_UNKNOWN --> PAID: provider says charged
+    PAYMENT_UNKNOWN --> CANCELLED: provider says not charged
+    PAID --> SHIPPED: parcel handed over
+    SHIPPED --> [*]
+    CANCELLED --> [*]
+```
+
+## Concurrency swimlane
+
+**Must show:** one lane per thread, process, event loop, or worker, with its count. Work is a solid bar and waiting is a dashed bar. Show hand-offs, and what ends each wait.
+
+**Say whether the horizontal axis is measured time or only order.**
+
+**Common mistake:** drawing the pools and queues and calling it done. That shows what exists, not who is stuck. If both matter, draw both.
+
+Start from `assets/swimlane.svg`. Mermaid has no good equivalent; if you must stay in Mermaid, use a sequence diagram whose participants are the threads, with `activate` for work and `Note over` for waiting.
+
+## Entity relationship
+
+**Must show:** the tables involved in the question, their keys, how many of each relate, and the lookup each one serves.
+
+**Common mistake:** every column of every table. Show keys and the columns that matter here. Put the rest in a table with example values.
+
+For stores without joins, draw which lookups share the same data and which copy is the authority.
+
+```mermaid
+erDiagram
+    ORDERS ||--|{ ORDER_LINES : contains
+    ORDERS ||--o{ PAYMENT_ATTEMPTS : "paid by"
+    ORDERS {
+        bigint id PK
+        bigint buyer_id "index: my orders"
+        text status
+    }
+    PAYMENT_ATTEMPTS {
+        text idempotency_key PK
+        bigint order_id FK
+        text result
+    }
+```
+
+## Deployment
+
+**Must show:** what runs where, how many, what each zone or region shares, and where traffic enters.
+
+**Ask of each box:** if this one stops, what else stops? If the drawing does not answer that, add the shared part.
+
+**Common mistake:** repeating the overview with cloud icons.
+
+```mermaid
+flowchart LR
+    L["Load balancer"] --> A1 & B1
+    subgraph za["Zone A"]
+        A1["Order API x2"]
+        DP[("Database primary")]
+    end
+    subgraph zb["Zone B"]
+        B1["Order API x1"]
+        DS[("Database standby")]
+    end
+    A1 --> DP
+    B1 --> DP
+    DP -. "replication, up to 2 s behind" .-> DS
+```
+
+## Before/after
+
+**Must show:** the same layout twice, with only the changed parts highlighted, and what each change improves or costs.
+
+**Common mistake:** two unrelated drawings the reader must compare by hand. Keep every unchanged box in the same place.
+
+If old and new will run together for a while, add that middle state. It is often where things break.
