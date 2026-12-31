@@ -1,4 +1,4 @@
-# Skills
+# Easy Skills
 
 [中文](README.zh-CN.md)
 
@@ -20,7 +20,7 @@ Agent skills for understanding, designing, and explaining software systems. They
 With [`skills`](https://github.com/vercel-labs/skills), which finds the right folder for your agent:
 
 ```bash
-npx skills add lakernote/skills
+npx skills add lakernote/easy-skills
 ```
 
 Or copy the folders inside `skills/` yourself:

@@ -1,4 +1,4 @@
-# Skills
+# Easy Skills
 
 [English](README.md)
 
@@ -20,7 +20,7 @@
 用 [`skills`](https://github.com/vercel-labs/skills) 安装，它会找到你的 agent 对应的目录：
 
 ```bash
-npx skills add lakernote/skills
+npx skills add lakernote/easy-skills
 ```
 
 也可以手动复制 `skills/` 下的文件夹：
